@@ -56,12 +56,12 @@ const catalog = {
   namesake: ['Namesake Desk', 10, 'A gunmetal card cabinet with a chrome magnifier on an arm. It keeps Fox Cut the channel apart from Mara Fox the signer, which saves the mail office a great deal of apology.', anno('Coalescing and entity linking','crates/anno/src/coalesce/')],
   plotter: ['Chart Plotter', 11, 'A slanted dark glass plate with one green phosphor coastline and two knobs. Besides the buoys, it draws a fine line between names that belong together: this captain, that packet, the port she sails for.', anno('Relation extraction','crates/anno/src/backends/inference/relation_extraction.rs')],
   tideclock: ['Tide Clock', 12, 'A heavy chrome chronometer with a single slender hand. It reads every date and hour in a wire and sets them against the tide table. Packet captains set their excuses by it.', anno('RegexNER dates and times','docs/BACKENDS.md')],
-  foglamp: ['Fog Lamp', 13, 'A blackened searchlight with a teal stripe and an amber lens that throws a short hard cone. Low Bell builds them for the relay wires, which arrive in lower case and fog alike; the lamp finds a name whether or not anyone bothered with the capitals.', anno('Case-insensitive LexiconNER','docs/BACKENDS.md')],
+  foglamp: ['Fog Lamp', 13, 'A blackened searchlight with a teal stripe and a fat amber lens in a chrome rim. Low Bell builds them for the relay wires, which arrive in lower case and fog alike; the lamp finds a name whether or not anyone bothered with the capitals.', anno('Case-insensitive LexiconNER','docs/BACKENDS.md')],
   sounding: ['Sounding Line', 14, 'A small blackened winch, steel line, and a glass plummet that glows cyan as it drops. Lower it beside any reading and it tells you how deep the clerk\u2019s own record goes, and how far your instruments fell short of it.', anno('Exact-match scoring (site engine, not anno-eval)','crates/anno-eval/')],
   mast: ['Signal Mast', 15, 'A thin dark lattice with one red beacon at the top. It hears the Low Bell operator from the west bar and matches a name on one port\u2019s wire to the same person on the other\u2019s, so Captain Vale is not two captains. The operator still answers in lower case.', anno('Cross-document identity','crates/anno/src/coalesce/')],
   mailhold: ['Mail Hold', 16, 'Racks of gunmetal mail canisters with white stencil rings, four tons each. More bags means more slips read on a single crossing. The packet office pays by the bag and has never asked about the socks.', anno('Batch reading','docs/BACKENDS.md')],
   ballast: ['Brine Ballast', 17, 'A blackened tank with one oxblood band and an amber sight glass full of salt-pan brine. It steadies the readings: an instrument that is sure of everything learns to say how sure.', anno('Calibration and thresholds','crates/anno-eval/src/eval/threshold_analysis.rs')],
-  spares: ['Spare Lenses', 18, 'Five crystal blanks, ground and proof-marked at the Glinnery, glowing rose in a pearl-chrome case. Carry them and the dish re-seats from your own locker instead of ours. Buy the full case: Lantern Shoal is a long sail when the dish goes dark.', anno('Site cache, not Anno','docs/BACKENDS.md')],
+  spares: ['Spare Lenses', 18, 'Five rose crystal blanks, ground and proof-marked at the Glinnery, in a blue-chrome case. Carry them and the dish re-seats from your own locker instead of ours. Buy the full case: Lantern Shoal is a long sail when the dish goes dark.', anno('Site cache, not Anno','docs/BACKENDS.md')],
   plating: ['Press Plates', 19, 'Raw steel printing plates hung on a chain, one edition of a notice to each, the top plate striped for the press floor. Lay two side by side and the names that came and went between printings stand out at once.', anno('Publication edition comparison','crates/anno/src/publication.rs')],
   warrant: ['Registry Warrant', 20, 'A white card under a red seal from the Soundings Office. It lets the bearer etch new hulls into a vessel register. The clerk issues one to any pilot whose filings hold up, and takes it back from any pilot whose do not.', anno('Lexicon insert (LexiconNER)','crates/anno/src/backends/lexicon.rs')],
   survey: ['Survey License', 21, 'A frosted card with the Proof Eye in its corner, issued on the Low Bell quay. The Glinnery sells to licensed strangers and nobody else; this card says the mail desk will vouch for you. Lose it and the Glinnery will remember.', anno('GLiNERBiCandle','crates/anno/src/backends/gliner_bi_candle/')]
@@ -91,11 +91,12 @@ const SHIP_SPACE=12, STARTING_CREDITS=1850, PAYOUTS={notice:1200, mail:2500};
 const readers = ['pilot','crf','registry','heuristic','patterns'];
 // Outfit art atlases. Each is one uniform grid in row-major order; catalog[id][1] is the cell
 // index in both. ATLAS holds the grid icons and the rail's fitted-reader icon (4 columns by 6 rows
-// of 160x128, i.e. 4x the 40x32 slot); PREVIEWS holds the Outfitter's 200x200 pictures (4 by 6 of
-// 400x400). Cells 0-7 are the reader outfits; cells 8-19 hold further outfits and 20-21 the two license cards, listed in
+// of 40x32, the slot size, each cut from the finished 200 px picture); PREVIEWS holds the Outfitter's
+// 200x200 pictures (4 by 6). Both are built at their final size and dithered to 15-bit colour.
+// Cells 0-7 are the reader outfits; cells 8-19 hold further outfits and 20-21 the two license cards, listed in
 // assets/provenance.json. The stylesheet fits each sprite to its slot at the cell's aspect ratio.
-const ATLAS = {src:'assets/catalog.webp?v=art10', columns:4, rows:6, cell:[160,128]};
-const PREVIEWS = {src:'assets/previews.webp?v=art10', columns:4, rows:6, cell:[400,400]};
+const ATLAS = {src:'assets/catalog.webp?v=art11', columns:4, rows:6, cell:[40,32]};
+const PREVIEWS = {src:'assets/previews.webp?v=art11', columns:4, rows:6, cell:[200,200]};
 for(const [prefix,atlas] of [['atlas',ATLAS],['preview',PREVIEWS]]){
   const style=document.documentElement.style;
   style.setProperty('--'+prefix,'url("'+atlas.src+'")');
@@ -103,8 +104,8 @@ for(const [prefix,atlas] of [['atlas',ATLAS],['preview',PREVIEWS]]){
   style.setProperty('--'+prefix+'-rows',atlas.rows);
   style.setProperty('--'+prefix+'-cell-w',atlas.cell[0]);
   style.setProperty('--'+prefix+'-cell-h',atlas.cell[1]);
-  // A cell smaller than its slot is enlarged; keep its pixels square instead of smearing them.
-  style.setProperty('--'+prefix+'-render',atlas.cell[0]<100?'pixelated':'auto');
+  // The pictures are dithered at their final size; keep their pixels square instead of smearing them.
+  style.setProperty('--'+prefix+'-render','pixelated');
 }
 const benchCards = {
   pilot: ['Bridge crossfeed','Patterns only','Crossfeed','Iona Vale at Low Bell. Mail iona@example.org.'],
@@ -229,7 +230,7 @@ function el(tag,text,cls) {
 }
 // Hail portraits. Each picture is decoded before any slot shows it; until then, or if the file
 // never arrives, its slots stay hidden and the text simply runs the full width.
-const PORTRAITS={vale:'assets/portrait-vale.webp',clerk:'assets/portrait-clerk.webp',quay:'assets/portrait-quay.webp',glinnery:'assets/portrait-glinnery.webp'};
+const PORTRAITS={vale:'assets/portrait-vale.webp?v=art11',clerk:'assets/portrait-clerk.webp?v=art11',quay:'assets/portrait-quay.webp?v=art11',glinnery:'assets/portrait-glinnery.webp?v=art11'};
 const PORTRAIT_NAMES={vale:'Captain Iona Vale',clerk:'The Soundings Office clerk',quay:'The Low Bell quay master',glinnery:'A Glinnery proving officer'};
 const portraitReady={};
 function showPortraitSlots(){
@@ -629,7 +630,7 @@ function draw(rerun=false) {
   if(!docked)showService(false);
   if(atLowBell){
     const vista=$('#lowbell-vista');
-    if(!vista.hasAttribute('src'))vista.src='assets/low-bell.webp?v=art5';
+    if(!vista.hasAttribute('src'))vista.src='assets/low-bell.webp?v=art11';
     const result=routes[state.route];
     $('#quay-outcome').textContent=result.arrival;
     $('#quay-dialog-copy').textContent=result.arrival;
@@ -852,7 +853,7 @@ function drawFlight(){
   const vista=$('#approach-vista');
   vista.hidden=position!=='choose';
   if(position==='choose'){
-    if(!vista.hasAttribute('src'))vista.src='assets/approach.webp?v=art4';
+    if(!vista.hasAttribute('src'))vista.src='assets/approach.webp?v=art11';
     title.textContent='Set course for Low Bell';
     const touch=matchMedia('(pointer: coarse)').matches;
     message.textContent='The mail is aboard. Plot a course on the chart before clearing the berth.'+(touch?'':' Press C for the chart.');

@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="port.css?v=fix4"><script>/* Scale the 1024x768 screen to the window on desktop; phones keep the reflowed layout. */(()=>{const r=document.documentElement;function stage(){const w=innerWidth,h=innerHeight;if(w<820||h<560){r.classList.remove('staged');r.style.zoom='';window.stageZoom=1;return}const z=Math.min(w/1024,h/768);r.style.zoom=z;r.classList.add('staged');window.stageZoom=z;const W=w/z,H=h/z;r.style.setProperty('--sx',Math.max(0,Math.floor((W-1024)/2))+'px');r.style.setProperty('--sy',Math.max(0,Math.floor((H-768)/2))+'px');r.style.setProperty('--H',Math.floor(H)+'px')}stage();addEventListener('resize',stage)})()</script></head>
 <body><main>
 <section id="port" aria-label="Docked at Saltglass Reach">
-<img class="vista" src="assets/saltglass.webp?v=art5" width="612" height="285" alt="Rose salt pans under a violet dusk, a long pier of plain piles and a row of slender lighthouse towers with glowing lamps, and a large pale moon.">
+<img class="vista" src="assets/saltglass.webp?v=art11" width="612" height="285" alt="Cracked grey salt crust under a slate sky before dawn, one band of rose light along the horizon, a line of stone piles and three small lighthouse towers, black shale in the foreground.">
 <div class="console metal">
 <h1 class="port-title" id="heading" tabindex="-1">Saltglass Reach</h1>
 <nav class="bank" aria-label="Port services"><button data-screen="ledger">Port Ledger</button><button data-screen="lab">Reader Lab</button><button data-screen="board">Dispatch Board</button></nav>
@@ -13,7 +13,7 @@
 </article>
 </div></section>
 <section id="low-bell-port" aria-labelledby="lowbell-heading" hidden>
-  <img class="vista" id="lowbell-vista" width="612" height="285" alt="A stone quay in teal water under a copper evening sky, a squat lamp tower with an amber dome and two thin relay masts.">
+  <img class="vista" id="lowbell-vista" width="612" height="285" alt="Rain over a basalt harbour on a grey day: a dark stone quay in teal water, a squat lamp tower and two thin relay masts under tall columnar cliffs, wet black boulders in front.">
   <div class="console metal">
     <h1 class="port-title" id="lowbell-heading" tabindex="-1">Low Bell Quay</h1>
     <nav class="bank" aria-label="Quay services"><button id="quay-receipt">Quay Receipt</button></nav>

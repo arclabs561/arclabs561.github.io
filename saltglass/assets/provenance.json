@@ -4,30 +4,68 @@
   "google_gemini_api_additional_terms": "https://ai.google.dev/gemini-api/terms",
   "note": "Generated through OpenRouter with Google Gemini 3 Pro Image. Google states it does not claim ownership of generated content; images carry an invisible SynthID watermark. No third-party image was used as an input, reference or style guide."
  },
- "processing": "Outfit art (fifth pass, low-key lighting and small accents per item, after a measured colour study; shared license card template): each picture generated text-only (no reference images) as a period-style product render on black; previews.webp holds them at 400 px in a 4x6 grid in this order: register, receiver, tide, pilot, drum, gazetteer, sorter, shutter, officer, etcher, namesake, plotter, tideclock, foglamp, sounding, mast, mailhold, ballast, spares, plating, warrant, survey. Landscapes, ship and flight sprites as described in their entries: centre crops and Lanczos resizes, letterbox rows trimmed, black keyed to alpha for sprites.",
+ "processing": "Period finish (sixth pass, after a measured style-gap study): every outfit picture, grid icon, landing picture, the orbit view and the hail portraits are built at their final display size (outfits 200x200, icons 40x32, landings 612x285, portraits 96x96), sharpened by the 2x / unsharp mask / halve step and dithered to 15-bit colour (5 bits per channel, Floyd-Steinberg), then saved as lossless WebP so the grain survives. Outfits are recomposed from their masters with the camera pushed in: the object fills most of the frame, about half are cut by a frame edge, and most sit on a dim, code-drawn hull plate or bay wall; each maker gets its own metal cast and about a third of the items are achromatic. previews.webp holds the 200 px pictures in a 4x6 grid in this order: register, receiver, tide, pilot, drum, gazetteer, sorter, shutter, officer, etcher, namesake, plotter, tideclock, foglamp, sounding, mast, mailhold, ballast, spares, plating, warrant, survey. Generated pictures are text-only prompts (no reference images); the license cards are generated blank and carry real pixel-font text set afterwards. Ship and flight sprites, stations, the housing texture and the ship information picture are unchanged from the fifth pass.",
  "assets": {
-  "catalog.webp": "Each grid tile is the matching previews.webp picture, centre-cropped to 5:4 and scaled to 160x128.",
+  "catalog.webp": "Grid icons, 40x32 each (the slot size), 4x6 in the previews.webp order. Each is cut from the finished, dithered 200 px picture: a tight 5:4 box around the object (4 px pad, clamped to the frame), box-scaled to 40x32, then rgb555_fs again. WebP lossless.",
   "saltglass.webp": {
    "model": "google/gemini-3-pro-image",
    "response_model": "google/gemini-3-pro-image",
    "provider": "Google",
-   "date": "2026-12-01T12:29:32.037465+00:00",
+   "generation_id": "gen-1796142685-THZeHxvJEQRlmzhJxl5B",
+   "date": "2026-12-01T16:31:55.546578+00:00",
    "aspect_ratio": "21:9",
    "image_size": "2K",
-   "style_references": [
-    "lowbell-a.png"
+   "style_references": [],
+   "prompt": "A wide landscape picture rendered with a 1990s home-computer landscape program: fractal height-field terrain with materials banded by slope and altitude, crisp noisy fractal rock sharp to the pixel, buildings made only of smooth shaded primitive shapes (cylinders, cones, boxes) with no texture, one hard sun or one light source with flat ambient fill, no global illumination, no soft shadows. Uniformly sharp to the horizon, no depth of field, no glow halos, no bloom. Earth and stone neutrals (grey, umber, slate, bone) over most of the frame; exactly ONE saturated element in the whole picture, named below; everything else muted and dark. A near-black foreground mass of rock touching the bottom edge and one side edge. Low overall key, darker than a photograph. Horizon about 45 percent from the top. Every surface carries visible noisy procedural texture. No people, no text, no logos, no border, no photographic realism, no pixel-art, no retro stair-step aliasing. The one saturated element: a narrow band of deep rose-red dawn light along the horizon sky. Scene: Saltglass, a high salt plateau in the last hour before dawn. A cold slate-grey sky above the band; a wide flat plain of cracked grey-white salt crust going dark toward the viewer; low dark shale bluffs in 3 layered depth planes; a straight line of plain stone pier piles crossing the salt; three slender pale stone lighthouse towers far off, each a small unlit cylinder with a tiny white lamp. Dry, clear, still air, a few thin flat streaks of cloud. Foreground: a black shale ledge across the bottom and the left edge. The salt crust has a crisp polygonal crack pattern and a few small flat brine pools that mirror the rose band; the pier piles and towers stand in the right midground, larger and clearly modelled; the shale bluffs carry crisp noisy fractal strata.",
+   "master_sha256": "9122a4159e6ea686bf8ae17437854c96c8e673003d60d3e70ee4775231bb215d",
+   "post": [
+    "trim to 612:285 (centre)",
+    "low key: levels black 10 white 245, gamma 1.18",
+    "saturation capped at 0.25 outside one hue band; band saturation x1.1",
+    "foreground ramp: value falls to 0.22 at the bottom edge from 70% down",
+    "lasik: box 2x, unsharp mask 120% r1 t0, halve to 612x285",
+    "rgb555_fs",
+    "WebP lossless"
    ],
-   "prompt": "The attached image is our own picture of another port in the same game: match its rendering style exactly (1990s landscape-program look, noisy fractal terrain textures, textured cloud deck, smooth primitive buildings, flat fog banks), but not its scene or colours.\n\nA wide landscape picture rendered with a 1990s home-computer landscape program: fractal height-field terrain with materials banded by slope and altitude, crisp noisy fractal rock sharp to the pixel, an infinite mirror-flat water plane, buildings made only of smooth shaded primitive shapes (cylinders, cones, spheres, boxes) with no texture, one hard low sun with flat ambient fill, no global illumination, no soft shadows, slight edge aliasing. A procedural cloud layer of crisp repeating fractal puffs and long streaks on a flat cloud plane receding to the horizon. Distant ridges stay crisp and contrasty as layered silhouettes in 3 to 5 depth planes; mist lies as a flat coloured fog bank with a hard top edge pooled at the cliff bases. Darker overall key, true blacks in the foreground rock, small hot highlights only on water and lamps. Horizon about 45 percent from the top. Every surface carries visible noisy procedural texture: grainy fractal rock, fine procedural ripple noise on the water and brine, fractal noise inside the cloud puffs; nothing looks like flat vector illustration or low-poly art. Colours rich but not neon, slightly unnatural but harmonious, one dominant hue family. No people, no text, no logos, no border, no photographic realism, no green, no aurora.\n\nScene: a salt-flat harbor at dusk. Sky: a deep blue-violet vault grading to saturated peach and rose at the horizon, the cloud puffs lit hot pink underneath by a low sun just above the left horizon. Below: a grid of rectangular salt evaporation pans separated by straight bone-white salt dykes, filled with mirror-still brine in strong wine-red and coral, reflecting the sky. Left foreground: a dark fractal basalt headland. From it a long plain pier — a flat beam on cylindrical piles — runs out to the right. Several tall slender smooth lighthouse towers at staggered distances, each a plain matte cylinder topped by a glowing white sphere, the nearest rising to about two thirds of the frame height at the pier head, all mirrored in the brine. A small white boat beside the pier. Right: layered fractal cliffs receding in crisp planes with a flat rose fog bank at their base. Upper right: one large pale moon as a hard-edged disc with a faint halo, and one small moon."
+   "hue_band": [
+    [
+     0.9,
+     1.0
+    ],
+    [
+     0.0,
+     0.04
+    ]
+   ],
+   "replaces": "the earlier dusk salt-pan / copper-evening pictures (both dusk, pastel, full-frame colour)"
   },
   "low-bell.webp": {
    "model": "google/gemini-3-pro-image",
    "response_model": "google/gemini-3-pro-image",
    "provider": "Google",
-   "date": "2026-12-01T12:28:46.993086+00:00",
+   "generation_id": "gen-1796142715-VYz29kwF1pRTmRC8etrP",
+   "date": "2026-12-01T16:32:23.475190+00:00",
    "aspect_ratio": "21:9",
    "image_size": "2K",
    "style_references": [],
-   "prompt": "A wide landscape picture rendered with a 1990s home-computer landscape program: fractal height-field terrain with materials banded by slope and altitude, crisp noisy fractal rock sharp to the pixel, an infinite mirror-flat water plane, buildings made only of smooth shaded primitive shapes (cylinders, cones, spheres, boxes) with no texture, one hard low sun with flat ambient fill, no global illumination, no soft shadows, slight edge aliasing. A procedural cloud layer of crisp repeating fractal puffs and long streaks on a flat cloud plane receding to the horizon. Distant ridges stay crisp and contrasty as layered silhouettes in 3 to 5 depth planes; mist lies as a flat coloured fog bank with a hard top edge pooled at the cliff bases. Darker overall key, true blacks in the foreground rock, small hot highlights only on water and lamps. Horizon about 45 percent from the top. Colours saturated, slightly unnatural but harmonious, one dominant hue family. No people, no text, no logos, no border, no photographic realism, no green, no aurora.\n\nScene: a small fishing and relay station at dusk. Sky: a copper and burnt-orange glow at the horizon grading up into deep teal-blue, cloud puffs lit orange underneath. A short massive quay of pale smooth blocks runs into glassy deep teal water that mirrors the sky. On the quay: a squat smooth truncated-cone tower with a dark slot and a glowing amber dome on top, and two tall thin relay masts made of simple cylinders and thin lines, each tipped with a small glowing amber sphere. Low smooth box sheds with one lit window. Right: a dark fractal headland with crisp noisy rock. Far distance: flat pale shoals and a flat teal fog bank with a hard top edge. Foreground: rough noisy fractal rocks falling to true black."
+   "prompt": "A wide landscape picture rendered with a 1990s home-computer landscape program: fractal height-field terrain with materials banded by slope and altitude, crisp noisy fractal rock sharp to the pixel, buildings made only of smooth shaded primitive shapes (cylinders, cones, boxes) with no texture, one hard sun or one light source with flat ambient fill, no global illumination, no soft shadows. Uniformly sharp to the horizon, no depth of field, no glow halos, no bloom. Earth and stone neutrals (grey, umber, slate, bone) over most of the frame; exactly ONE saturated element in the whole picture, named below; everything else muted and dark. A near-black foreground mass of rock touching the bottom edge and one side edge. Low overall key, darker than a photograph. Horizon about 45 percent from the top. Every surface carries visible noisy procedural texture. No people, no text, no logos, no border, no photographic realism, no pixel-art, no retro stair-step aliasing. The one saturated element: the sea, a band of deep saturated teal-green water. Scene: Low Bell, a basalt harbour on a grey overcast day in drizzle: a flat low grey cloud ceiling, slanting fine rain streaks, a flat grey fog bank with a hard top edge hiding the far headlands. Dark columnar basalt cliffs in layered depth planes. A short massive quay of dark grey stone blocks runs into the teal water; on it a squat grey truncated-cone lamp tower with an unlit dome and two thin relay masts of plain cylinders. Foreground: wet black basalt boulders across the bottom and the right edge. The teal water carries fine procedural ripple noise and dark mirrored reflections of the cliffs and quay; the quay is seen at an angle, receding.",
+   "master_sha256": "5bc7ef778e33be20674c6f2da377b7f2cbfbf294b8df8dd90ce77147ee0a69f1",
+   "post": [
+    "trim to 612:285 (centre)",
+    "low key: levels black 10 white 245, gamma 1.18",
+    "saturation capped at 0.25 outside one hue band; band saturation x1.1",
+    "value x1.7 inside the band",
+    "lasik: box 2x, unsharp mask 120% r1 t0, halve to 612x285",
+    "rgb555_fs",
+    "WebP lossless"
+   ],
+   "hue_band": [
+    [
+     0.4,
+     0.56
+    ]
+   ],
+   "replaces": "the earlier dusk salt-pan / copper-evening pictures (both dusk, pastel, full-frame colour)"
   },
   "approach.webp": {
    "model": "google/gemini-3-pro-image",
@@ -35,7 +73,17 @@
    "provider": "Google",
    "date": "2026-12-01T02:17:29.112761+00:00",
    "aspect_ratio": "21:9",
-   "prompt": "A view from space rendered as a late-1990s raytraced 3D scene: a single planet against black space with a sparse field of small sharp white stars, hard light from the left, the night side falling to true black. The planet is a salt world: wide bone-white salt flats and crusted plains, scattered rose-pink and deep wine-red brine lakes, dark slate-grey seas, thin pale cloud streaks, a faint thin grey atmospheric rim. The planet sits right of center and fills about 70 percent of the frame height. Two small pale bone-white moons to the left, one larger and one tiny. Crisp procedural surface detail, slightly synthetic. No nebula, no glow, no lens flare, no purple, no green, no blue ocean, no text, no border."
+   "prompt": "A view from space rendered as a late-1990s raytraced 3D scene: a single planet against black space with a sparse field of small sharp white stars, hard light from the left, the night side falling to true black. The planet is a salt world: wide bone-white salt flats and crusted plains, scattered rose-pink and deep wine-red brine lakes, dark slate-grey seas, thin pale cloud streaks, a faint thin grey atmospheric rim. The planet sits right of center and fills about 70 percent of the frame height. Two small pale bone-white moons to the left, one larger and one tiny. Crisp procedural surface detail, slightly synthetic. No nebula, no glow, no lens flare, no purple, no green, no blue ocean, no text, no border.",
+   "period_finish": {
+    "date": "2026-12-01",
+    "source": "the previous 2x site file",
+    "source_sha256": "e15d0ee41a4fc7b2f3396ff852d2083ed8963cfe0f7b0946bc0962e971e967aa",
+    "post": [
+     "lasik: box 2x, unsharp mask 120% r1 t0, halve to 612x285",
+     "rgb555_fs",
+     "WebP lossless"
+    ]
+   }
   },
   "shearwater.webp": {
    "model": "google/gemini-3-pro-image",
@@ -73,7 +121,25 @@
     "date": "2026-12-01T13:47:01.509282+00:00",
     "aspect_ratio": "1:1",
     "style_references": [],
-    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the side, most of the object falling into deep shadow, small tight specular glints rather than broad white blooms, no top light. Pure solid black background. The object fills about a third to half of the frame, centred or along a gentle axis. Colour lives only in small places: a tip, a band, a lamp, a glow inside glass, or energy leaving the object. No people, no text, no letters, no numerals, no logos, no interface, no border. Civilian dockside equipment: bright chrome and mid-grey gunmetal, milky white glass, plain and friendly forms. At most one small coloured lamp or glow.  Object: a vessel register: a short stack of milky glass discs on a chrome axle in a squat chrome cradle with a crank, one tiny red lamp."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the side, most of the object falling into deep shadow, small tight specular glints rather than broad white blooms, no top light. Pure solid black background. The object fills about a third to half of the frame, centred or along a gentle axis. Colour lives only in small places: a tip, a band, a lamp, a glow inside glass, or energy leaving the object. No people, no text, no letters, no numerals, no logos, no interface, no border. Civilian dockside equipment: bright chrome and mid-grey gunmetal, milky white glass, plain and friendly forms. At most one small coloured lamp or glow.  Object: a vessel register: a short stack of milky glass discs on a chrome axle in a squat chrome cradle with a crank, one tiny red lamp.",
+    "master_sha256": "364f138954f62786b043cc1c9ec00dc67a39c623711221c5833193cffc15c7cf",
+    "recomposed": "2026-12-01",
+    "staging": {
+     "background": "plate",
+     "cut_edge": "r",
+     "object_bbox_share": 0.931,
+     "frame_edges_touched": 2
+    },
+    "colour": "achromatic (keep)",
+    "post": [
+     "object mask: luma key above 0.035, 3px open, 7px close, holes filled",
+     "square crop window pushed in on the object (whole: object ~92% of the frame; cut: overruns the named edge), Lanczos to 400x400",
+     "colour: maker metal cast as a grey-ramp remap (gain on low-saturation pixels, strength 0.65), accents x1.12 saturation and x1.28 value; or achromatic (grey: all colour dropped; keep: one small lamp or readout kept)",
+     "composite over a code-drawn dim hull plate or bay wall (seeded, monochrome noise, key from the upper left, maker cast) with a soft drop shadow, or over black",
+     "lasik: box 2x, unsharp mask 150% r1 t0, halve to 200x200",
+     "rgb555_fs: 5 bits per channel, Floyd-Steinberg, bit-replicated",
+     "WebP lossless"
+    ]
    },
    "receiver": {
     "model": "google/gemini-3-pro-image",
@@ -82,16 +148,55 @@
     "date": "2026-12-01T13:39:46.708215+00:00",
     "aspect_ratio": "1:1",
     "style_references": [],
-    "prompt": "Product render of a compact listening dish instrument floating against pure black: a polished mirror-chrome parabolic dish made of faceted cut-crystal panels, mounted on a gunmetal yoke with machined cooling slots and a blue-steel base. At the dish's focus, a small glowing violet crystal emitter crackles with thin violet arcs. On the base, a thumbnail-sized faceted violet lens in a knurled chrome bezel ringed with a thin crimson band. Single hard white key light from upper left, sharp specular highlights, no fill light, three-quarter view from slightly below, late-1990s pre-rendered 3D look for a space trading game, crisp edges, mostly chrome and gunmetal with the violet only at the emitter and the small lens. No text, no letters, pure black background."
+    "prompt": "Product render of a compact listening dish instrument floating against pure black: a polished mirror-chrome parabolic dish made of faceted cut-crystal panels, mounted on a gunmetal yoke with machined cooling slots and a blue-steel base. At the dish's focus, a small glowing violet crystal emitter crackles with thin violet arcs. On the base, a thumbnail-sized faceted violet lens in a knurled chrome bezel ringed with a thin crimson band. Single hard white key light from upper left, sharp specular highlights, no fill light, three-quarter view from slightly below, late-1990s pre-rendered 3D look for a space trading game, crisp edges, mostly chrome and gunmetal with the violet only at the emitter and the small lens. No text, no letters, pure black background.",
+    "master_sha256": "0234ed7a1f8b52fde9015965886e8f6795de1f0640f09368543c409780a40183",
+    "recomposed": "2026-12-01",
+    "staging": {
+     "background": "black",
+     "cut_edge": "t",
+     "object_bbox_share": 0.965,
+     "frame_edges_touched": 3
+    },
+    "colour": "maker cast glinnery",
+    "post": [
+     "object mask: luma key above 0.035, 3px open, 7px close, holes filled",
+     "square crop window pushed in on the object (whole: object ~92% of the frame; cut: overruns the named edge), Lanczos to 400x400",
+     "colour: maker metal cast as a grey-ramp remap (gain on low-saturation pixels, strength 0.65), accents x1.12 saturation and x1.28 value; or achromatic (grey: all colour dropped; keep: one small lamp or readout kept)",
+     "composite over a code-drawn dim hull plate or bay wall (seeded, monochrome noise, key from the upper left, maker cast) with a soft drop shadow, or over black",
+     "lasik: box 2x, unsharp mask 150% r1 t0, halve to 200x200",
+     "rgb555_fs: 5 bits per channel, Floyd-Steinberg, bit-replicated",
+     "WebP lossless"
+    ]
    },
    "tide": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T13:47:01.190073+00:00",
+    "generation_id": "gen-1796142500-de1YuVEepumHXWRyk2mE",
+    "date": "2026-12-01T16:28:37.884572+00:00",
     "aspect_ratio": "1:1",
+    "image_size": "1K",
     "style_references": [],
-    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the side, most of the object falling into deep shadow, small tight specular glints rather than broad white blooms, no top light. Pure solid black background. The object fills about a third to half of the frame, centred or along a gentle axis. Colour lives only in small places: a tip, a band, a lamp, a glow inside glass, or energy leaving the object. No people, no text, no letters, no numerals, no logos, no interface, no border. Government survey instruments: matte black bodies with bright chrome end-cuffs and rims, gunmetal housings, a red tip or a small cool-blue readout as the only colour. Severe, symmetrical, official.  Object: a tide comparator: a black enamel box with two grey-cream tape reels on top and a nickel read head, one small cool-blue readout."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the upper left, most of the object falling into deep shadow, small round specular highlights, no top light. Pure solid black background. The object is large and fills most of the frame. Smooth clean painted metal with panel lines; no edge wear, no scratches, no grime, no star-shaped glints, no light beams or cones. No people, no text, no letters, no numerals, no logos, no interface, no border. Government survey instruments: matte black enamel bodies, bright chrome rims, gunmetal housings. Object: a tide comparator: a black enamel box seen in three-quarter view from above, two grey-cream tape reels on top, a nickel read head between them, and one small cool-blue readout window that is blank (a plain lit pane with no characters). All faces of the box are plain, with no lettering, no plates and no stickers.",
+    "master_sha256": "e8d2c6453bee1bf29fec910a9c1006e6765424b6678a848aabb446a1ebb1b8f4",
+    "replaces": "the earlier tide picture (lettering on the box)",
+    "recomposed": "2026-12-01",
+    "staging": {
+     "background": "plate",
+     "cut_edge": null,
+     "object_bbox_share": 0.745,
+     "frame_edges_touched": 1
+    },
+    "colour": "achromatic (grey)",
+    "post": [
+     "object mask: luma key above 0.035, 3px open, 7px close, holes filled",
+     "square crop window pushed in on the object (whole: object ~92% of the frame; cut: overruns the named edge), Lanczos to 400x400",
+     "colour: maker metal cast as a grey-ramp remap (gain on low-saturation pixels, strength 0.65), accents x1.12 saturation and x1.28 value; or achromatic (grey: all colour dropped; keep: one small lamp or readout kept)",
+     "composite over a code-drawn dim hull plate or bay wall (seeded, monochrome noise, key from the upper left, maker cast) with a soft drop shadow, or over black",
+     "lasik: box 2x, unsharp mask 150% r1 t0, halve to 200x200",
+     "rgb555_fs: 5 bits per channel, Floyd-Steinberg, bit-replicated",
+     "WebP lossless"
+    ]
    },
    "pilot": {
     "model": "google/gemini-3-pro-image",
@@ -100,7 +205,25 @@
     "date": "2026-12-01T13:47:01.184336+00:00",
     "aspect_ratio": "1:1",
     "style_references": [],
-    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the side, most of the object falling into deep shadow, small tight specular glints rather than broad white blooms, no top light. Pure solid black background. The object fills about a third to half of the frame, centred or along a gentle axis. Colour lives only in small places: a tip, a band, a lamp, a glow inside glass, or energy leaving the object. No people, no text, no letters, no numerals, no logos, no interface, no border. Rugged harbour-yard gear: blackened, scuffed steel with heavy bolts and clamp bands, one narrow stripe of teal-green enamel, sometimes a yellow-and-black hazard stripe, glass tubes or lenses as the only light.  Object: a harbor pilot's sighting instrument: a blackened steel sighting arm with one teal enamel stripe, pivoting over a chrome arc scale on a heavy base."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the side, most of the object falling into deep shadow, small tight specular glints rather than broad white blooms, no top light. Pure solid black background. The object fills about a third to half of the frame, centred or along a gentle axis. Colour lives only in small places: a tip, a band, a lamp, a glow inside glass, or energy leaving the object. No people, no text, no letters, no numerals, no logos, no interface, no border. Rugged harbour-yard gear: blackened, scuffed steel with heavy bolts and clamp bands, one narrow stripe of teal-green enamel, sometimes a yellow-and-black hazard stripe, glass tubes or lenses as the only light.  Object: a harbor pilot's sighting instrument: a blackened steel sighting arm with one teal enamel stripe, pivoting over a chrome arc scale on a heavy base.",
+    "master_sha256": "8bb166463af17bd9d0feb7e6fe48f132548abc09b2910345cac1b6451976fe4d",
+    "recomposed": "2026-12-01",
+    "staging": {
+     "background": "bay",
+     "cut_edge": "r",
+     "object_bbox_share": 0.926,
+     "frame_edges_touched": 1
+    },
+    "colour": "maker cast yards",
+    "post": [
+     "object mask: luma key above 0.035, 3px open, 7px close, holes filled",
+     "square crop window pushed in on the object (whole: object ~92% of the frame; cut: overruns the named edge), Lanczos to 400x400",
+     "colour: maker metal cast as a grey-ramp remap (gain on low-saturation pixels, strength 0.65), accents x1.12 saturation and x1.28 value; or achromatic (grey: all colour dropped; keep: one small lamp or readout kept)",
+     "composite over a code-drawn dim hull plate or bay wall (seeded, monochrome noise, key from the upper left, maker cast) with a soft drop shadow, or over black",
+     "lasik: box 2x, unsharp mask 150% r1 t0, halve to 200x200",
+     "rgb555_fs: 5 bits per channel, Floyd-Steinberg, bit-replicated",
+     "WebP lossless"
+    ]
    },
    "drum": {
     "model": "google/gemini-3-pro-image",
@@ -109,7 +232,25 @@
     "date": "2026-12-01T13:47:01.249584+00:00",
     "aspect_ratio": "1:1",
     "style_references": [],
-    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the side, most of the object falling into deep shadow, small tight specular glints rather than broad white blooms, no top light. Pure solid black background. The object fills about a third to half of the frame, centred or along a gentle axis. Colour lives only in small places: a tip, a band, a lamp, a glow inside glass, or energy leaving the object. No people, no text, no letters, no numerals, no logos, no interface, no border. Government survey instruments: matte black bodies with bright chrome end-cuffs and rims, gunmetal housings, a red tip or a small cool-blue readout as the only colour. Severe, symmetrical, official.  Object: a context drum: a horizontal black drum with dark ivory ribs on a black spindle, chrome end-caps, one tiny cool-blue readout window."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the side, most of the object falling into deep shadow, small tight specular glints rather than broad white blooms, no top light. Pure solid black background. The object fills about a third to half of the frame, centred or along a gentle axis. Colour lives only in small places: a tip, a band, a lamp, a glow inside glass, or energy leaving the object. No people, no text, no letters, no numerals, no logos, no interface, no border. Government survey instruments: matte black bodies with bright chrome end-cuffs and rims, gunmetal housings, a red tip or a small cool-blue readout as the only colour. Severe, symmetrical, official.  Object: a context drum: a horizontal black drum with dark ivory ribs on a black spindle, chrome end-caps, one tiny cool-blue readout window.",
+    "master_sha256": "1d54a38d5e758300d2ecd2ecdacdfd136270b4481b0c33e5e2c8e2921cd81ef0",
+    "recomposed": "2026-12-01",
+    "staging": {
+     "background": "plate",
+     "cut_edge": "l",
+     "object_bbox_share": 0.684,
+     "frame_edges_touched": 1
+    },
+    "colour": "achromatic (keep)",
+    "post": [
+     "object mask: luma key above 0.035, 3px open, 7px close, holes filled",
+     "square crop window pushed in on the object (whole: object ~92% of the frame; cut: overruns the named edge), Lanczos to 400x400",
+     "colour: maker metal cast as a grey-ramp remap (gain on low-saturation pixels, strength 0.65), accents x1.12 saturation and x1.28 value; or achromatic (grey: all colour dropped; keep: one small lamp or readout kept)",
+     "composite over a code-drawn dim hull plate or bay wall (seeded, monochrome noise, key from the upper left, maker cast) with a soft drop shadow, or over black",
+     "lasik: box 2x, unsharp mask 150% r1 t0, halve to 200x200",
+     "rgb555_fs: 5 bits per channel, Floyd-Steinberg, bit-replicated",
+     "WebP lossless"
+    ]
    },
    "gazetteer": {
     "model": "google/gemini-3-pro-image",
@@ -118,7 +259,25 @@
     "date": "2026-12-01T13:47:01.097625+00:00",
     "aspect_ratio": "1:1",
     "style_references": [],
-    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the side, most of the object falling into deep shadow, small tight specular glints rather than broad white blooms, no top light. Pure solid black background. The object fills about a third to half of the frame, centred or along a gentle axis. Colour lives only in small places: a tip, a band, a lamp, a glow inside glass, or energy leaving the object. No people, no text, no letters, no numerals, no logos, no interface, no border. Civilian dockside equipment: bright chrome and mid-grey gunmetal, milky white glass, plain and friendly forms. At most one small coloured lamp or glow.  Object: a port gazetteer: a half-open fan of thin glass plates on a dark chrome pivot, the plates lit from inside in cool azure."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the side, most of the object falling into deep shadow, small tight specular glints rather than broad white blooms, no top light. Pure solid black background. The object fills about a third to half of the frame, centred or along a gentle axis. Colour lives only in small places: a tip, a band, a lamp, a glow inside glass, or energy leaving the object. No people, no text, no letters, no numerals, no logos, no interface, no border. Civilian dockside equipment: bright chrome and mid-grey gunmetal, milky white glass, plain and friendly forms. At most one small coloured lamp or glow.  Object: a port gazetteer: a half-open fan of thin glass plates on a dark chrome pivot, the plates lit from inside in cool azure.",
+    "master_sha256": "3598a85f8120ea6a92f01d7375cec79bb207d3fab6cb6bcc14feff358c5e46e6",
+    "recomposed": "2026-12-01",
+    "staging": {
+     "background": "black",
+     "cut_edge": null,
+     "object_bbox_share": 0.745,
+     "frame_edges_touched": 0
+    },
+    "colour": "maker cast works",
+    "post": [
+     "object mask: luma key above 0.035, 3px open, 7px close, holes filled",
+     "square crop window pushed in on the object (whole: object ~92% of the frame; cut: overruns the named edge), Lanczos to 400x400",
+     "colour: maker metal cast as a grey-ramp remap (gain on low-saturation pixels, strength 0.65), accents x1.12 saturation and x1.28 value; or achromatic (grey: all colour dropped; keep: one small lamp or readout kept)",
+     "composite over a code-drawn dim hull plate or bay wall (seeded, monochrome noise, key from the upper left, maker cast) with a soft drop shadow, or over black",
+     "lasik: box 2x, unsharp mask 150% r1 t0, halve to 200x200",
+     "rgb555_fs: 5 bits per channel, Floyd-Steinberg, bit-replicated",
+     "WebP lossless"
+    ]
    },
    "sorter": {
     "model": "google/gemini-3-pro-image",
@@ -128,7 +287,25 @@
     "aspect_ratio": "1:1",
     "style_references": [],
     "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the side, most of the object falling into deep shadow, small tight specular glints rather than broad white blooms, no top light. Pure solid black background. The object fills about a third to half of the frame, centred or along a gentle axis. Colour lives only in small places: a tip, a band, a lamp, a glow inside glass, or energy leaving the object. No people, no text, no letters, no numerals, no logos, no interface, no border. Rugged harbour-yard gear: blackened, scuffed steel with heavy bolts and clamp bands, one narrow stripe of teal-green enamel, sometimes a yellow-and-black hazard stripe, glass tubes or lenses as the only light.  Object: a wire sorter: a grey bolted terminal block with three glass insulators glowing orange inside, short braided cables.",
-    "post": "white background flood-filled to black"
+    "post": [
+     "object mask: luma key above 0.035, 3px open, 7px close, holes filled",
+     "square crop window pushed in on the object (whole: object ~92% of the frame; cut: overruns the named edge), Lanczos to 400x400",
+     "colour: maker metal cast as a grey-ramp remap (gain on low-saturation pixels, strength 0.65), accents x1.12 saturation and x1.28 value; or achromatic (grey: all colour dropped; keep: one small lamp or readout kept)",
+     "composite over a code-drawn dim hull plate or bay wall (seeded, monochrome noise, key from the upper left, maker cast) with a soft drop shadow, or over black",
+     "lasik: box 2x, unsharp mask 150% r1 t0, halve to 200x200",
+     "rgb555_fs: 5 bits per channel, Floyd-Steinberg, bit-replicated",
+     "WebP lossless"
+    ],
+    "master_sha256": "c5087e2eac5b83e28d5e07cab74959fc5ecac2f168674d6c994137f866d854f7",
+    "recomposed": "2026-12-01",
+    "staging": {
+     "background": "plate",
+     "cut_edge": null,
+     "object_bbox_share": 0.8,
+     "frame_edges_touched": 0
+    },
+    "colour": "maker cast yards",
+    "master_note": "master not kept; recomposed from the 400 px picture in the art10 previews.webp"
    },
    "shutter": {
     "model": "google/gemini-3-pro-image",
@@ -137,7 +314,25 @@
     "date": "2026-12-01T13:47:00.958595+00:00",
     "aspect_ratio": "1:1",
     "style_references": [],
-    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the side, most of the object falling into deep shadow, small tight specular glints rather than broad white blooms, no top light. Pure solid black background. The object fills about a third to half of the frame, centred or along a gentle axis. Colour lives only in small places: a tip, a band, a lamp, a glow inside glass, or energy leaving the object. No people, no text, no letters, no numerals, no logos, no interface, no border. Civilian dockside equipment: bright chrome and mid-grey gunmetal, milky white glass, plain and friendly forms. At most one small coloured lamp or glow. The object rests on or emerges from a dark, barely lit starship hull panel. Object: a mail shutter: a square dark smoked-iris housing in chrome, the iris half open on a hot rose-magenta glowing core."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the side, most of the object falling into deep shadow, small tight specular glints rather than broad white blooms, no top light. Pure solid black background. The object fills about a third to half of the frame, centred or along a gentle axis. Colour lives only in small places: a tip, a band, a lamp, a glow inside glass, or energy leaving the object. No people, no text, no letters, no numerals, no logos, no interface, no border. Civilian dockside equipment: bright chrome and mid-grey gunmetal, milky white glass, plain and friendly forms. At most one small coloured lamp or glow. The object rests on or emerges from a dark, barely lit starship hull panel. Object: a mail shutter: a square dark smoked-iris housing in chrome, the iris half open on a hot rose-magenta glowing core.",
+    "master_sha256": "2c9a1e6f1cb4baf90660704e77f4db84091eaf2e9989ceff055d3ee528e3282c",
+    "recomposed": "2026-12-01",
+    "staging": {
+     "background": "bay",
+     "cut_edge": null,
+     "object_bbox_share": 0.772,
+     "frame_edges_touched": 0
+    },
+    "colour": "maker cast works",
+    "post": [
+     "object mask: luma key above 0.035, 3px open, 7px close, holes filled",
+     "square crop window pushed in on the object (whole: object ~92% of the frame; cut: overruns the named edge), Lanczos to 400x400",
+     "colour: maker metal cast as a grey-ramp remap (gain on low-saturation pixels, strength 0.65), accents x1.12 saturation and x1.28 value; or achromatic (grey: all colour dropped; keep: one small lamp or readout kept)",
+     "composite over a code-drawn dim hull plate or bay wall (seeded, monochrome noise, key from the upper left, maker cast) with a soft drop shadow, or over black",
+     "lasik: box 2x, unsharp mask 150% r1 t0, halve to 200x200",
+     "rgb555_fs: 5 bits per channel, Floyd-Steinberg, bit-replicated",
+     "WebP lossless"
+    ]
    },
    "officer": {
     "model": "google/gemini-3-pro-image",
@@ -146,7 +341,25 @@
     "date": "2026-12-01T13:47:01.326164+00:00",
     "aspect_ratio": "1:1",
     "style_references": [],
-    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the side, most of the object falling into deep shadow, small tight specular glints rather than broad white blooms, no top light. Pure solid black background. The object fills about a third to half of the frame, centred or along a gentle axis. Colour lives only in small places: a tip, a band, a lamp, a glow inside glass, or energy leaving the object. No people, no text, no letters, no numerals, no logos, no interface, no border. Rugged harbour-yard gear: blackened, scuffed steel with heavy bolts and clamp bands, one narrow stripe of teal-green enamel, sometimes a yellow-and-black hazard stripe, glass tubes or lenses as the only light.  Object: a watch officer's tracing instrument: a hinged gunmetal and chrome arm on a heavy base holding a long stylus with a tiny red tip."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the side, most of the object falling into deep shadow, small tight specular glints rather than broad white blooms, no top light. Pure solid black background. The object fills about a third to half of the frame, centred or along a gentle axis. Colour lives only in small places: a tip, a band, a lamp, a glow inside glass, or energy leaving the object. No people, no text, no letters, no numerals, no logos, no interface, no border. Rugged harbour-yard gear: blackened, scuffed steel with heavy bolts and clamp bands, one narrow stripe of teal-green enamel, sometimes a yellow-and-black hazard stripe, glass tubes or lenses as the only light.  Object: a watch officer's tracing instrument: a hinged gunmetal and chrome arm on a heavy base holding a long stylus with a tiny red tip.",
+    "master_sha256": "0665d2ea0909ca10219ca2c95df8d66942fd7cf3fa9030422a547599c57765d4",
+    "recomposed": "2026-12-01",
+    "staging": {
+     "background": "black",
+     "cut_edge": "b",
+     "object_bbox_share": 0.926,
+     "frame_edges_touched": 2
+    },
+    "colour": "maker cast yards",
+    "post": [
+     "object mask: luma key above 0.035, 3px open, 7px close, holes filled",
+     "square crop window pushed in on the object (whole: object ~92% of the frame; cut: overruns the named edge), Lanczos to 400x400",
+     "colour: maker metal cast as a grey-ramp remap (gain on low-saturation pixels, strength 0.65), accents x1.12 saturation and x1.28 value; or achromatic (grey: all colour dropped; keep: one small lamp or readout kept)",
+     "composite over a code-drawn dim hull plate or bay wall (seeded, monochrome noise, key from the upper left, maker cast) with a soft drop shadow, or over black",
+     "lasik: box 2x, unsharp mask 150% r1 t0, halve to 200x200",
+     "rgb555_fs: 5 bits per channel, Floyd-Steinberg, bit-replicated",
+     "WebP lossless"
+    ]
    },
    "etcher": {
     "model": "google/gemini-3-pro-image",
@@ -155,7 +368,25 @@
     "date": "2026-12-01T13:47:01.478076+00:00",
     "aspect_ratio": "1:1",
     "style_references": [],
-    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the side, most of the object falling into deep shadow, small tight specular glints rather than broad white blooms, no top light. Pure solid black background. The object fills about a third to half of the frame, centred or along a gentle axis. Colour lives only in small places: a tip, a band, a lamp, a glow inside glass, or energy leaving the object. No people, no text, no letters, no numerals, no logos, no interface, no border. Government survey instruments: matte black bodies with bright chrome end-cuffs and rims, gunmetal housings, a red tip or a small cool-blue readout as the only colour. Severe, symmetrical, official.  Object: an etching pen: a matte black engraving pen with chrome cuffs, a red tip and one thin red band, throwing a few tiny white sparks."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the side, most of the object falling into deep shadow, small tight specular glints rather than broad white blooms, no top light. Pure solid black background. The object fills about a third to half of the frame, centred or along a gentle axis. Colour lives only in small places: a tip, a band, a lamp, a glow inside glass, or energy leaving the object. No people, no text, no letters, no numerals, no logos, no interface, no border. Government survey instruments: matte black bodies with bright chrome end-cuffs and rims, gunmetal housings, a red tip or a small cool-blue readout as the only colour. Severe, symmetrical, official.  Object: an etching pen: a matte black engraving pen with chrome cuffs, a red tip and one thin red band, throwing a few tiny white sparks.",
+    "master_sha256": "4682ff07432770166cbf6da868793fc7bcf48969046148537c2e00e4167969ee",
+    "recomposed": "2026-12-01",
+    "staging": {
+     "background": "plate",
+     "cut_edge": "b",
+     "object_bbox_share": 0.936,
+     "frame_edges_touched": 1
+    },
+    "colour": "maker cast soundings",
+    "post": [
+     "object mask: luma key above 0.035, 3px open, 7px close, holes filled",
+     "square crop window pushed in on the object (whole: object ~92% of the frame; cut: overruns the named edge), Lanczos to 400x400",
+     "colour: maker metal cast as a grey-ramp remap (gain on low-saturation pixels, strength 0.65), accents x1.12 saturation and x1.28 value; or achromatic (grey: all colour dropped; keep: one small lamp or readout kept)",
+     "composite over a code-drawn dim hull plate or bay wall (seeded, monochrome noise, key from the upper left, maker cast) with a soft drop shadow, or over black",
+     "lasik: box 2x, unsharp mask 150% r1 t0, halve to 200x200",
+     "rgb555_fs: 5 bits per channel, Floyd-Steinberg, bit-replicated",
+     "WebP lossless"
+    ]
    },
    "namesake": {
     "model": "google/gemini-3-pro-image",
@@ -164,7 +395,25 @@
     "date": "2026-12-01T13:47:01.259329+00:00",
     "aspect_ratio": "1:1",
     "style_references": [],
-    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the side, most of the object falling into deep shadow, small tight specular glints rather than broad white blooms, no top light. Pure solid black background. The object fills about a third to half of the frame, centred or along a gentle axis. Colour lives only in small places: a tip, a band, a lamp, a glow inside glass, or energy leaving the object. No people, no text, no letters, no numerals, no logos, no interface, no border. Government survey instruments: matte black bodies with bright chrome end-cuffs and rims, gunmetal housings, a red tip or a small cool-blue readout as the only colour. Severe, symmetrical, official.  Object: a namesake desk: a gunmetal card-index cabinet with one drawer open, the cards in shadow, a chrome magnifier on an arm, one red tip on the arm."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the side, most of the object falling into deep shadow, small tight specular glints rather than broad white blooms, no top light. Pure solid black background. The object fills about a third to half of the frame, centred or along a gentle axis. Colour lives only in small places: a tip, a band, a lamp, a glow inside glass, or energy leaving the object. No people, no text, no letters, no numerals, no logos, no interface, no border. Government survey instruments: matte black bodies with bright chrome end-cuffs and rims, gunmetal housings, a red tip or a small cool-blue readout as the only colour. Severe, symmetrical, official.  Object: a namesake desk: a gunmetal card-index cabinet with one drawer open, the cards in shadow, a chrome magnifier on an arm, one red tip on the arm.",
+    "master_sha256": "a49e04f7e5175a877e7220ebd96327e7ed5c4ec9fe6b8ccf7b85858d014952ce",
+    "recomposed": "2026-12-01",
+    "staging": {
+     "background": "bay",
+     "cut_edge": null,
+     "object_bbox_share": 0.72,
+     "frame_edges_touched": 1
+    },
+    "colour": "achromatic (grey)",
+    "post": [
+     "object mask: luma key above 0.035, 3px open, 7px close, holes filled",
+     "square crop window pushed in on the object (whole: object ~92% of the frame; cut: overruns the named edge), Lanczos to 400x400",
+     "colour: maker metal cast as a grey-ramp remap (gain on low-saturation pixels, strength 0.65), accents x1.12 saturation and x1.28 value; or achromatic (grey: all colour dropped; keep: one small lamp or readout kept)",
+     "composite over a code-drawn dim hull plate or bay wall (seeded, monochrome noise, key from the upper left, maker cast) with a soft drop shadow, or over black",
+     "lasik: box 2x, unsharp mask 150% r1 t0, halve to 200x200",
+     "rgb555_fs: 5 bits per channel, Floyd-Steinberg, bit-replicated",
+     "WebP lossless"
+    ]
    },
    "plotter": {
     "model": "google/gemini-3-pro-image",
@@ -173,7 +422,25 @@
     "date": "2026-12-01T13:47:00.315151+00:00",
     "aspect_ratio": "1:1",
     "style_references": [],
-    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the side, most of the object falling into deep shadow, small tight specular glints rather than broad white blooms, no top light. Pure solid black background. The object fills about a third to half of the frame, centred or along a gentle axis. Colour lives only in small places: a tip, a band, a lamp, a glow inside glass, or energy leaving the object. No people, no text, no letters, no numerals, no logos, no interface, no border. Civilian dockside equipment: bright chrome and mid-grey gunmetal, milky white glass, plain and friendly forms. At most one small coloured lamp or glow.  Object: a chart plotter: a slanted dark glass plate in a grey frame with two knobs, one thin lime-green phosphor coastline line on the glass."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the side, most of the object falling into deep shadow, small tight specular glints rather than broad white blooms, no top light. Pure solid black background. The object fills about a third to half of the frame, centred or along a gentle axis. Colour lives only in small places: a tip, a band, a lamp, a glow inside glass, or energy leaving the object. No people, no text, no letters, no numerals, no logos, no interface, no border. Civilian dockside equipment: bright chrome and mid-grey gunmetal, milky white glass, plain and friendly forms. At most one small coloured lamp or glow.  Object: a chart plotter: a slanted dark glass plate in a grey frame with two knobs, one thin lime-green phosphor coastline line on the glass.",
+    "master_sha256": "1bf91588b258976dba7678fcafe9b0137454872a30e2498c56bcf2984b0d0a14",
+    "recomposed": "2026-12-01",
+    "staging": {
+     "background": "black",
+     "cut_edge": "r",
+     "object_bbox_share": 0.965,
+     "frame_edges_touched": 3
+    },
+    "colour": "maker cast works",
+    "post": [
+     "object mask: luma key above 0.035, 3px open, 7px close, holes filled",
+     "square crop window pushed in on the object (whole: object ~92% of the frame; cut: overruns the named edge), Lanczos to 400x400",
+     "colour: maker metal cast as a grey-ramp remap (gain on low-saturation pixels, strength 0.65), accents x1.12 saturation and x1.28 value; or achromatic (grey: all colour dropped; keep: one small lamp or readout kept)",
+     "composite over a code-drawn dim hull plate or bay wall (seeded, monochrome noise, key from the upper left, maker cast) with a soft drop shadow, or over black",
+     "lasik: box 2x, unsharp mask 150% r1 t0, halve to 200x200",
+     "rgb555_fs: 5 bits per channel, Floyd-Steinberg, bit-replicated",
+     "WebP lossless"
+    ]
    },
    "tideclock": {
     "model": "google/gemini-3-pro-image",
@@ -182,16 +449,55 @@
     "date": "2026-12-01T13:47:01.058002+00:00",
     "aspect_ratio": "1:1",
     "style_references": [],
-    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the side, most of the object falling into deep shadow, small tight specular glints rather than broad white blooms, no top light. Pure solid black background. The object fills about a third to half of the frame, centred or along a gentle axis. Colour lives only in small places: a tip, a band, a lamp, a glow inside glass, or energy leaving the object. No people, no text, no letters, no numerals, no logos, no interface, no border. Civilian dockside equipment: bright chrome and mid-grey gunmetal, milky white glass, plain and friendly forms. At most one small coloured lamp or glow.  Object: a tide clock: a heavy chrome marine chronometer seen at an angle, its grey-white dial half in shadow, one slender dark hand."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the side, most of the object falling into deep shadow, small tight specular glints rather than broad white blooms, no top light. Pure solid black background. The object fills about a third to half of the frame, centred or along a gentle axis. Colour lives only in small places: a tip, a band, a lamp, a glow inside glass, or energy leaving the object. No people, no text, no letters, no numerals, no logos, no interface, no border. Civilian dockside equipment: bright chrome and mid-grey gunmetal, milky white glass, plain and friendly forms. At most one small coloured lamp or glow.  Object: a tide clock: a heavy chrome marine chronometer seen at an angle, its grey-white dial half in shadow, one slender dark hand.",
+    "master_sha256": "643bfb3586865e1aeab12b7a3924599a32eaf7aef9b1f7324af27e7910f35282",
+    "recomposed": "2026-12-01",
+    "staging": {
+     "background": "plate",
+     "cut_edge": null,
+     "object_bbox_share": 0.647,
+     "frame_edges_touched": 1
+    },
+    "colour": "achromatic (grey)",
+    "post": [
+     "object mask: luma key above 0.035, 3px open, 7px close, holes filled",
+     "square crop window pushed in on the object (whole: object ~92% of the frame; cut: overruns the named edge), Lanczos to 400x400",
+     "colour: maker metal cast as a grey-ramp remap (gain on low-saturation pixels, strength 0.65), accents x1.12 saturation and x1.28 value; or achromatic (grey: all colour dropped; keep: one small lamp or readout kept)",
+     "composite over a code-drawn dim hull plate or bay wall (seeded, monochrome noise, key from the upper left, maker cast) with a soft drop shadow, or over black",
+     "lasik: box 2x, unsharp mask 150% r1 t0, halve to 200x200",
+     "rgb555_fs: 5 bits per channel, Floyd-Steinberg, bit-replicated",
+     "WebP lossless"
+    ]
    },
    "foglamp": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T13:47:00.630240+00:00",
+    "generation_id": "gen-1796142474-TW5LVunQXbYD8OySyyhs",
+    "date": "2026-12-01T16:28:12.121343+00:00",
     "aspect_ratio": "1:1",
+    "image_size": "1K",
     "style_references": [],
-    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the side, most of the object falling into deep shadow, small tight specular glints rather than broad white blooms, no top light. Pure solid black background. The object fills about a third to half of the frame, centred or along a gentle axis. Colour lives only in small places: a tip, a band, a lamp, a glow inside glass, or energy leaving the object. No people, no text, no letters, no numerals, no logos, no interface, no border. Rugged harbour-yard gear: blackened, scuffed steel with heavy bolts and clamp bands, one narrow stripe of teal-green enamel, sometimes a yellow-and-black hazard stripe, glass tubes or lenses as the only light. The object rests on or emerges from a dark, barely lit starship hull panel. Object: a fog lamp: a blackened searchlight housing with clamp bands and a teal stripe, the lens blazing amber-yellow with a short cone of light leaving the frame."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the upper left, most of the object falling into deep shadow, small round specular highlights, no top light. Pure solid black background. The object is large and fills most of the frame. Smooth clean painted metal with panel lines; no edge wear, no scratches, no grime, no star-shaped glints, no light beams or cones. No people, no text, no letters, no numerals, no logos, no interface, no border. Harbour-yard gear: dark enamelled steel, heavy bolts and clamp bands, one narrow stripe of teal enamel. Object: a fog lamp: a squat dark searchlight housing with two clamp bands and a teal stripe, seen in three-quarter view; the round lens is solid glossy amber-yellow glass behind a chrome rim; the light stays inside the lens, no beam.",
+    "master_sha256": "1693f55bae56ff2a96a37278824c3e239aaee9b8d1d2f38d1bb3e6507952093b",
+    "replaces": "the earlier foglamp picture (modern surface tells: edge wear, translucent glow or light cone)",
+    "recomposed": "2026-12-01",
+    "staging": {
+     "background": "black",
+     "cut_edge": "r",
+     "object_bbox_share": 0.975,
+     "frame_edges_touched": 3
+    },
+    "colour": "maker cast yards",
+    "post": [
+     "object mask: luma key above 0.035, 3px open, 7px close, holes filled",
+     "square crop window pushed in on the object (whole: object ~92% of the frame; cut: overruns the named edge), Lanczos to 400x400",
+     "colour: maker metal cast as a grey-ramp remap (gain on low-saturation pixels, strength 0.65), accents x1.12 saturation and x1.28 value; or achromatic (grey: all colour dropped; keep: one small lamp or readout kept)",
+     "composite over a code-drawn dim hull plate or bay wall (seeded, monochrome noise, key from the upper left, maker cast) with a soft drop shadow, or over black",
+     "lasik: box 2x, unsharp mask 150% r1 t0, halve to 200x200",
+     "rgb555_fs: 5 bits per channel, Floyd-Steinberg, bit-replicated",
+     "WebP lossless"
+    ]
    },
    "sounding": {
     "model": "google/gemini-3-pro-image",
@@ -200,7 +506,25 @@
     "date": "2026-12-01T13:47:00.773987+00:00",
     "aspect_ratio": "1:1",
     "style_references": [],
-    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the side, most of the object falling into deep shadow, small tight specular glints rather than broad white blooms, no top light. Pure solid black background. The object fills about a third to half of the frame, centred or along a gentle axis. Colour lives only in small places: a tip, a band, a lamp, a glow inside glass, or energy leaving the object. No people, no text, no letters, no numerals, no logos, no interface, no border. Rugged harbour-yard gear: blackened, scuffed steel with heavy bolts and clamp bands, one narrow stripe of teal-green enamel, sometimes a yellow-and-black hazard stripe, glass tubes or lenses as the only light.  Object: a sounding line: a small blackened winch with cable dropping to a glass plummet glowing cyan, a faint cyan trail behind it."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the side, most of the object falling into deep shadow, small tight specular glints rather than broad white blooms, no top light. Pure solid black background. The object fills about a third to half of the frame, centred or along a gentle axis. Colour lives only in small places: a tip, a band, a lamp, a glow inside glass, or energy leaving the object. No people, no text, no letters, no numerals, no logos, no interface, no border. Rugged harbour-yard gear: blackened, scuffed steel with heavy bolts and clamp bands, one narrow stripe of teal-green enamel, sometimes a yellow-and-black hazard stripe, glass tubes or lenses as the only light.  Object: a sounding line: a small blackened winch with cable dropping to a glass plummet glowing cyan, a faint cyan trail behind it.",
+    "master_sha256": "00407b192d9877e16fc69ea83c3e12ac74317f8f18467cbf615bec21b82907d0",
+    "recomposed": "2026-12-01",
+    "staging": {
+     "background": "bay",
+     "cut_edge": "l",
+     "object_bbox_share": 0.926,
+     "frame_edges_touched": 1
+    },
+    "colour": "maker cast yards",
+    "post": [
+     "object mask: luma key above 0.035, 3px open, 7px close, holes filled",
+     "square crop window pushed in on the object (whole: object ~92% of the frame; cut: overruns the named edge), Lanczos to 400x400",
+     "colour: maker metal cast as a grey-ramp remap (gain on low-saturation pixels, strength 0.65), accents x1.12 saturation and x1.28 value; or achromatic (grey: all colour dropped; keep: one small lamp or readout kept)",
+     "composite over a code-drawn dim hull plate or bay wall (seeded, monochrome noise, key from the upper left, maker cast) with a soft drop shadow, or over black",
+     "lasik: box 2x, unsharp mask 150% r1 t0, halve to 200x200",
+     "rgb555_fs: 5 bits per channel, Floyd-Steinberg, bit-replicated",
+     "WebP lossless"
+    ]
    },
    "mast": {
     "model": "google/gemini-3-pro-image",
@@ -209,7 +533,25 @@
     "date": "2026-12-01T13:47:01.073357+00:00",
     "aspect_ratio": "1:1",
     "style_references": [],
-    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the side, most of the object falling into deep shadow, small tight specular glints rather than broad white blooms, no top light. Pure solid black background. The object fills about a third to half of the frame, centred or along a gentle axis. Colour lives only in small places: a tip, a band, a lamp, a glow inside glass, or energy leaving the object. No people, no text, no letters, no numerals, no logos, no interface, no border. Rugged harbour-yard gear: blackened, scuffed steel with heavy bolts and clamp bands, one narrow stripe of teal-green enamel, sometimes a yellow-and-black hazard stripe, glass tubes or lenses as the only light.  Object: a signal mast: a thin dark steel lattice mast seen from low on a dark hull, one tiny red beacon at its top."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the side, most of the object falling into deep shadow, small tight specular glints rather than broad white blooms, no top light. Pure solid black background. The object fills about a third to half of the frame, centred or along a gentle axis. Colour lives only in small places: a tip, a band, a lamp, a glow inside glass, or energy leaving the object. No people, no text, no letters, no numerals, no logos, no interface, no border. Rugged harbour-yard gear: blackened, scuffed steel with heavy bolts and clamp bands, one narrow stripe of teal-green enamel, sometimes a yellow-and-black hazard stripe, glass tubes or lenses as the only light.  Object: a signal mast: a thin dark steel lattice mast seen from low on a dark hull, one tiny red beacon at its top.",
+    "master_sha256": "023a7e8fad64b3766e096e2b464875cbc059a5b122103aefd0c2e292f5f8c4b3",
+    "recomposed": "2026-12-01",
+    "staging": {
+     "background": "plate",
+     "cut_edge": "t",
+     "object_bbox_share": 0.64,
+     "frame_edges_touched": 1
+    },
+    "colour": "achromatic (keep)",
+    "post": [
+     "object mask: luma key above 0.035, 3px open, 7px close, holes filled",
+     "square crop window pushed in on the object (whole: object ~92% of the frame; cut: overruns the named edge), Lanczos to 400x400",
+     "colour: maker metal cast as a grey-ramp remap (gain on low-saturation pixels, strength 0.65), accents x1.12 saturation and x1.28 value; or achromatic (grey: all colour dropped; keep: one small lamp or readout kept)",
+     "composite over a code-drawn dim hull plate or bay wall (seeded, monochrome noise, key from the upper left, maker cast) with a soft drop shadow, or over black",
+     "lasik: box 2x, unsharp mask 150% r1 t0, halve to 200x200",
+     "rgb555_fs: 5 bits per channel, Floyd-Steinberg, bit-replicated",
+     "WebP lossless"
+    ]
    },
    "mailhold": {
     "model": "google/gemini-3-pro-image",
@@ -218,53 +560,173 @@
     "date": "2026-12-01T13:47:01.061203+00:00",
     "aspect_ratio": "1:1",
     "style_references": [],
-    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the side, most of the object falling into deep shadow, small tight specular glints rather than broad white blooms, no top light. Pure solid black background. The object fills about a third to half of the frame, centred or along a gentle axis. Colour lives only in small places: a tip, a band, a lamp, a glow inside glass, or energy leaving the object. No people, no text, no letters, no numerals, no logos, no interface, no border. Civilian dockside equipment: bright chrome and mid-grey gunmetal, milky white glass, plain and friendly forms. At most one small coloured lamp or glow. The object rests on or emerges from a dark, barely lit starship hull panel. Object: a mail hold: a rack of gunmetal mail canisters with white stencil rings, one small blue lamp on the rack."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the side, most of the object falling into deep shadow, small tight specular glints rather than broad white blooms, no top light. Pure solid black background. The object fills about a third to half of the frame, centred or along a gentle axis. Colour lives only in small places: a tip, a band, a lamp, a glow inside glass, or energy leaving the object. No people, no text, no letters, no numerals, no logos, no interface, no border. Civilian dockside equipment: bright chrome and mid-grey gunmetal, milky white glass, plain and friendly forms. At most one small coloured lamp or glow. The object rests on or emerges from a dark, barely lit starship hull panel. Object: a mail hold: a rack of gunmetal mail canisters with white stencil rings, one small blue lamp on the rack.",
+    "master_sha256": "b04f49ea0cfae8e7a4c0737a27d62719cca13da572b4fe2af5347e67cad86321",
+    "recomposed": "2026-12-01",
+    "staging": {
+     "background": "bay",
+     "cut_edge": null,
+     "object_bbox_share": 0.776,
+     "frame_edges_touched": 0
+    },
+    "colour": "achromatic (grey)",
+    "post": [
+     "object mask: luma key above 0.035, 3px open, 7px close, holes filled",
+     "square crop window pushed in on the object (whole: object ~92% of the frame; cut: overruns the named edge), Lanczos to 400x400",
+     "colour: maker metal cast as a grey-ramp remap (gain on low-saturation pixels, strength 0.65), accents x1.12 saturation and x1.28 value; or achromatic (grey: all colour dropped; keep: one small lamp or readout kept)",
+     "composite over a code-drawn dim hull plate or bay wall (seeded, monochrome noise, key from the upper left, maker cast) with a soft drop shadow, or over black",
+     "lasik: box 2x, unsharp mask 150% r1 t0, halve to 200x200",
+     "rgb555_fs: 5 bits per channel, Floyd-Steinberg, bit-replicated",
+     "WebP lossless"
+    ]
    },
    "ballast": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T13:47:01.682220+00:00",
+    "generation_id": "gen-1796142535-qBc284cbgXEKZZ6WSETP",
+    "date": "2026-12-01T16:29:13.842731+00:00",
     "aspect_ratio": "1:1",
+    "image_size": "1K",
     "style_references": [],
-    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the side, most of the object falling into deep shadow, small tight specular glints rather than broad white blooms, no top light. Pure solid black background. The object fills about a third to half of the frame, centred or along a gentle axis. Colour lives only in small places: a tip, a band, a lamp, a glow inside glass, or energy leaving the object. No people, no text, no letters, no numerals, no logos, no interface, no border. Rugged harbour-yard gear: blackened, scuffed steel with heavy bolts and clamp bands, one narrow stripe of teal-green enamel, sometimes a yellow-and-black hazard stripe, glass tubes or lenses as the only light.  Object: brine ballast: a blackened steel tank with one dark oxblood-red band and an amber sight glass."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the upper left, most of the object falling into deep shadow, small round specular highlights, no top light. Pure solid black background. The object is large and fills most of the frame. Smooth clean painted metal with panel lines; no edge wear, no scratches, no grime, no star-shaped glints, no light beams or cones. No people, no text, no letters, no numerals, no logos, no interface, no border. Harbour-yard gear: dark enamelled steel, heavy bolts and clamp bands. Object: brine ballast: a fat horizontal steel tank, smooth dark paint, one dark oxblood-red band around its middle, bolted end caps, and a small round amber sight glass.",
+    "master_sha256": "342e2de3a460a667918297f9e03bcdc7ac588fc0385f4efbf953861fbc8d6c4b",
+    "replaces": "the earlier ballast picture (modern surface tells: edge wear, translucent glow or light cone)",
+    "recomposed": "2026-12-01",
+    "staging": {
+     "background": "plate",
+     "cut_edge": "l",
+     "object_bbox_share": 0.873,
+     "frame_edges_touched": 1
+    },
+    "colour": "maker cast yards",
+    "post": [
+     "object mask: luma key above 0.035, 3px open, 7px close, holes filled",
+     "square crop window pushed in on the object (whole: object ~92% of the frame; cut: overruns the named edge), Lanczos to 400x400",
+     "colour: maker metal cast as a grey-ramp remap (gain on low-saturation pixels, strength 0.65), accents x1.12 saturation and x1.28 value; or achromatic (grey: all colour dropped; keep: one small lamp or readout kept)",
+     "composite over a code-drawn dim hull plate or bay wall (seeded, monochrome noise, key from the upper left, maker cast) with a soft drop shadow, or over black",
+     "lasik: box 2x, unsharp mask 150% r1 t0, halve to 200x200",
+     "rgb555_fs: 5 bits per channel, Floyd-Steinberg, bit-replicated",
+     "WebP lossless"
+    ]
    },
    "spares": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T13:47:01.978010+00:00",
+    "generation_id": "gen-1796142517-9qPJlcCXO1zeELqD6VBo",
+    "date": "2026-12-01T16:28:55.691497+00:00",
     "aspect_ratio": "1:1",
+    "image_size": "1K",
     "style_references": [],
-    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the side, most of the object falling into deep shadow, small tight specular glints rather than broad white blooms, no top light. Pure solid black background. The object fills about a third to half of the frame, centred or along a gentle axis. Colour lives only in small places: a tip, a band, a lamp, a glow inside glass, or energy leaving the object. No people, no text, no letters, no numerals, no logos, no interface, no border. Precision lens-works apparatus: pearl-polished chrome, gunmetal and blue steel, faceted crystal, one jewel-saturated hue glowing from inside, immaculate and expensive; a thumbnail-sized faceted violet lens in a knurled chrome bezel with a thin crimson ring is set somewhere on it.  Object: spare lenses: an open pearl-chrome case of five faceted crystal blanks glowing magenta-rose from within."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the upper left, most of the object falling into deep shadow, small round specular highlights, no top light. Pure solid black background. The object is large and fills most of the frame. Smooth clean painted metal with panel lines; no edge wear, no scratches, no grime, no star-shaped glints, no light beams or cones. No people, no text, no letters, no numerals, no logos, no interface, no border. Precision lens-works apparatus: polished chrome and blue steel, immaculate. Object: spare lenses: an open chrome case seen from above at an angle, holding five hard, opaque, sharply faceted magenta-rose gemstones with crisp flat facets and small hard highlights (glossy like cut glass, not milky, not glowing, not jelly); a small faceted violet lens in a knurled chrome bezel with a thin crimson ring is set in the lid.",
+    "master_sha256": "6097234244abce81e7bd3bf1e02a9c44831c0b3589d21cdaaa3145460994a3c1",
+    "replaces": "the earlier spares picture (modern surface tells: edge wear, translucent glow or light cone)",
+    "recomposed": "2026-12-01",
+    "staging": {
+     "background": "black",
+     "cut_edge": null,
+     "object_bbox_share": 0.809,
+     "frame_edges_touched": 0
+    },
+    "colour": "maker cast glinnery",
+    "post": [
+     "object mask: luma key above 0.035, 3px open, 7px close, holes filled",
+     "square crop window pushed in on the object (whole: object ~92% of the frame; cut: overruns the named edge), Lanczos to 400x400",
+     "colour: maker metal cast as a grey-ramp remap (gain on low-saturation pixels, strength 0.65), accents x1.12 saturation and x1.28 value; or achromatic (grey: all colour dropped; keep: one small lamp or readout kept)",
+     "composite over a code-drawn dim hull plate or bay wall (seeded, monochrome noise, key from the upper left, maker cast) with a soft drop shadow, or over black",
+     "lasik: box 2x, unsharp mask 150% r1 t0, halve to 200x200",
+     "rgb555_fs: 5 bits per channel, Floyd-Steinberg, bit-replicated",
+     "WebP lossless"
+    ]
    },
    "plating": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T13:47:00.808897+00:00",
+    "generation_id": "gen-1796142554-z4ExpPn09p70zhjRO4zX",
+    "date": "2026-12-01T16:29:30.614724+00:00",
     "aspect_ratio": "1:1",
+    "image_size": "1K",
     "style_references": [],
-    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the side, most of the object falling into deep shadow, small tight specular glints rather than broad white blooms, no top light. Pure solid black background. The object fills about a third to half of the frame, centred or along a gentle axis. Colour lives only in small places: a tip, a band, a lamp, a glow inside glass, or energy leaving the object. No people, no text, no letters, no numerals, no logos, no interface, no border. Rugged harbour-yard gear: blackened, scuffed steel with heavy bolts and clamp bands, one narrow stripe of teal-green enamel, sometimes a yellow-and-black hazard stripe, glass tubes or lenses as the only light.  Object: press plates: a stack of raw dark steel printing plates on a chain, one yellow-and-black hazard stripe on the top plate."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw late-1990s raytraced CG, chunky simple forms, a few greebles. Low-key lighting: one hard white key from the upper left, most of the object falling into deep shadow, small round specular highlights, no top light. Pure solid black background. The object is large and fills most of the frame. Smooth clean painted metal with panel lines; no edge wear, no scratches, no grime, no star-shaped glints, no light beams or cones. No people, no text, no letters, no numerals, no logos, no interface, no border. Harbour-yard gear: dark enamelled steel. Object: press plates: a thick stack of smooth dark steel printing plates bound by a chain, seen in three-quarter view, one yellow-and-black hazard stripe painted on the top plate's edge.",
+    "master_sha256": "171672875c25ef55f3a895a101c47223df425707ff5fc1a78cd87cac365aae41",
+    "replaces": "the earlier plating picture (modern surface tells: edge wear, translucent glow or light cone)",
+    "recomposed": "2026-12-01",
+    "staging": {
+     "background": "plate",
+     "cut_edge": "b",
+     "object_bbox_share": 0.975,
+     "frame_edges_touched": 3
+    },
+    "colour": "achromatic (grey)",
+    "post": [
+     "object mask: luma key above 0.035, 3px open, 7px close, holes filled",
+     "square crop window pushed in on the object (whole: object ~92% of the frame; cut: overruns the named edge), Lanczos to 400x400",
+     "colour: maker metal cast as a grey-ramp remap (gain on low-saturation pixels, strength 0.65), accents x1.12 saturation and x1.28 value; or achromatic (grey: all colour dropped; keep: one small lamp or readout kept)",
+     "composite over a code-drawn dim hull plate or bay wall (seeded, monochrome noise, key from the upper left, maker cast) with a soft drop shadow, or over black",
+     "lasik: box 2x, unsharp mask 150% r1 t0, halve to 200x200",
+     "rgb555_fs: 5 bits per channel, Floyd-Steinberg, bit-replicated",
+     "WebP lossless"
+    ]
    },
    "warrant": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T13:47:00.231289+00:00",
+    "generation_id": "gen-1796142577-QZxr0K8ylJRZCFdruqgV",
+    "date": "2026-12-01T16:29:57.263135+00:00",
     "aspect_ratio": "1:1",
+    "image_size": "1K",
     "style_references": [],
-    "prompt": "A laminated permit card tilted toward the viewer on pure black, late-1990s raytraced CG: a glossy white card with a dark navy title band across the top (no lettering), a round emblem in the band's corner, a small red triangle, two small photo windows (a stern face and a pictured object), and rows of fine grey rule lines that suggest print without any readable letters. Crisp highlight along one edge. No readable text, no letters, no numerals, no logos. The emblem is a red wax-style seal; the pictured object is a stack of glass discs."
+    "prompt": "A plain blank identity card seen exactly face-on, square to the camera and filling the whole frame edge to edge, rendered as late-1990s raytraced CG: a glossy ivory card with rounded corners, a flat dark navy band across the top with nothing on it, a red wax seal disc at the top left inside the band, a square photo window at the left holding a stern grey-haired harbour official's head and shoulders, and a small square window beside it holding a stack of milky glass discs. The rest of the card is EMPTY flat ivory: no lines, no rules, no bars, no text, no letters, no numerals, no glyphs, no logos, no barcodes. One soft highlight along the top edge. Pure black around the card's corners.",
+    "master_sha256": "ff65531308ade05c35b672b528e7b1cca4d5136cfb77f40f98b9f52eb8fbc19c",
+    "replaces": "the earlier warrant picture (pseudo-text on the card)",
+    "recomposed": "2026-12-01",
+    "staging": {
+     "background": "black",
+     "cut_edge": null,
+     "object_bbox_share": 0.872,
+     "frame_edges_touched": 0
+    },
+    "colour": "card",
+    "post": [
+     "object mask: luma key above 0.035, 3px open, 7px close, holes filled",
+     "square crop window around the card (card ~97% of the frame), Lanczos to 400x400",
+     "lasik: box 2x, unsharp mask 150% r1 t0, halve to 200x200",
+     "rgb555_fs: 5 bits per channel, Floyd-Steinberg, bit-replicated",
+     "text set after dithering in Ark Pixel 10px (proportional Latin, by TakWolf, SIL Open Font License 1.1, github.com/TakWolf/ark-pixel-font), 1-bit, colours on the 15-bit ladder; the font file is not shipped",
+     "WebP lossless"
+    ]
    },
    "survey": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T13:47:00.732979+00:00",
+    "generation_id": "gen-1796142597-TXP82c3cnlyBhaApfP3t",
+    "date": "2026-12-01T16:30:15.652319+00:00",
     "aspect_ratio": "1:1",
+    "image_size": "1K",
     "style_references": [],
-    "prompt": "A laminated permit card tilted toward the viewer on pure black, late-1990s raytraced CG: a glossy white card with a dark navy title band across the top (no lettering), a round emblem in the band's corner, a small red triangle, two small photo windows (a stern face and a pictured object), and rows of fine grey rule lines that suggest print without any readable letters. Crisp highlight along one edge. No readable text, no letters, no numerals, no logos. The emblem is a faceted violet lens in a chrome bezel ringed in crimson; the pictured object is a crystal dish; the card's white has a faint pearly frost.",
-    "post": "white background flood-filled to black"
+    "prompt": "A plain blank identity card seen exactly face-on, square to the camera and filling the whole frame edge to edge, rendered as late-1990s raytraced CG: a glossy pearl-white frosted card with rounded corners, a flat gunmetal-blue band across the top with nothing on it, a small faceted violet lens in a knurled chrome bezel with a thin crimson ring at the top left inside the band, a square photo window at the left holding a calm dark-haired lens-maker's head and shoulders, and a small square window beside it holding a crystal dish. The rest of the card is EMPTY flat pearl-white: no lines, no rules, no bars, no text, no letters, no numerals, no glyphs, no logos, no barcodes. One soft highlight along the top edge. Pure black around the card's corners.",
+    "master_sha256": "ee8a83efd5d6e1c93e55c93f07c901340ad395ee7ef0d0b033ca5cf743287b66",
+    "replaces": "the earlier survey picture (pseudo-text on the card)",
+    "recomposed": "2026-12-01",
+    "staging": {
+     "background": "black",
+     "cut_edge": null,
+     "object_bbox_share": 0.912,
+     "frame_edges_touched": 0
+    },
+    "colour": "card",
+    "post": [
+     "object mask: luma key above 0.035, 3px open, 7px close, holes filled",
+     "square crop window around the card (card ~97% of the frame), Lanczos to 400x400",
+     "lasik: box 2x, unsharp mask 150% r1 t0, halve to 200x200",
+     "rgb555_fs: 5 bits per channel, Floyd-Steinberg, bit-replicated",
+     "text set after dithering in Ark Pixel 10px (proportional Latin, by TakWolf, SIL Open Font License 1.1, github.com/TakWolf/ark-pixel-font), 1-bit, colours on the 15-bit ladder; the font file is not shipped",
+     "WebP lossless"
+    ]
    }
   },
   "shearwater-info.webp": {
@@ -334,7 +796,17 @@
    "provider": "Google",
    "date": "2026-12-01T13:45:50.060988+00:00",
    "aspect_ratio": "1:1",
-   "prompt": "A character portrait for a late-1990s computer game communication screen: bust, head and shoulders, three-quarter view, painted in a bold pulpy airbrushed comic style with strong rim light and saturated shading, slightly dramatic, on a flat solid single-colour background field. No text, no letters, no logos, no border. Original character, not resembling any real or famous person. Character: Captain Iona Vale, a weathered woman in her fifties who skippers a mail packet starship: short iron-grey hair under a battered peaked cap, salt-crusted dark naval coat with a high collar, a signal flag tucked in her pocket, sharp amused eyes, a faint scar on her chin. Background: flat deep teal."
+   "prompt": "A character portrait for a late-1990s computer game communication screen: bust, head and shoulders, three-quarter view, painted in a bold pulpy airbrushed comic style with strong rim light and saturated shading, slightly dramatic, on a flat solid single-colour background field. No text, no letters, no logos, no border. Original character, not resembling any real or famous person. Character: Captain Iona Vale, a weathered woman in her fifties who skippers a mail packet starship: short iron-grey hair under a battered peaked cap, salt-crusted dark naval coat with a high collar, a signal flag tucked in her pocket, sharp amused eyes, a faint scar on her chin. Background: flat deep teal.",
+   "period_finish": {
+    "date": "2026-12-01",
+    "source": "the previous 2x site file",
+    "source_sha256": "5c7468f5c076ac87445f8fc865b5d0a3e0e0b3369d06faf00c70a9731ef041b4",
+    "post": [
+     "lasik: box 2x, unsharp mask 120% r1 t0, halve to 96x96",
+     "rgb555_fs",
+     "WebP lossless"
+    ]
+   }
   },
   "portrait-clerk.webp": {
    "model": "google/gemini-3-pro-image",
@@ -342,7 +814,17 @@
    "provider": "Google",
    "date": "2026-12-01T13:45:50.505323+00:00",
    "aspect_ratio": "1:1",
-   "prompt": "A character portrait for a late-1990s computer game communication screen: bust, head and shoulders, three-quarter view, painted in a bold pulpy airbrushed comic style with strong rim light and saturated shading, slightly dramatic, on a flat solid single-colour background field. No text, no letters, no logos, no border. Original character, not resembling any real or famous person. Character: the harbour clerk of the Soundings Office, a thin precise man with round wire spectacles, a stiff high-collared black uniform with a small red enamel seal pin, a pencil behind his ear, unimpressed expression. Background: flat warm ivory."
+   "prompt": "A character portrait for a late-1990s computer game communication screen: bust, head and shoulders, three-quarter view, painted in a bold pulpy airbrushed comic style with strong rim light and saturated shading, slightly dramatic, on a flat solid single-colour background field. No text, no letters, no logos, no border. Original character, not resembling any real or famous person. Character: the harbour clerk of the Soundings Office, a thin precise man with round wire spectacles, a stiff high-collared black uniform with a small red enamel seal pin, a pencil behind his ear, unimpressed expression. Background: flat warm ivory.",
+   "period_finish": {
+    "date": "2026-12-01",
+    "source": "the previous 2x site file",
+    "source_sha256": "6a345c765c4e55de808035184a4fef93fa600fae9386d18eab44d96d299accd9",
+    "post": [
+     "lasik: box 2x, unsharp mask 120% r1 t0, halve to 96x96",
+     "rgb555_fs",
+     "WebP lossless"
+    ]
+   }
   },
   "portrait-quay.webp": {
    "model": "google/gemini-3-pro-image",
@@ -350,7 +832,17 @@
    "provider": "Google",
    "date": "2026-12-01T13:45:50.435463+00:00",
    "aspect_ratio": "1:1",
-   "prompt": "A character portrait for a late-1990s computer game communication screen: bust, head and shoulders, three-quarter view, painted in a bold pulpy airbrushed comic style with strong rim light and saturated shading, slightly dramatic, on a flat solid single-colour background field. No text, no letters, no logos, no border. Original character, not resembling any real or famous person. Character: the Low Bell quay master, a broad bearded man with a rope-burned wool sweater, teal oilskin jacket and a relay headset around his neck, cheerful, holding a mug. Background: flat burnt orange."
+   "prompt": "A character portrait for a late-1990s computer game communication screen: bust, head and shoulders, three-quarter view, painted in a bold pulpy airbrushed comic style with strong rim light and saturated shading, slightly dramatic, on a flat solid single-colour background field. No text, no letters, no logos, no border. Original character, not resembling any real or famous person. Character: the Low Bell quay master, a broad bearded man with a rope-burned wool sweater, teal oilskin jacket and a relay headset around his neck, cheerful, holding a mug. Background: flat burnt orange.",
+   "period_finish": {
+    "date": "2026-12-01",
+    "source": "the previous 2x site file",
+    "source_sha256": "5fc91b72938524f81cf1b5e6a7058aef79ad34d8cc18dabc4c0407158514cc8c",
+    "post": [
+     "lasik: box 2x, unsharp mask 120% r1 t0, halve to 96x96",
+     "rgb555_fs",
+     "WebP lossless"
+    ]
+   }
   },
   "portrait-glinnery.webp": {
    "model": "google/gemini-3-pro-image",
@@ -358,11 +850,21 @@
    "provider": "Google",
    "date": "2026-12-01T13:45:49.225616+00:00",
    "aspect_ratio": "1:1",
-   "prompt": "A character portrait for a late-1990s computer game communication screen: bust, head and shoulders, three-quarter view, painted in a bold pulpy airbrushed comic style with strong rim light and saturated shading, slightly dramatic, on a flat solid single-colour background field. No text, no letters, no logos, no border. Original character, not resembling any real or famous person. Character: a proving officer of a weapons-grade lens works, a tall composed woman with sleek black hair pulled back, a chrome-trimmed gunmetal uniform with a small faceted violet lens badge ringed in crimson at the collar, a calm salesman's half-smile that does not reach her eyes. Background: flat hot magenta-violet."
+   "prompt": "A character portrait for a late-1990s computer game communication screen: bust, head and shoulders, three-quarter view, painted in a bold pulpy airbrushed comic style with strong rim light and saturated shading, slightly dramatic, on a flat solid single-colour background field. No text, no letters, no logos, no border. Original character, not resembling any real or famous person. Character: a proving officer of a weapons-grade lens works, a tall composed woman with sleek black hair pulled back, a chrome-trimmed gunmetal uniform with a small faceted violet lens badge ringed in crimson at the collar, a calm salesman's half-smile that does not reach her eyes. Background: flat hot magenta-violet.",
+   "period_finish": {
+    "date": "2026-12-01",
+    "source": "the previous 2x site file",
+    "source_sha256": "4795233cc36fb4a1257053708ac24196baa79af078aff4a93253a5ab3620478f",
+    "post": [
+     "lasik: box 2x, unsharp mask 120% r1 t0, halve to 96x96",
+     "rgb555_fs",
+     "WebP lossless"
+    ]
+   }
   }
  },
  "makers": {
-  "Saltglass works (chrome, milky salt glass, rose glow)": [
+  "Saltglass works (chrome, milky salt glass, rose glow) / metal cast: warm brass": [
    "register",
    "gazetteer",
    "shutter",
@@ -370,14 +872,14 @@
    "tideclock",
    "mailhold"
   ],
-  "Soundings Office (black enamel, ivory porcelain, red seal)": [
+  "Soundings Office (black enamel, ivory porcelain, red seal) / metal cast: government blue-grey": [
    "tide",
    "drum",
    "etcher",
    "namesake",
    "warrant"
   ],
-  "Low Bell yards (teal-enamelled steel, chrome, amber glass)": [
+  "Low Bell yards (teal-enamelled steel, chrome, amber glass) / metal cast: harbour green-grey": [
    "pilot",
    "sorter",
    "officer",
@@ -387,7 +889,7 @@
    "ballast",
    "plating"
   ],
-  "The Glinnery (chrome, gunmetal, blue steel; violet core; the Proof Eye: a faceted violet lens in a knurled chrome bezel with a crimson ring on every item)": [
+  "The Glinnery (chrome, gunmetal, blue steel; violet core; the Proof Eye: a faceted violet lens in a knurled chrome bezel with a crimson ring on every item) / metal cast: violet steel": [
    "receiver",
    "spares",
    "survey"

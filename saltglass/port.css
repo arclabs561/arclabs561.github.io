@@ -98,7 +98,7 @@ button:focus-visible{outline:1px dotted #FFF;outline-offset:-7px}
 
 /* ---------- Port window: 618×517, vista 612×285, console 612×226 ---------- */
 #port,#low-bell-port{position:relative;width:618px;height:517px;border:3px solid;border-color:#474747 #2F2F2F #2F2F2F #474747;background:#000;overflow:hidden}
-.vista{display:block;width:612px;height:285px;object-fit:cover}
+.vista{display:block;width:612px;height:285px;object-fit:cover;image-rendering:pixelated}
 .console{position:absolute;left:0;top:285px;width:612px;height:226px;box-shadow:inset 0 1px #6E6E6E}
 .console .port-title{position:absolute;left:149px;top:4px;width:310px}
 .console article{position:absolute;left:149px;top:38px;width:311px;height:185px;overflow:auto;padding:5px 5px 4px 4px;
@@ -333,10 +333,9 @@ select,input{height:19px;padding:0 3px}
 #inventory .vacant{cursor:default}
 #inventory .tile[aria-pressed=true]{border-color:var(--select);z-index:1}
 #inventory .tile:focus-visible{outline:1px dotted #FFF;outline-offset:-4px}
-/* Grid icon: the 40x32 picture sits inset in black, behind a 1 px dark frame, with its edges
-   falling off into the black, so the object reads as a small picture inside the cell. */
-.tile .sprite{--box-w:40px;--box-h:32px;box-sizing:content-box;position:absolute;top:4px;left:0;right:0;margin:auto;height:auto;
-  border:1px solid #262626;box-shadow:inset 0 0 3px 1px #000,0 0 0 1px #000}
+/* Grid icon: the 40x32 picture, a tight crop of the dithered outfit picture, sits bare in the cell
+   on its own dim square. */
+.tile .sprite{--box-w:40px;--box-h:32px;box-sizing:content-box;position:absolute;top:4px;left:0;right:0;margin:auto;height:auto}
 .tile-label{position:absolute;left:1px;right:1px;bottom:4px;text-align:center;white-space:nowrap;overflow:hidden}
 .owned{position:absolute;top:2px;right:4px;font:10px/11px var(--sans);color:#FFF}
 .bay-card{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr auto;gap:0 8px;margin:0;padding:4px 6px;
@@ -399,8 +398,8 @@ select,input{height:19px;padding:0 3px}
 #mail-reply .actions,#quay-reply .actions{height:36px;justify-content:center}
 /* Hail portrait: a 96 px frame at the top left of the text, which flows beside it. The slot stays
    hidden until its picture has decoded, so a missing file leaves plain text and nothing moves. */
-.portrait{display:block;float:left;width:96px;height:96px;margin:1px 9px 4px 0;border:1px solid #2A2A2A;box-shadow:0 0 0 1px #000;background:#141414;object-fit:cover}
-.portrait.small{width:48px;height:48px;margin:0 7px 2px 0}
+.portrait{display:block;float:left;width:96px;height:96px;margin:1px 9px 4px 0;border:1px solid #2A2A2A;box-shadow:0 0 0 1px #000;background:#141414;object-fit:cover;image-rendering:pixelated}
+.portrait.small{width:48px;height:48px;margin:0 7px 2px 0;image-rendering:auto}
 .clerk-says{display:flow-root}
 .clerk-says:empty{display:none}
 
@@ -559,7 +558,7 @@ select,input{height:19px;padding:0 3px}
   :root{--fs:14px;--lh:19px}
   main{display:flex;flex-direction:column;gap:4px;padding:4px}
   #port,#low-bell-port{width:100%;height:auto}
-  .vista{width:100%;height:auto;aspect-ratio:612/285}
+  .vista{width:100%;height:auto;aspect-ratio:612/285;image-rendering:auto}
   .console{position:static;width:auto;height:auto;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px}
   .console .port-title{position:static;grid-column:1/-1;width:auto;height:36px;font-size:20px;line-height:30px}
   .console .bank{position:static;width:auto;padding:0;display:flex;flex-direction:column;gap:4px;box-shadow:none}
