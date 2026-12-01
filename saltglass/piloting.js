@@ -111,7 +111,7 @@ export function paintCourseChart(canvas, route, ship) {
   }
   context.stroke();
 
-  context.font = '17px monospace';
+  context.font = '17px Arimo, Arial, sans-serif';
   context.textAlign = 'center';
   context.fillStyle = '#9aaba38c';
   context.fillText('SALT FLATS', 129, 267);
@@ -140,7 +140,7 @@ export function paintCourseChart(canvas, route, ship) {
     context.beginPath();
     context.arc(point.x, point.y, active ? 5 : 4, 0, Math.PI * 2);
     context.fill();
-    context.font = '20px monospace';
+    context.font = '20px Arimo, Arial, sans-serif';
     context.fillText(point.name, point.x, point.y + (point === cutBuoy ? -15 : 29));
   }
 
@@ -168,7 +168,9 @@ function paintSector(context, planet) {
     context.arc(620, 260, 98, 0, Math.PI * 2);
     context.clip();
     context.globalAlpha = 0.78;
-    context.drawImage(planet, 225, 40, 220, 220, 522, 162, 196, 196);
+    // Source rectangle is in 612x285 art units; scale to whatever resolution the file has.
+    const k = planet.naturalWidth / 612;
+    context.drawImage(planet, 228 * k, 20 * k, 234 * k, 234 * k, 522, 162, 196, 196);
     context.restore();
   }
   for (const [x, y, size] of [[112, 272, 13], [324, 72, 12], [353, 66, 6], [376, 50, 8], [353, 271, 10], [388, 288, 6], [579, 95, 14]]) {
@@ -210,8 +212,8 @@ function flightPainter(canvas, route) {
   const kestrel = new Image();
   paintSector(sectorContext, planet);
   planet.addEventListener('load', () => paintSector(sectorContext, planet), {once: true});
-  planet.src = new URL('./assets/approach.webp', import.meta.url).href;
-  kestrel.src = new URL('./assets/kestrel-overhead.webp', import.meta.url).href;
+  planet.src = new URL('./assets/approach.webp?v=art2', import.meta.url).href;
+  kestrel.src = new URL('./assets/kestrel-overhead.webp?v=art3', import.meta.url).href;
 
   function marker(point, active, range, color) {
     const {x, y, radius} = point;
@@ -235,7 +237,7 @@ function flightPainter(canvas, route) {
       }
     }
     context.stroke();
-    context.font = '12px monospace';
+    context.font = '12px Arimo, Arial, sans-serif';
     context.textAlign = 'center';
     const labelY = y + (near ? radius + 14 : 24);
     context.save();

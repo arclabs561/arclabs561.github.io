@@ -1,22 +1,24 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101114"><link rel="icon" href="data:,"><title>Saltglass Reach · Anno</title><link rel="prefetch" as="image" href="assets/catalog.webp?v=basin4"><link rel="stylesheet" href="port.css?v=filing1"></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><link rel="icon" href="data:,"><title>Saltglass Reach · Anno</title>
+<link rel="preload" as="font" type="font/woff2" href="fonts/arimo-latin-400-normal.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/arimo-latin-700-normal.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/tinos-latin-400-normal.woff2" crossorigin>
+<link rel="stylesheet" href="port.css?v=look1"></head>
 <body><main>
 <section id="port" aria-label="Docked at Saltglass Reach">
-<img class="vista" src="assets/saltglass.webp?v=basin4" alt="Three moons above a mail pier and violet cliffs rising out of fog on the salt flats.">
+<img class="vista" src="assets/saltglass.webp?v=art2" width="612" height="285" alt="Three moons above a mail pier and violet cliffs rising out of fog on the salt flats.">
 <div class="console metal">
 <h1 class="port-title" id="heading" tabindex="-1">Saltglass Reach</h1>
-<nav aria-label="Port services"><button data-screen="ledger">Port ledger</button><button data-screen="log" id="landing-tab" hidden>Landing</button><button data-screen="lab">Reader lab</button><button data-screen="board">Mission BBS</button></nav>
-<nav aria-label="Ship services"><button id="shop">Outfitter</button><button id="export">Export log</button><button id="leave">Leave port</button></nav>
+<nav class="bank" aria-label="Port services"><button data-screen="ledger">Port ledger</button><button data-screen="lab">Reader lab</button><button data-screen="board">Mission BBS</button></nav>
+<nav class="bank" aria-label="Ship services"><button id="shop">Outfitter</button><button id="leave" class="last-slot">Leave port</button></nav>
 <article>
   <p class="berth-report" id="port-report"><span id="harbor-call">Mail road flooded</span></p>
-  <div id="content"></div>
+  <div id="landing-copy"></div>
 </article>
 </div></section>
 <section id="low-bell-port" aria-labelledby="lowbell-heading" hidden>
   <img class="vista" id="lowbell-vista" width="612" height="285" alt="A bell tower and mail shed on the dark Low Bell quay.">
   <div class="console metal">
     <h1 class="port-title" id="lowbell-heading" tabindex="-1">Low Bell quay</h1>
-    <nav aria-label="Quay services"><button id="quay-receipt">Quay receipt</button></nav>
-    <nav aria-label="Ship services"><button id="quay-export">Export receipt</button><button id="quay-leave">Return to Saltglass</button></nav>
+    <nav class="bank" aria-label="Quay services"><button id="quay-receipt">Quay receipt</button></nav>
+    <nav class="bank" aria-label="Ship services"><button id="quay-export">Export receipt</button><button id="quay-leave" class="last-slot">Return to Saltglass</button></nav>
     <article>
       <p class="berth-report" id="lowbell-call"></p>
       <div class="quay-copy">
@@ -53,7 +55,7 @@
 <dl>
   <div><dt>Harbor navigation</dt><dd id="port-fix">West berth</dd></div>
   <div><dt id="contact-label">Berth contact</dt><dd>
-    <button id="berth-contact" aria-label="Kestrel, open west berth ledger"><span class="berth-name">Kestrel</span><span class="berth-glass" aria-hidden="true"><img src="assets/kestrel.webp?v=basin4" alt=""></span></button>
+    <button id="berth-contact" aria-label="Kestrel, open west berth ledger"><span class="berth-name">Kestrel</span><span class="berth-glass" aria-hidden="true"><img src="assets/kestrel.webp?v=art3" alt=""></span></button>
     <div id="target-contact" hidden><span id="target-name"></span><span class="target-glass" aria-hidden="true"></span><span id="target-range"></span></div>
   </dd></div>
   <div><dt>Fitted reader</dt><dd><span id="ship-reader"></span><div class="reader-glass" aria-hidden="true"><span class="sprite" id="fitted-icon"></span></div></dd></div>
@@ -62,6 +64,11 @@
 </aside>
 <footer><span id="signal" role="status">Starting Anno reader…</span><a href="https://github.com/arclabs561/anno">anno ↗</a></footer>
 </main>
+<dialog id="service" class="metal window" aria-labelledby="service-title">
+  <h2 class="window-title" id="service-title" tabindex="-1">Port ledger</h2>
+  <div id="content" class="well"></div>
+  <div class="actions"><button id="service-shop">Outfitter</button><button id="export">Export log</button><button id="landing-tab">Done</button></div>
+</dialog>
 <dialog id="course-chart" class="metal" aria-labelledby="chart-title">
   <h2 id="chart-title">Saltglass pilot chart</h2>
   <div class="chart-body">
@@ -87,8 +94,8 @@
     <button>Close chart</button>
   </form>
 </dialog>
-<dialog id="outfitter" class="metal" aria-labelledby="out-title">
-  <h2 id="out-title">Saltglass Reach Outfitter</h2>
+<dialog id="outfitter" class="metal window" aria-labelledby="out-title">
+  <h2 id="out-title" class="visually-hidden">Saltglass Reach Outfitter</h2>
   <div class="shop-body">
     <div class="stock-cabinet">
       <div id="inventory" aria-label="Outfits"></div>
@@ -97,9 +104,12 @@
     <div class="details">
       <h3 id="item-name"></h3><p id="description"></p>
       <details id="bench-drawer"><summary>Test on bench</summary><div id="preview"></div></details>
+      <div id="equipment"></div>
     </div>
-    <div class="stats"><div id="item-cradle" aria-hidden="true"><div id="large-icon" class="sprite"></div></div><div id="equipment"></div><p id="outfit-status"></p></div>
+    <div class="stats"><div id="item-cradle" aria-hidden="true"><div id="large-icon" class="sprite"></div></div><div class="plate"><dl id="price" class="spec-plate" aria-label="Price"></dl><p id="outfit-status"></p></div></div>
     <div class="actions">
+      <button class="page" id="page-up" aria-label="Previous page of outfits" disabled>▲</button>
+      <button class="page" id="page-down" aria-label="Next page of outfits" disabled>▼</button>
       <button id="fit" aria-describedby="outfit-status">Fit</button>
       <button id="remove" aria-describedby="outfit-status">Remove</button>
       <button id="done">Done</button>
@@ -115,4 +125,4 @@
   </div>
   <form method="dialog" class="actions"><button>Close receipt</button></form>
 </dialog>
-<noscript>The port reader requires JavaScript and WebAssembly.</noscript><script type="module" src="port.js?v=filing1"></script></body></html>
+<noscript>The port reader requires JavaScript and WebAssembly.</noscript><script type="module" src="port.js?v=look1"></script></body></html>

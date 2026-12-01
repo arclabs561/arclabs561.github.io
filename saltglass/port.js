@@ -1,5 +1,5 @@
 import init, {extract, inspect} from './engine/pkg/saltglass_reader.js?v=contact1';
-import {paintCourseChart,runCrossing} from './piloting.js?v=lookout1';
+import {paintCourseChart,runCrossing} from './piloting.js?v=look1';
 
 const $ = selector => document.querySelector(selector);
 const log = "From the landing field at Saltglass Reach you can usually see two moons. For the third, stand on the mail shed step and look through the gap in the cliffs. Iona Vale chalked the spot for visitors. She renews the mark whenever it rains.\n\nVale captains the Kestrel for the Brackwater Packet Company. This morning she brought the company’s new tide tables over from Low Bell, along with one passenger. The tables say the mail road stays dry until noon. The passenger walked in at eleven with his boots full of water.";
@@ -42,6 +42,24 @@ const catalog = {
   patterns: ['Mail shutter', 7, 'The mail office uses this fitting to pick dates and addresses out of incoming wires. A shutter blanks the marked passages when the clerk makes a copy for the public board.']
 };
 const readers = ['pilot','crf','registry','heuristic','patterns'];
+// Outfit art atlases. Each is one uniform grid in row-major order; catalog[id][1] is the cell
+// index in both. ATLAS holds the grid icons and the rail's fitted-reader icon; PREVIEWS holds the
+// close-up renders for the Outfitter's 200x200 preview. The shipped icon sheet is 4 columns by
+// 2 rows of 384x384 cells; a Nova-sized sheet of 40x32 icons (160x64 for these eight) needs only
+// its record changed: {src:'assets/catalog.webp?v=…', columns:4, rows:2, cell:[40,32]}. The
+// stylesheet fits each sprite to its slot at the cell's aspect ratio (40x32 in a grid cell).
+const ATLAS = {src:'assets/catalog.webp?v=art2', columns:4, rows:2, cell:[384,384]};
+const PREVIEWS = {src:'assets/previews.webp?v=art3', columns:4, rows:2, cell:[400,400]};
+for(const [prefix,atlas] of [['atlas',ATLAS],['preview',PREVIEWS]]){
+  const style=document.documentElement.style;
+  style.setProperty('--'+prefix,'url("'+atlas.src+'")');
+  style.setProperty('--'+prefix+'-columns',atlas.columns);
+  style.setProperty('--'+prefix+'-rows',atlas.rows);
+  style.setProperty('--'+prefix+'-cell-w',atlas.cell[0]);
+  style.setProperty('--'+prefix+'-cell-h',atlas.cell[1]);
+  // A cell smaller than its slot is enlarged; keep its pixels square instead of smearing them.
+  style.setProperty('--'+prefix+'-render',atlas.cell[0]<100?'pixelated':'auto');
+}
 const benchCards = {
   pilot: ['Bridge crossfeed','Raw CRF','Crossfeed','Iona Vale at Low Bell. Mail iona@example.org.'],
   crf: ['Context drum','Landing log','Sounding','Iona Vale painted a white mark on the step for visitors.','🌙 Iona Vale sounded the west berth.'],
@@ -226,7 +244,7 @@ function showAnalysis(result,text,report){
       result.append(el('p',links?'No repeated mentions linked.':'No matching relation found.'));
       if(state.reader!=='registry'){
         result.append(action('Fit port gazetteer and rerun',()=>{
-          state.reader='registry';labResult=null;save();draw(true);$('#heading').focus();
+          state.reader='registry';labResult=null;save();draw(true);focusTitle();
           $('#signal').textContent='Anno WebAssembly · '+catalog.registry[0];
         }));
       }
@@ -331,9 +349,32 @@ function compareRegister(text, fitted, current){
   };
   return comparison;
 }
+// Port ledger, Reader lab and Mission BBS open as a fixed window over the port, so the
+// docked window itself never changes size.
+const service=$('#service');
+let serviceClosing=false, serviceOrigin=null;
+function showService(open){
+  if(open && !service.open){
+    serviceOrigin=document.activeElement;
+    service.showModal();
+  }else if(!open && service.open){
+    serviceClosing=true;
+    service.close();
+  }
+}
+service.addEventListener('close',()=>{
+  // The close event is queued; skip it when draw() closed the window or has reopened it since.
+  if(serviceClosing || service.open){serviceClosing=false;return;}
+  screen='log';draw();
+  const origin=serviceOrigin?.isConnected && !serviceOrigin.closest('dialog')?serviceOrigin:$('#heading');
+  serviceOrigin=null;origin.focus();
+});
+$('#landing-tab').onclick=()=>service.close();
+function focusTitle(){(service.open?$('#service-title'):$('#heading')).focus();}
 function draw(rerun=false) {
   cancelAnalysis();
   const content=$('#content');content.replaceChildren();
+  const landing=$('#landing-copy');landing.replaceChildren();
   const docked=state.position==='saltglass';
   const atLowBell=state.position==='low-bell';
   $('#port').hidden=!docked;
@@ -356,7 +397,7 @@ function draw(rerun=false) {
   sprite($('#fitted-icon'),catalog[state.reader][1]);
   const circuits=[['#reader-line',ready,'Reader online','Reader offline'],['#register-line',state.vessels,'Hull roll fitted','Hull roll out']];
   for(const [id,active,on,off] of circuits){
-    const line=$(id);line.dataset.active=String(active);line.textContent=active?on:off;
+    const line=$(id);line.dataset.active=String(active);line.textContent=active?on:off;line.title=line.textContent;
   }
   $('#port-fix').textContent={
     saltglass:'West berth',approach:'Saltglass approach',choose:'Bound for Low Bell',
@@ -366,9 +407,10 @@ function draw(rerun=false) {
   $('#ship-rail').dataset.docked=String(docked || atLowBell);
   $('#ship-rail').dataset.outbound=String(underway);
   $('#velocity-line').hidden=!underway;
+  if(!docked)showService(false);
   if(atLowBell){
     const vista=$('#lowbell-vista');
-    if(!vista.hasAttribute('src'))vista.src='assets/low-bell.webp?v=quay1';
+    if(!vista.hasAttribute('src'))vista.src='assets/low-bell.webp?v=art2';
     const result=routes[state.route];
     $('#lowbell-call').textContent='Mail received · '+result.name;
     $('#quay-outcome').textContent=result.arrival;
@@ -381,11 +423,9 @@ function draw(rerun=false) {
     drawFlight();
     return;
   }
-  $('#heading').textContent=({log:'Saltglass Reach',ledger:'Port ledger',lab:'Reader lab',board:'Mission BBS'})[screen];
-  $('#port-report').hidden=screen!=='log';
+  if(screen!=='log')$('#service-title').textContent=({ledger:'Port ledger',lab:'Reader lab',board:'Mission BBS'})[screen];
   document.querySelectorAll('[data-screen]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.screen===screen)));
-  $('#landing-tab').hidden=screen==='log';
-  $('#export').hidden=screen==='log';
+  showService(screen!=='log');
   $('#export').onclick=exportPortLog;
   const dispatchAvailable=['accepted','loaded'].includes(state.mission) || state.receipt;
   $('#export').disabled=!ready || (screen==='board' && !dispatchAvailable);
@@ -396,7 +436,7 @@ function draw(rerun=false) {
       screen='lab';experiment='mentions';labResult=null;draw();$('#sample').focus();
     });
     readPassage.className='passage-entry';
-    content.append(readPassage,el('p',portHistory,'port-prose'),el('p',berthNews[state.mission],'port-prose'));
+    landing.append(el('p',portHistory,'port-prose'),el('p',berthNews[state.mission],'port-prose'),readPassage);
   }
   if(screen==='ledger'){
     const entities=ready?read(arrivalCopy,'pilot',state.vessels):[];
@@ -430,7 +470,7 @@ function draw(rerun=false) {
       };
       const compare=action('Compare readers on this slip',()=>{
         state.sample=arrivalCopy;experiment='compare';labResult=null;screen='lab';
-        draw(true);$('#heading').focus();
+        draw(true);focusTitle();
       });
       compare.id='compare-slip';
       content.append(compare,ledger);
@@ -464,7 +504,7 @@ function draw(rerun=false) {
           const useFitted=action('Read with '+catalog[state.reader][0],()=>{
             experiment='mentions';
             draw(true);
-            $('#heading').focus();
+            focusTitle();
           });
           result.replaceChildren(el('p','The survey cartridge ran out of browser memory.'),useFitted);
         }
@@ -492,8 +532,8 @@ function draw(rerun=false) {
       } catch(error){fail(String(error));}
     };
     input.oninput=()=>{state.sample=input.value;reset();};
-    if(tide)$('#heading').textContent='Tide comparator';
-    if(neural)$('#heading').textContent='Survey receiver';
+    if(tide)$('#service-title').textContent='Tide comparator';
+    if(neural)$('#service-title').textContent='Survey receiver';
     const scan=action(tide?'Pull comparison tape':neural?'Run local survey':'Run Anno',()=>run());scan.disabled=!ready;
     const stop=action('Cancel scan',()=>{reset();result.textContent='Scan canceled.';scan.focus();});stop.hidden=true;
     if(externalBench)exporter.disabled=!labResult || !ready;
@@ -545,7 +585,8 @@ function sailTo(position,route=state.route){
   state.route=route;
   save();
   draw();
-  $({saltglass:'#heading','low-bell':'#lowbell-heading'}[position] ?? '#orbit-title').focus();
+  if(position==='saltglass')focusTitle();
+  else $(position==='low-bell'?'#lowbell-heading':'#orbit-title').focus();
   if(position==='choose')openChart();
 }
 
@@ -570,7 +611,7 @@ function drawFlight(){
   const vista=$('#approach-vista');
   vista.hidden=position!=='choose';
   if(position==='choose'){
-    if(!vista.hasAttribute('src'))vista.src='assets/approach.webp';
+    if(!vista.hasAttribute('src'))vista.src='assets/approach.webp?v=art2';
     title.textContent='Set course for Low Bell';
     message.textContent='The mail is aboard. Plot a course before clearing the berth.';
     controls.append(action('Open course chart',openChart));
@@ -822,11 +863,16 @@ function drawBoard(content){
   });
   send.disabled=!ready;commands.append(send);content.append(commands,feedback);
 }
-$('#mail-reply').addEventListener('close',()=>{screen='board';draw();$('#heading').focus();});
+$('#mail-reply').addEventListener('close',()=>{screen='board';draw();focusTitle();});
 function isFitted(id) {return id==='vessels'?state.vessels:state.reader===id;}
-function sprite(node,i){node.style.backgroundPosition=(i%4)*100/3+'% '+Math.floor(i/4)*100+'%';}
+function sprite(node,i,atlas=ATLAS){
+  const {columns,rows}=atlas;
+  const x=columns>1?(i%columns)*100/(columns-1):0, y=rows>1?Math.floor(i/columns)*100/(rows-1):0;
+  node.style.backgroundPosition=x+'% '+y+'%';
+}
 function shop(){
-  $('#done').textContent=(screen==='ledger' || (screen==='log' && selected==='vessels' && state.vessels))?'Return to ledger':'Done';
+  // The label stays "Done" so the store buttons never move; from the ledger it returns there.
+  $('#done').title=(screen==='ledger' || (screen==='log' && selected==='vessels' && state.vessels))?'Return to the port ledger':'';
   $('#bay-reader').textContent=catalog[state.reader][0];
   $('#bay-roll').textContent=state.vessels?'Vessel register':'Empty';
   const inv=$('#inventory');inv.replaceChildren();
@@ -834,17 +880,18 @@ function shop(){
     const tile=action('',()=>{selected=id;benchSide=Number(id==='vessels' && state.vessels);shop();$('#tile-'+id).focus();});tile.id='tile-'+id;tile.className='tile';
     tile.setAttribute('aria-pressed',String(id===selected));
     const icon=el('span',undefined,'sprite');sprite(icon,index);
-    tile.append(icon,name);
+    tile.append(icon,el('span',name,'tile-label'));
     if(isFitted(id)){
       tile.setAttribute('aria-description','Fitted');
-      const lamp=el('span',undefined,'fit-lamp');
-      lamp.setAttribute('aria-hidden','true');
-      tile.append(lamp);
+      const count=el('span','1','owned');
+      count.setAttribute('aria-hidden','true');
+      tile.append(count);
     }
     inv.append(tile);
   }
   const [name,index,desc]=catalog[selected];$('#item-name').textContent=name;$('#description').textContent=desc;
-  sprite($('#large-icon'),index);
+  sprite($('#large-icon'),index,PREVIEWS);
+  priceBlock();
   $('#equipment').textContent=isFitted(selected)?'Fitted':'Available';
   $('#fit').disabled=!ready||isFitted(selected);$('#remove').disabled=!ready||selected!=='vessels'||!state.vessels;
   $('#fit').textContent=['neural','tide'].includes(selected)?'Open bench':'Fit';
@@ -924,6 +971,19 @@ function shop(){
   $('#equipment').replaceChildren(plate);
 
 }
+// Nova's price block, filled from what the port actually has: fittings cost nothing and there is
+// no purse, so those lines say so instead of inventing an economy.
+function priceBlock(){
+  const bench=['neural','tide'].includes(selected);
+  const slot=selected==='vessels'?'Auxiliary socket':bench?'Bench only':'Reader bay';
+  const rows=[['Item price','No charge'],['You have','—'],['Item fits',slot],['Available',isFitted(selected)?'Fitted':bench?'On the bench':'In stock']];
+  const plate=$('#price');plate.replaceChildren();
+  rows.forEach(([name,value],i)=>{
+    const dt=el('dt',name),dd=el('dd',value);
+    if(i===2){dt.className=dd.className='group-start';}
+    plate.append(dt,dd);
+  });
+}
 function updateFit(){
   labResult=null;save();shop();draw();
   (selected==='vessels'?$('#done'):$('#tile-'+selected)).focus();
@@ -932,7 +992,7 @@ function updateFit(){
 $('#fit').onclick=()=>{if(selected==='neural' || selected==='tide'){
   if(screen==='board' && state.mission==='accepted')state.sample=notices[state.notice].text;
   else if(state.sample===log)state.sample=experiments[selected][1];
-  screen='lab';experiment=selected;labResult=null;$('#outfitter').close();draw();$('#heading').focus();return;
+  screen='lab';experiment=selected;labResult=null;$('#outfitter').close();draw();focusTitle();return;
 }if(selected==='vessels'){state.vessels=true;benchSide=1;}else state.reader=selected;updateFit();};
 $('#remove').onclick=()=>{state.vessels=false;benchSide=0;updateFit();};
 let shopEntry;
@@ -944,6 +1004,8 @@ function openShop(item){
   shop();$('#outfitter').showModal();$('#tile-'+item).focus();
 }
 $('#shop').onclick=()=>openShop(screen==='log'?'vessels':state.reader);
+// The service window covers the port's banks, so it carries its own way to the Outfitter.
+$('#service-shop').onclick=()=>openShop(state.reader);
 $('#done').onclick=()=>{
   if(screen==='log' && selected==='vessels' && state.vessels){
     screen='ledger';draw();shopEntry=$('#view-register');
@@ -959,8 +1021,8 @@ $('#outfitter').addEventListener('close',()=>{
     if(mark){mark.classList.remove('stamp');void mark.offsetWidth;mark.classList.add('stamp');}
   }
 });
-$('#berth-contact').onclick=()=>{screen='ledger';draw();$('#heading').focus();};
-document.querySelectorAll('[data-screen]').forEach(b=>b.onclick=()=>{screen=b.dataset.screen;draw();$('#heading').focus();});
+$('#berth-contact').onclick=()=>{screen='ledger';draw();focusTitle();};
+document.querySelectorAll('[data-screen]').forEach(b=>b.onclick=()=>{screen=b.dataset.screen;draw();focusTitle();});
 $('#leave').onclick=leavePort;
 function exportPortLog(){
   const dispatchCopy=screen==='board' || state.position==='low-bell';
