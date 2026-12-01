@@ -22,7 +22,7 @@
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T03:02:17.453495+00:00",
+    "date": "2026-12-01T03:07:17.844776+00:00",
     "aspect_ratio": "5:4",
     "style_references": [
      "receiver.png"
@@ -44,7 +44,7 @@
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T03:02:17.505154+00:00",
+    "date": "2026-12-01T03:07:18.576004+00:00",
     "aspect_ratio": "5:4",
     "style_references": [
      "pilot.png"
@@ -55,7 +55,7 @@
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T03:02:17.976930+00:00",
+    "date": "2026-12-01T03:07:18.016374+00:00",
     "aspect_ratio": "5:4",
     "style_references": [
      "drum.png"
@@ -132,7 +132,7 @@
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T02:57:01.803004+00:00",
+    "date": "2026-12-01T03:07:18.737315+00:00",
     "aspect_ratio": "5:4",
     "style_references": [
      "plotter.png"
@@ -143,7 +143,7 @@
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T02:57:03.034810+00:00",
+    "date": "2026-12-01T03:07:18.100424+00:00",
     "aspect_ratio": "5:4",
     "style_references": [
      "tideclock.png"
@@ -187,7 +187,7 @@
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T02:57:01.263874+00:00",
+    "date": "2026-12-01T03:07:18.375013+00:00",
     "aspect_ratio": "5:4",
     "style_references": [
      "mailhold.png"
@@ -302,14 +302,14 @@
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T03:01:46.079293+00:00",
+    "date": "2026-12-01T03:06:38.275526+00:00",
     "aspect_ratio": "1:1",
     "image_size": "2K",
     "style_references": [
-     "glinnery-receiver.png",
+     "spares.png",
      "kestrel2b.png"
     ],
-    "prompt": "The first attached image is our own Outfitter picture from this maker's line: match its house style, materials, lighting and presentation exactly (one instrument lit and crisp, installed aboard the ship, dim nearly monochrome surroundings, close dramatic three-quarter view, cut off by the right or bottom edge), but show a different instrument and do not reuse its mount. The second attached image is our own render of the ship. Late-1990s raytraced 3D render. No people, no text, no letters, no labels, no logos, no interface, no border.\n\nInstrument: a survey receiver: a large slender frosted-crystal dish, wide in frame, on a matte slate gimbal with hairline steel seams, a fine cold teal light glowing at the dish's focus and along its rim, mounted on a short pylon on the ship's dorsal mast; the dish fills most of the frame"
+    "prompt": "The first attached image is our own Outfitter picture from this maker's line: match its house style, materials, lighting and presentation (one instrument lit and crisp, installed aboard the ship, dim nearly monochrome surroundings, close dramatic three-quarter view, cut off by the right or bottom edge). Do NOT reuse its object, its mount, its console, its screens or its background layout: the surroundings must be a clearly different part of the ship. The second attached image is our own render of the ship. Late-1990s raytraced 3D render, crisp, physically plausible, every part mechanically coherent. No people, no text, no letters, no numerals, no labels, no logos, no interface, no border, no faces or eye-like shapes.\n\nInstrument: a survey receiver: a large deep parabolic dish of faceted frosted crystal, its many facets catching cool light, on a matte dark slate gimbal with hairline steel seams; a single slender crystal feed horn at the center ends in one small cold teal light; the dish fills most of the frame, mounted on a short pylon on the ship's dorsal mast against dark space"
    },
    "tide": {
     "model": "google/gemini-3-pro-image",
@@ -328,27 +328,27 @@
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T03:01:42.828161+00:00",
+    "date": "2026-12-01T03:06:39.554405+00:00",
     "aspect_ratio": "1:1",
     "image_size": "2K",
     "style_references": [
      "lowbell-fog.png",
      "kestrel2b.png"
     ],
-    "prompt": "The first attached image is our own Outfitter picture from this maker's line: match its house style, materials, lighting and presentation exactly (one instrument lit and crisp, installed aboard the ship, dim nearly monochrome surroundings, close dramatic three-quarter view, cut off by the right or bottom edge), but show a different instrument and do not reuse its mount. The second attached image is our own render of the ship. Late-1990s raytraced 3D render. No people, no text, no letters, no labels, no logos, no interface, no border.\n\nInstrument: a harbor pilot's sighting instrument: a verdigris bronze sighting arm over a teal enamel arc scale on a heavy cast base, rope-wrapped grip, on the ship's bridge console"
+    "prompt": "The first attached image is our own Outfitter picture from this maker's line: match its house style, materials, lighting and presentation (one instrument lit and crisp, installed aboard the ship, dim nearly monochrome surroundings, close dramatic three-quarter view, cut off by the right or bottom edge). Do NOT reuse its object, its mount, its console, its screens or its background layout: the surroundings must be a clearly different part of the ship. The second attached image is our own render of the ship. Late-1990s raytraced 3D render, crisp, physically plausible, every part mechanically coherent. No people, no text, no letters, no numerals, no labels, no logos, no interface, no border, no faces or eye-like shapes.\n\nInstrument: a harbor pilot's sighting instrument: a sighting arm of dark weathered verdigris bronze, cool and matte, pivoting over a curved teal enamel arc scale with fine ticks, on a heavy cast base with a rope-wrapped grip; a small clear amber glass sight lens at the arm's tip is the only warm glow; mounted on the ship's bridge console near the forward windows"
    },
    "drum": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T03:01:42.788750+00:00",
+    "date": "2026-12-01T03:06:40.117623+00:00",
     "aspect_ratio": "1:1",
     "image_size": "2K",
     "style_references": [
      "soundings-tide.png",
      "kestrel2b.png"
     ],
-    "prompt": "The first attached image is our own Outfitter picture from this maker's line: match its house style, materials, lighting and presentation exactly (one instrument lit and crisp, installed aboard the ship, dim nearly monochrome surroundings, close dramatic three-quarter view, cut off by the right or bottom edge), but show a different instrument and do not reuse its mount. The second attached image is our own render of the ship. Late-1990s raytraced 3D render. No people, no text, no letters, no labels, no logos, no interface, no border.\n\nInstrument: a context drum: an upright ribbed ivory porcelain drum in a black enamel cradle with a nickel collar and one small red enamel seal-button, standing in the ship's equipment rack"
+    "prompt": "The first attached image is our own Outfitter picture from this maker's line: match its house style, materials, lighting and presentation (one instrument lit and crisp, installed aboard the ship, dim nearly monochrome surroundings, close dramatic three-quarter view, cut off by the right or bottom edge). Do NOT reuse its object, its mount, its console, its screens or its background layout: the surroundings must be a clearly different part of the ship. The second attached image is our own render of the ship. Late-1990s raytraced 3D render, crisp, physically plausible, every part mechanically coherent. No people, no text, no letters, no numerals, no labels, no logos, no interface, no border, no faces or eye-like shapes.\n\nInstrument: a context drum: a large horizontal drum of ribbed ivory porcelain rings on a black enamel spindle cradle with nickel end caps and a small nickel crank, one small round red enamel seal-button on the cradle, set in a recessed black enamel equipment niche"
    },
    "gazetteer": {
     "model": "google/gemini-3-pro-image",
@@ -432,27 +432,27 @@
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T02:55:35.467343+00:00",
+    "date": "2026-12-01T03:06:39.694235+00:00",
     "aspect_ratio": "1:1",
     "image_size": "2K",
     "style_references": [
-     "register.png",
+     "shutter.png",
      "kestrel2b.png"
     ],
-    "prompt": "The first attached image is our own Outfitter picture showing the house style: one instrument lit and crisp, installed aboard a small starship, over dim, dark, almost monochrome gunmetal surroundings. The second is our own render of that ship. Make a new picture in exactly that style for a different piece of ship equipment: a chart plotter: a small slanted backlit salt-glass plate etched with a fine coastline, in a steel frame with two knobs, installed on the ship's chart table. Its working element is pale milky salt glass with faceted salt-crystal edges, faintly lit from inside; machined gunmetal and brushed aluminum elsewhere. A cyan backlight in the glass plate is the only saturated color. Close, dramatic three-quarter view, the equipment large in frame and cut off by the right or bottom edge. Everything except the equipment is dim, dark and nearly monochrome, catching only faint cool rim light; the equipment alone is fully lit, as if by a spotlight. Late-1990s raytraced 3D render, crisp specular highlights, hard shadows. No people, no text, no labels, no interface, no border."
+    "prompt": "The first attached image is our own Outfitter picture from this maker's line: match its house style, materials, lighting and presentation (one instrument lit and crisp, installed aboard the ship, dim nearly monochrome surroundings, close dramatic three-quarter view, cut off by the right or bottom edge). Do NOT reuse its object, its mount, its console, its screens or its background layout: the surroundings must be a clearly different part of the ship. The second attached image is our own render of the ship. Late-1990s raytraced 3D render, crisp, physically plausible, every part mechanically coherent. No people, no text, no letters, no numerals, no labels, no logos, no interface, no border, no faces or eye-like shapes.\n\nInstrument: a chart plotter: a slanted backlit salt-glass plate etched with a fine coastline, in a slim gunmetal frame with two knurled knobs, standing on a chart table beside a dim porthole looking out on dark space"
    },
    "tideclock": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T02:55:35.378628+00:00",
+    "date": "2026-12-01T03:06:41.377290+00:00",
     "aspect_ratio": "1:1",
     "image_size": "2K",
     "style_references": [
-     "register.png",
+     "gazetteer.png",
      "kestrel2b.png"
     ],
-    "prompt": "The first attached image is our own Outfitter picture showing the house style: one instrument lit and crisp, installed aboard a small starship, over dim, dark, almost monochrome gunmetal surroundings. The second is our own render of that ship. Make a new picture in exactly that style for a different piece of ship equipment: a tide clock: a round marine chronometer with a salt-glass dial and a single curved tide hand, in a heavy steel bezel, installed set into the ship's bridge console. Its working element is pale milky salt glass with faceted salt-crystal edges, faintly lit from inside; machined gunmetal and brushed aluminum elsewhere. A thin amber tide hand is the only saturated color. Close, dramatic three-quarter view, the equipment large in frame and cut off by the right or bottom edge. Everything except the equipment is dim, dark and nearly monochrome, catching only faint cool rim light; the equipment alone is fully lit, as if by a spotlight. Late-1990s raytraced 3D render, crisp specular highlights, hard shadows. No people, no text, no labels, no interface, no border."
+    "prompt": "The first attached image is our own Outfitter picture from this maker's line: match its house style, materials, lighting and presentation (one instrument lit and crisp, installed aboard the ship, dim nearly monochrome surroundings, close dramatic three-quarter view, cut off by the right or bottom edge). Do NOT reuse its object, its mount, its console, its screens or its background layout: the surroundings must be a clearly different part of the ship. The second attached image is our own render of the ship. Late-1990s raytraced 3D render, crisp, physically plausible, every part mechanically coherent. No people, no text, no letters, no numerals, no labels, no logos, no interface, no border, no faces or eye-like shapes.\n\nInstrument: a tide clock: a round marine chronometer in a heavy gunmetal bezel set into a curved overhead bulkhead panel; behind its salt-glass crystal, a pale milky salt-glass dial engraved with fine tick marks only, and one crisp straight slender amber tide hand with a small counterweight, pivoting from the exact center"
    },
    "foglamp": {
     "model": "google/gemini-3-pro-image",
@@ -497,14 +497,14 @@
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T02:55:33.579147+00:00",
+    "date": "2026-12-01T03:06:40.700202+00:00",
     "aspect_ratio": "1:1",
     "image_size": "2K",
     "style_references": [
-     "register.png",
+     "gazetteer.png",
      "kestrel2b.png"
     ],
-    "prompt": "The first attached image is our own Outfitter picture showing the house style: one instrument lit and crisp, installed aboard a small starship, over dim, dark, almost monochrome gunmetal surroundings. The second is our own render of that ship. Make a new picture in exactly that style for a different piece of ship equipment: a mail-hold expansion: a rack of sealed cylindrical mail canisters with salt-glass end caps, strapped in rows, installed in the ship's cargo hold. Its working element is pale milky salt glass with faceted salt-crystal edges, faintly lit from inside; machined gunmetal and brushed aluminum elsewhere. Small cyan tags on the canister caps is the only saturated color. Close, dramatic three-quarter view, the equipment large in frame and cut off by the right or bottom edge. Everything except the equipment is dim, dark and nearly monochrome, catching only faint cool rim light; the equipment alone is fully lit, as if by a spotlight. Late-1990s raytraced 3D render, crisp specular highlights, hard shadows. No people, no text, no labels, no interface, no border."
+    "prompt": "The first attached image is our own Outfitter picture from this maker's line: match its house style, materials, lighting and presentation (one instrument lit and crisp, installed aboard the ship, dim nearly monochrome surroundings, close dramatic three-quarter view, cut off by the right or bottom edge). Do NOT reuse its object, its mount, its console, its screens or its background layout: the surroundings must be a clearly different part of the ship. The second attached image is our own render of the ship. Late-1990s raytraced 3D render, crisp, physically plausible, every part mechanically coherent. No people, no text, no letters, no numerals, no labels, no logos, no interface, no border, no faces or eye-like shapes.\n\nInstrument: a mail hold: two rows of sealed cylindrical mail canisters with milky salt-glass end caps and small cyan tags, strapped into a steel floor rack in the ship's long dim cargo hold, receding in perspective with a ceiling hatch above"
    },
    "ballast": {
     "model": "google/gemini-3-pro-image",
