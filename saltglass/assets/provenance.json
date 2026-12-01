@@ -4,7 +4,7 @@
   "google_gemini_api_additional_terms": "https://ai.google.dev/gemini-api/terms",
   "note": "Generated through OpenRouter with Google Gemini 3 Pro Image. Google states it does not claim ownership of generated content; images carry an invisible SynthID watermark. No third-party image was used as an input, reference or style guide."
  },
- "processing": "Outfit art (third pass): each picture generated text-only (no reference images) as a period-style product render on black; previews.webp holds them at 400 px in a 4x6 grid in this order: register, receiver, tide, pilot, drum, gazetteer, sorter, shutter, officer, etcher, namesake, plotter, tideclock, foglamp, sounding, mast, mailhold, ballast, spares, plating, warrant, survey. Landscapes, ship and flight sprites as described in their entries: centre crops and Lanczos resizes, letterbox rows trimmed, black keyed to alpha for sprites.",
+ "processing": "Outfit art (fourth pass, each item given its own colour; license cards from the third pass): each picture generated text-only (no reference images) as a period-style product render on black; previews.webp holds them at 400 px in a 4x6 grid in this order: register, receiver, tide, pilot, drum, gazetteer, sorter, shutter, officer, etcher, namesake, plotter, tideclock, foglamp, sounding, mast, mailhold, ballast, spares, plating, warrant, survey. Landscapes, ship and flight sprites as described in their entries: centre crops and Lanczos resizes, letterbox rows trimmed, black keyed to alpha for sprites.",
  "assets": {
   "catalog.webp": "Each grid tile is the matching previews.webp picture, centre-cropped to 5:4 and scaled to 160x128.",
   "saltglass.webp": {
@@ -70,181 +70,182 @@
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T03:21:15.173229+00:00",
+    "date": "2026-12-01T12:35:49.660868+00:00",
     "aspect_ratio": "1:1",
     "style_references": [],
-    "prompt": "A single piece of starship equipment rendered as a 3D product picture for a space trading computer game made around 2001: clean late-1990s raytraced CG, glossy specular chrome and enamel, smooth shading with modest detail and simple bevelled forms, very little surface texture, no grime, one hard white key light with crisp highlights and deep black shadows, a cool rim light. The background is pure black; at most a faint, very dark, barely visible hint of a starship hull edge in one corner, unlit. One bold object, large in the frame, slightly cut off by one edge or set on a diagonal. One vivid accent color only. No people, no text, no letters, no logos, no interface, no border. Object: a vessel register: a short stack of thick milky salt-glass discs on a polished chrome axle in a sleek chrome cradle with a small crank; a soft rose-pink glow inside the glass is the accent."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw, pulpy, slightly cheesy late-1990s raytraced CG with its own odd personality, not refined modern product design. Glossy plasticky shading, chunky simple forms, a few greebles, hard white key light, harsh specular hotspots, deep black shadows. Pure black background, at most a faint dark hint of hull in one corner. The object is large in frame, often on a diagonal or cut off by an edge. No people, no text, no letters, no numerals, no logos, no interface, no border. COLOUR: almost colourless: chrome and grey with milky white glass, only one tiny red indicator lamp. OBJECT: a vessel register: a stack of thick milky glass discs on a chrome axle in a squat chrome cradle with a crank handle."
    },
    "receiver": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T03:21:14.053508+00:00",
+    "date": "2026-12-01T12:36:30.422636+00:00",
     "aspect_ratio": "1:1",
     "style_references": [],
-    "prompt": "A single piece of starship equipment rendered as a 3D product picture for a space trading computer game made around 2001: clean late-1990s raytraced CG, glossy specular chrome and enamel, smooth shading with modest detail and simple bevelled forms, very little surface texture, no grime, one hard white key light with crisp highlights and deep black shadows, a cool rim light. The background is pure black; at most a faint, very dark, barely visible hint of a starship hull edge in one corner, unlit. One bold object, large in the frame, slightly cut off by one edge or set on a diagonal. One vivid accent color only. No people, no text, no letters, no logos, no interface, no border. Object: a survey receiver made by a renowned lens works: an elegant deep dish of faceted frosted crystal on a slender, organic, curving dark slate stem, a single fine crystal feed horn ending in a cold teal light; graceful and expensive-looking."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw, pulpy, slightly cheesy late-1990s raytraced CG with its own odd personality, not refined modern product design. Glossy plasticky shading, chunky simple forms, a few greebles, hard white key light, harsh specular hotspots, deep black shadows. Pure solid black background (never white, never grey), at most a faint dark hint of hull in one corner. The object is large in frame, often on a diagonal or cut off by an edge. No people, no text, no letters, no numerals, no logos, no interface, no border. COLOUR: vivid violet-purple energy glowing from the dish and crackling around its rim. OBJECT: a survey receiver: a deep faceted crystal dish on a curving dark slate stem, a fine feed horn at the centre.",
+    "post": "white background flood-filled to black"
    },
    "tide": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T03:21:13.057977+00:00",
+    "date": "2026-12-01T12:35:49.490000+00:00",
     "aspect_ratio": "1:1",
     "style_references": [],
-    "prompt": "A single piece of starship equipment rendered as a 3D product picture for a space trading computer game made around 2001: clean late-1990s raytraced CG, glossy specular chrome and enamel, smooth shading with modest detail and simple bevelled forms, very little surface texture, no grime, one hard white key light with crisp highlights and deep black shadows, a cool rim light. The background is pure black; at most a faint, very dark, barely visible hint of a starship hull edge in one corner, unlit. One bold object, large in the frame, slightly cut off by one edge or set on a diagonal. One vivid accent color only. No people, no text, no letters, no logos, no interface, no border. Object: a tide comparator made by a government survey bureau: an austere rectangular instrument box of glossy black enamel with two ivory porcelain tape reels on its top and a nickel read head between them, one round red enamel seal-button; utilitarian and square."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw, pulpy, slightly cheesy late-1990s raytraced CG with its own odd personality, not refined modern product design. Glossy plasticky shading, chunky simple forms, a few greebles, hard white key light, harsh specular hotspots, deep black shadows. Pure black background, at most a faint dark hint of hull in one corner. The object is large in frame, often on a diagonal or cut off by an edge. No people, no text, no letters, no numerals, no logos, no interface, no border. COLOUR: colourless: glossy black enamel and ivory porcelain, nickel trim. OBJECT: a tide comparator: a square black enamel box with two ivory porcelain tape reels on top and a chunky nickel read head."
    },
    "pilot": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T03:22:55.953818+00:00",
+    "date": "2026-12-01T12:35:50.332045+00:00",
     "aspect_ratio": "1:1",
     "style_references": [],
-    "prompt": "A single piece of starship equipment rendered as a 3D product picture for a space trading computer game made around 2001: clean late-1990s raytraced CG, glossy specular chrome and enamel, smooth shading with modest detail and simple bevelled forms, very little surface texture, no grime, one hard white key light with crisp highlights and deep black shadows, a cool rim light, no light leaks or flares. The background is pure solid black (not white, not grey); at most a faint, very dark, barely visible hint of a starship hull edge in one corner, unlit. One bold object, large in the frame, slightly cut off by one edge or set on a diagonal. One vivid accent color only. No people, no text, no letters, no numerals, no logos, no interface, no border. Maker style: rugged fishing-port marine hardware; chunky teal-enamelled steel with bolted clamp bands and chrome fittings; the accent is warm amber glass glowing yellow-orange. Object: a harbor pilot's sighting instrument: a chunky teal-enamelled sighting arm pivoting over a curved chrome arc scale on a heavy base, a small amber glass sight lens at its tip."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw, pulpy, slightly cheesy late-1990s raytraced CG with its own odd personality, not refined modern product design. Glossy plasticky shading, chunky simple forms, a few greebles, hard white key light, harsh specular hotspots, deep black shadows. Pure black background, at most a faint dark hint of hull in one corner. The object is large in frame, often on a diagonal or cut off by an edge. No people, no text, no letters, no numerals, no logos, no interface, no border. COLOUR: teal-green enamel with chrome. OBJECT: a harbor pilot's sighting instrument: a stubby teal enamelled sighting arm on a heavy round base with a curved chrome arc scale and a fat chrome knob."
    },
    "drum": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T03:22:07.226434+00:00",
+    "date": "2026-12-01T12:35:49.863369+00:00",
     "aspect_ratio": "1:1",
     "style_references": [],
-    "prompt": "A single piece of starship equipment rendered as a 3D product picture for a space trading computer game made around 2001: clean late-1990s raytraced CG, glossy specular chrome and enamel, smooth shading with modest detail and simple bevelled forms, very little surface texture, no grime, one hard white key light with crisp highlights and deep black shadows, a cool rim light, no light leaks or flares. The background is pure black; at most a faint, very dark, barely visible hint of a starship hull edge in one corner, unlit. One bold object, large in the frame, slightly cut off by one edge or set on a diagonal. One vivid accent color only. No people, no text, no letters, no numerals, no logos, no interface, no border. Maker style: an austere government survey bureau; square utilitarian forms in glossy black enamel with ivory porcelain parts and nickel trim; the accent is one round red enamel seal-button. Object: a context drum: a large horizontal drum of ribbed ivory porcelain rings on a black enamel spindle cradle with nickel end caps."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw, pulpy, slightly cheesy late-1990s raytraced CG with its own odd personality, not refined modern product design. Glossy plasticky shading, chunky simple forms, a few greebles, hard white key light, harsh specular hotspots, deep black shadows. Pure black background, at most a faint dark hint of hull in one corner. The object is large in frame, often on a diagonal or cut off by an edge. No people, no text, no letters, no numerals, no logos, no interface, no border. COLOUR: mostly colourless ivory porcelain and black, with one small glowing green phosphor readout window. OBJECT: a context drum: a fat horizontal drum of ribbed ivory porcelain rings on a black spindle."
    },
    "gazetteer": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T03:22:06.584210+00:00",
+    "date": "2026-12-01T12:35:50.102847+00:00",
     "aspect_ratio": "1:1",
     "style_references": [],
-    "prompt": "A single piece of starship equipment rendered as a 3D product picture for a space trading computer game made around 2001: clean late-1990s raytraced CG, glossy specular chrome and enamel, smooth shading with modest detail and simple bevelled forms, very little surface texture, no grime, one hard white key light with crisp highlights and deep black shadows, a cool rim light, no light leaks or flares. The background is pure black; at most a faint, very dark, barely visible hint of a starship hull edge in one corner, unlit. One bold object, large in the frame, slightly cut off by one edge or set on a diagonal. One vivid accent color only. No people, no text, no letters, no numerals, no logos, no interface, no border. Maker style: polished chrome with milky translucent salt glass; the accent is a soft rose-pink glow inside the glass. Object: a port gazetteer: a half-open fan of thin salt-glass index plates on a chrome pivot and foot."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw, pulpy, slightly cheesy late-1990s raytraced CG with its own odd personality, not refined modern product design. Glossy plasticky shading, chunky simple forms, a few greebles, hard white key light, harsh specular hotspots, deep black shadows. Pure black background, at most a faint dark hint of hull in one corner. The object is large in frame, often on a diagonal or cut off by an edge. No people, no text, no letters, no numerals, no logos, no interface, no border. COLOUR: cool electric blue light glowing through the plates. OBJECT: a port gazetteer: a half-open fan of thin glass index plates on a chunky chrome pivot."
    },
    "sorter": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T03:22:06.323923+00:00",
+    "date": "2026-12-01T12:35:49.942824+00:00",
     "aspect_ratio": "1:1",
     "style_references": [],
-    "prompt": "A single piece of starship equipment rendered as a 3D product picture for a space trading computer game made around 2001: clean late-1990s raytraced CG, glossy specular chrome and enamel, smooth shading with modest detail and simple bevelled forms, very little surface texture, no grime, one hard white key light with crisp highlights and deep black shadows, a cool rim light, no light leaks or flares. The background is pure black; at most a faint, very dark, barely visible hint of a starship hull edge in one corner, unlit. One bold object, large in the frame, slightly cut off by one edge or set on a diagonal. One vivid accent color only. No people, no text, no letters, no numerals, no logos, no interface, no border. Maker style: rugged fishing-port marine hardware; chunky teal-enamelled steel with bolted clamp bands and chrome fittings; the accent is warm amber glass glowing yellow-orange. Object: a wire sorter: a squat teal-enamelled terminal block with three tall amber glass insulators in a row glowing warm, short braided cables looping between them."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw, pulpy, slightly cheesy late-1990s raytraced CG with its own odd personality, not refined modern product design. Glossy plasticky shading, chunky simple forms, a few greebles, hard white key light, harsh specular hotspots, deep black shadows. Pure black background, at most a faint dark hint of hull in one corner. The object is large in frame, often on a diagonal or cut off by an edge. No people, no text, no letters, no numerals, no logos, no interface, no border. COLOUR: hot orange glow inside three glass insulators. OBJECT: a wire sorter: a squat grey metal terminal block with three tall glass insulators glowing orange and thick black cables looping between them."
    },
    "shutter": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T03:22:06.081976+00:00",
+    "date": "2026-12-01T12:35:51.793897+00:00",
     "aspect_ratio": "1:1",
     "style_references": [],
-    "prompt": "A single piece of starship equipment rendered as a 3D product picture for a space trading computer game made around 2001: clean late-1990s raytraced CG, glossy specular chrome and enamel, smooth shading with modest detail and simple bevelled forms, very little surface texture, no grime, one hard white key light with crisp highlights and deep black shadows, a cool rim light, no light leaks or flares. The background is pure black; at most a faint, very dark, barely visible hint of a starship hull edge in one corner, unlit. One bold object, large in the frame, slightly cut off by one edge or set on a diagonal. One vivid accent color only. No people, no text, no letters, no numerals, no logos, no interface, no border. Maker style: polished chrome with milky translucent salt glass; the accent is a soft rose-pink glow inside the glass. Object: a mail shutter: a square chrome-armored housing with a large circular iris of smoked salt glass, partly open, glowing rose behind the blades."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw, pulpy, slightly cheesy late-1990s raytraced CG with its own odd personality, not refined modern product design. Glossy plasticky shading, chunky simple forms, a few greebles, hard white key light, harsh specular hotspots, deep black shadows. Pure black background, at most a faint dark hint of hull in one corner. The object is large in frame, often on a diagonal or cut off by an edge. No people, no text, no letters, no numerals, no logos, no interface, no border. COLOUR: a hot magenta-pink core glowing behind the blades. OBJECT: a mail shutter: a square armoured grey housing with a big circular iris of dark smoked blades, partly open."
    },
    "officer": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T03:22:06.934855+00:00",
+    "date": "2026-12-01T12:35:49.489345+00:00",
     "aspect_ratio": "1:1",
     "style_references": [],
-    "prompt": "A single piece of starship equipment rendered as a 3D product picture for a space trading computer game made around 2001: clean late-1990s raytraced CG, glossy specular chrome and enamel, smooth shading with modest detail and simple bevelled forms, very little surface texture, no grime, one hard white key light with crisp highlights and deep black shadows, a cool rim light, no light leaks or flares. The background is pure black; at most a faint, very dark, barely visible hint of a starship hull edge in one corner, unlit. One bold object, large in the frame, slightly cut off by one edge or set on a diagonal. One vivid accent color only. No people, no text, no letters, no numerals, no logos, no interface, no border. Maker style: rugged fishing-port marine hardware; chunky teal-enamelled steel with bolted clamp bands and chrome fittings; the accent is warm amber glass glowing yellow-orange. Object: a watch officer's tracing instrument: a hinged teal-enamelled steel arm on a heavy round base holding a thick amber glass stylus pointing down at an angle."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw, pulpy, slightly cheesy late-1990s raytraced CG with its own odd personality, not refined modern product design. Glossy plasticky shading, chunky simple forms, a few greebles, hard white key light, harsh specular hotspots, deep black shadows. Pure black background, at most a faint dark hint of hull in one corner. The object is large in frame, often on a diagonal or cut off by an edge. No people, no text, no letters, no numerals, no logos, no interface, no border. COLOUR: colourless chrome and gunmetal with one tiny red tip light. OBJECT: a watch officer's tracing instrument: a hinged chrome arm on a heavy base holding a long pointed stylus, like a desk lamp crossed with a compass."
    },
    "etcher": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T03:22:06.767202+00:00",
+    "date": "2026-12-01T12:35:50.838331+00:00",
     "aspect_ratio": "1:1",
     "style_references": [],
-    "prompt": "A single piece of starship equipment rendered as a 3D product picture for a space trading computer game made around 2001: clean late-1990s raytraced CG, glossy specular chrome and enamel, smooth shading with modest detail and simple bevelled forms, very little surface texture, no grime, one hard white key light with crisp highlights and deep black shadows, a cool rim light, no light leaks or flares. The background is pure black; at most a faint, very dark, barely visible hint of a starship hull edge in one corner, unlit. One bold object, large in the frame, slightly cut off by one edge or set on a diagonal. One vivid accent color only. No people, no text, no letters, no numerals, no logos, no interface, no border. Maker style: an austere government survey bureau; square utilitarian forms in glossy black enamel with ivory porcelain parts and nickel trim; the accent is one round red enamel seal-button. Object: an etching pen: a single slim glossy black enamel engraving pen with a fine nickel tip lying on a diagonal, its tip glowing faint red, a tiny curl of glass shaving beside it."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw, pulpy, slightly cheesy late-1990s raytraced CG with its own odd personality, not refined modern product design. Glossy plasticky shading, chunky simple forms, a few greebles, hard white key light, harsh specular hotspots, deep black shadows. Pure black background, at most a faint dark hint of hull in one corner. The object is large in frame, often on a diagonal or cut off by an edge. No people, no text, no letters, no numerals, no logos, no interface, no border. COLOUR: a fat bright red enamel body with chrome, a few tiny white sparks at the tip. OBJECT: an etching pen: a chunky oversized engraving tool shaped like a fat fountain pen, lying on a diagonal, its tip spitting tiny sparks onto a sliver of glass."
    },
    "namesake": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T03:22:06.144957+00:00",
+    "date": "2026-12-01T12:35:49.617179+00:00",
     "aspect_ratio": "1:1",
     "style_references": [],
-    "prompt": "A single piece of starship equipment rendered as a 3D product picture for a space trading computer game made around 2001: clean late-1990s raytraced CG, glossy specular chrome and enamel, smooth shading with modest detail and simple bevelled forms, very little surface texture, no grime, one hard white key light with crisp highlights and deep black shadows, a cool rim light, no light leaks or flares. The background is pure black; at most a faint, very dark, barely visible hint of a starship hull edge in one corner, unlit. One bold object, large in the frame, slightly cut off by one edge or set on a diagonal. One vivid accent color only. No people, no text, no letters, no numerals, no logos, no interface, no border. Maker style: an austere government survey bureau; square utilitarian forms in glossy black enamel with ivory porcelain parts and nickel trim; the accent is one round red enamel seal-button. Object: a namesake desk: a compact black enamel card-index cabinet with one drawer pulled open showing ivory porcelain index cards, a nickel magnifier on a swing arm above."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw, pulpy, slightly cheesy late-1990s raytraced CG with its own odd personality, not refined modern product design. Glossy plasticky shading, chunky simple forms, a few greebles, hard white key light, harsh specular hotspots, deep black shadows. Pure black background, at most a faint dark hint of hull in one corner. The object is large in frame, often on a diagonal or cut off by an edge. No people, no text, no letters, no numerals, no logos, no interface, no border. COLOUR: colourless: grey steel and off-white cards. OBJECT: a namesake desk: a small grey steel card-index cabinet with one drawer pulled out full of white index cards and a round magnifier on a bent arm above it."
    },
    "plotter": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T03:22:07.177939+00:00",
+    "date": "2026-12-01T12:35:49.690852+00:00",
     "aspect_ratio": "1:1",
     "style_references": [],
-    "prompt": "A single piece of starship equipment rendered as a 3D product picture for a space trading computer game made around 2001: clean late-1990s raytraced CG, glossy specular chrome and enamel, smooth shading with modest detail and simple bevelled forms, very little surface texture, no grime, one hard white key light with crisp highlights and deep black shadows, a cool rim light, no light leaks or flares. The background is pure black; at most a faint, very dark, barely visible hint of a starship hull edge in one corner, unlit. One bold object, large in the frame, slightly cut off by one edge or set on a diagonal. One vivid accent color only. No people, no text, no letters, no numerals, no logos, no interface, no border. Maker style: polished chrome with milky translucent salt glass; the accent is a soft rose-pink glow inside the glass. Object: a chart plotter: a slanted salt-glass plate etched with a fine coastline, in a slim chrome frame with two knurled knobs, backlit rose."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw, pulpy, slightly cheesy late-1990s raytraced CG with its own odd personality, not refined modern product design. Glossy plasticky shading, chunky simple forms, a few greebles, hard white key light, harsh specular hotspots, deep black shadows. Pure black background, at most a faint dark hint of hull in one corner. The object is large in frame, often on a diagonal or cut off by an edge. No people, no text, no letters, no numerals, no logos, no interface, no border. COLOUR: a lime-green phosphor glow tracing a coastline on dark glass. OBJECT: a chart plotter: a slanted dark glass screen in a chunky grey frame with two big knobs, a glowing lime-green coastline on the glass."
    },
    "tideclock": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T03:22:55.763908+00:00",
+    "date": "2026-12-01T12:35:50.929093+00:00",
     "aspect_ratio": "1:1",
     "style_references": [],
-    "prompt": "A single piece of starship equipment rendered as a 3D product picture for a space trading computer game made around 2001: clean late-1990s raytraced CG, glossy specular chrome and enamel, smooth shading with modest detail and simple bevelled forms, very little surface texture, no grime, one hard white key light with crisp highlights and deep black shadows, a cool rim light, no light leaks, no flares, no bright squares or windows anywhere in the frame. The background is pure solid black (not white, not grey); at most a faint, very dark, barely visible hint of a starship hull edge in one corner, unlit. One bold object, large in the frame, slightly cut off by one edge or set on a diagonal. One vivid accent color only. No people, no text, no letters, no numerals, no logos, no interface, no border. Maker style: polished chrome with milky translucent salt glass; the accent is a soft rose-pink glow inside the glass. Object: a tide clock: a round marine chronometer in a heavy chrome bezel with a milky salt-glass dial bearing only fine tick marks and one straight slender rose-colored hand pivoting from the center."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw, pulpy, slightly cheesy late-1990s raytraced CG with its own odd personality, not refined modern product design. Glossy plasticky shading, chunky simple forms, a few greebles, hard white key light, harsh specular hotspots, deep black shadows. Pure black background, at most a faint dark hint of hull in one corner. The object is large in frame, often on a diagonal or cut off by an edge. No people, no text, no letters, no numerals, no logos, no interface, no border. COLOUR: colourless chrome with a plain white dial and black hands. OBJECT: a tide clock: a heavy round chrome ship's chronometer with a plain white dial with tick marks only and one long hand, seen on a diagonal."
    },
    "foglamp": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T03:21:12.895008+00:00",
+    "date": "2026-12-01T12:35:50.349523+00:00",
     "aspect_ratio": "1:1",
     "style_references": [],
-    "prompt": "A single piece of starship equipment rendered as a 3D product picture for a space trading computer game made around 2001: clean late-1990s raytraced CG, glossy specular chrome and enamel, smooth shading with modest detail and simple bevelled forms, very little surface texture, no grime, one hard white key light with crisp highlights and deep black shadows, a cool rim light. The background is pure black; at most a faint, very dark, barely visible hint of a starship hull edge in one corner, unlit. One bold object, large in the frame, slightly cut off by one edge or set on a diagonal. One vivid accent color only. No people, no text, no letters, no logos, no interface, no border. Object: a heavy marine fog lamp from a rugged fishing port: a chunky round searchlight in a thick teal-enamelled steel housing with two bolted clamp bands and a big stepped amber glass lens glowing warm yellow-orange."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw, pulpy, slightly cheesy late-1990s raytraced CG with its own odd personality, not refined modern product design. Glossy plasticky shading, chunky simple forms, a few greebles, hard white key light, harsh specular hotspots, deep black shadows. Pure black background, at most a faint dark hint of hull in one corner. The object is large in frame, often on a diagonal or cut off by an edge. No people, no text, no letters, no numerals, no logos, no interface, no border. COLOUR: a big warm yellow glow from the lens. OBJECT: a fog lamp: a fat round searchlight with a thick stepped glass lens blazing yellow, in a stubby grey housing with two clamp bands."
    },
    "sounding": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T03:22:06.699098+00:00",
+    "date": "2026-12-01T12:35:50.465982+00:00",
     "aspect_ratio": "1:1",
     "style_references": [],
-    "prompt": "A single piece of starship equipment rendered as a 3D product picture for a space trading computer game made around 2001: clean late-1990s raytraced CG, glossy specular chrome and enamel, smooth shading with modest detail and simple bevelled forms, very little surface texture, no grime, one hard white key light with crisp highlights and deep black shadows, a cool rim light, no light leaks or flares. The background is pure black; at most a faint, very dark, barely visible hint of a starship hull edge in one corner, unlit. One bold object, large in the frame, slightly cut off by one edge or set on a diagonal. One vivid accent color only. No people, no text, no letters, no numerals, no logos, no interface, no border. Maker style: rugged fishing-port marine hardware; chunky teal-enamelled steel with bolted clamp bands and chrome fittings; the accent is warm amber glass glowing yellow-orange. Object: a sounding line: a compact teal-enamelled hull winch with a drum of steel cable, the cable dropping to a heavy teardrop amber glass plummet in the foreground."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw, pulpy, slightly cheesy late-1990s raytraced CG with its own odd personality, not refined modern product design. Glossy plasticky shading, chunky simple forms, a few greebles, hard white key light, harsh specular hotspots, deep black shadows. Pure black background, at most a faint dark hint of hull in one corner. The object is large in frame, often on a diagonal or cut off by an edge. No people, no text, no letters, no numerals, no logos, no interface, no border. COLOUR: an icy cyan glow inside the plummet. OBJECT: a sounding line: a small grey winch with a drum of cable dropping to a big teardrop glass plummet glowing icy cyan."
    },
    "mast": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T03:22:07.230365+00:00",
+    "date": "2026-12-01T12:35:50.433668+00:00",
     "aspect_ratio": "1:1",
     "style_references": [],
-    "prompt": "A single piece of starship equipment rendered as a 3D product picture for a space trading computer game made around 2001: clean late-1990s raytraced CG, glossy specular chrome and enamel, smooth shading with modest detail and simple bevelled forms, very little surface texture, no grime, one hard white key light with crisp highlights and deep black shadows, a cool rim light, no light leaks or flares. The background is pure black; at most a faint, very dark, barely visible hint of a starship hull edge in one corner, unlit. One bold object, large in the frame, slightly cut off by one edge or set on a diagonal. One vivid accent color only. No people, no text, no letters, no numerals, no logos, no interface, no border. Maker style: rugged fishing-port marine hardware; chunky teal-enamelled steel with bolted clamp bands and chrome fittings; the accent is warm amber glass glowing yellow-orange. Object: a signal mast: a tall slender lattice mast of chrome rods with teal enamel bands, seen from low looking up, one amber glass beacon glowing at its top."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw, pulpy, slightly cheesy late-1990s raytraced CG with its own odd personality, not refined modern product design. Glossy plasticky shading, chunky simple forms, a few greebles, hard white key light, harsh specular hotspots, deep black shadows. Pure black background, at most a faint dark hint of hull in one corner. The object is large in frame, often on a diagonal or cut off by an edge. No people, no text, no letters, no numerals, no logos, no interface, no border. COLOUR: almost colourless chrome lattice with one small red beacon light at the top. OBJECT: a signal mast: a tall thin chrome lattice mast seen from low looking up, a small red beacon at its tip."
    },
    "mailhold": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T03:22:07.010969+00:00",
+    "date": "2026-12-01T12:36:30.881562+00:00",
     "aspect_ratio": "1:1",
     "style_references": [],
-    "prompt": "A single piece of starship equipment rendered as a 3D product picture for a space trading computer game made around 2001: clean late-1990s raytraced CG, glossy specular chrome and enamel, smooth shading with modest detail and simple bevelled forms, very little surface texture, no grime, one hard white key light with crisp highlights and deep black shadows, a cool rim light, no light leaks or flares. The background is pure black; at most a faint, very dark, barely visible hint of a starship hull edge in one corner, unlit. One bold object, large in the frame, slightly cut off by one edge or set on a diagonal. One vivid accent color only. No people, no text, no letters, no numerals, no logos, no interface, no border. Maker style: polished chrome with milky translucent salt glass; the accent is a soft rose-pink glow inside the glass. Object: a mail hold: a neat rack of six sealed chrome mail canisters with milky salt-glass end caps glowing faint rose, strapped side by side."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw, pulpy, slightly cheesy late-1990s raytraced CG with its own odd personality, not refined modern product design. Glossy plasticky shading, chunky simple forms, a few greebles, hard white key light, harsh specular hotspots, deep black shadows. Pure solid black background (never white, never grey), at most a faint dark hint of hull in one corner. The object is large in frame, often on a diagonal or cut off by an edge. No people, no text, no letters, no numerals, no logos, no interface, no border. COLOUR: dusty sky-blue painted canisters with grey caps. OBJECT: a mail hold: a rack of fat sealed cylindrical mail canisters painted dusty sky blue, strapped in rows."
    },
    "ballast": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T03:22:06.594687+00:00",
+    "date": "2026-12-01T12:35:50.852961+00:00",
     "aspect_ratio": "1:1",
     "style_references": [],
-    "prompt": "A single piece of starship equipment rendered as a 3D product picture for a space trading computer game made around 2001: clean late-1990s raytraced CG, glossy specular chrome and enamel, smooth shading with modest detail and simple bevelled forms, very little surface texture, no grime, one hard white key light with crisp highlights and deep black shadows, a cool rim light, no light leaks or flares. The background is pure black; at most a faint, very dark, barely visible hint of a starship hull edge in one corner, unlit. One bold object, large in the frame, slightly cut off by one edge or set on a diagonal. One vivid accent color only. No people, no text, no letters, no numerals, no logos, no interface, no border. Maker style: rugged fishing-port marine hardware; chunky teal-enamelled steel with bolted clamp bands and chrome fittings; the accent is warm amber glass glowing yellow-orange. Object: brine ballast: a horizontal teal-enamelled steel tank with chrome clamp bands and a long amber-tinted glass sight window showing rose-pink brine inside."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw, pulpy, slightly cheesy late-1990s raytraced CG with its own odd personality, not refined modern product design. Glossy plasticky shading, chunky simple forms, a few greebles, hard white key light, harsh specular hotspots, deep black shadows. Pure black background, at most a faint dark hint of hull in one corner. The object is large in frame, often on a diagonal or cut off by an edge. No people, no text, no letters, no numerals, no logos, no interface, no border. COLOUR: rose-pink brine sloshing behind a sight window. OBJECT: brine ballast: a chubby horizontal grey tank with clamp bands and a long glass sight window full of rose-pink brine."
    },
    "spares": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T03:22:07.585208+00:00",
+    "date": "2026-12-01T12:35:49.971507+00:00",
     "aspect_ratio": "1:1",
     "style_references": [],
-    "prompt": "A single piece of starship equipment rendered as a 3D product picture for a space trading computer game made around 2001: clean late-1990s raytraced CG, glossy specular chrome and enamel, smooth shading with modest detail and simple bevelled forms, very little surface texture, no grime, one hard white key light with crisp highlights and deep black shadows, a cool rim light, no light leaks or flares. The background is pure black; at most a faint, very dark, barely visible hint of a starship hull edge in one corner, unlit. One bold object, large in the frame, slightly cut off by one edge or set on a diagonal. One vivid accent color only. No people, no text, no letters, no numerals, no logos, no interface, no border. Maker style: a renowned lens works; elegant, organic, curving forms of faceted frosted crystal and matte dark slate; the accent is a single cold teal light. Object: spare lenses: an open dark slate case holding six frosted crystal lens blanks in fitted round cutouts, a faint cold teal light inside each lens."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw, pulpy, slightly cheesy late-1990s raytraced CG with its own odd personality, not refined modern product design. Glossy plasticky shading, chunky simple forms, a few greebles, hard white key light, harsh specular hotspots, deep black shadows. Pure black background, at most a faint dark hint of hull in one corner. The object is large in frame, often on a diagonal or cut off by an edge. No people, no text, no letters, no numerals, no logos, no interface, no border. COLOUR: glowing emerald-green gem-like lenses. OBJECT: spare lenses: an open grey case holding six cut glass lens blanks glowing emerald green in fitted cutouts."
    },
    "plating": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T03:22:05.918032+00:00",
+    "date": "2026-12-01T12:35:50.251064+00:00",
     "aspect_ratio": "1:1",
     "style_references": [],
-    "prompt": "A single piece of starship equipment rendered as a 3D product picture for a space trading computer game made around 2001: clean late-1990s raytraced CG, glossy specular chrome and enamel, smooth shading with modest detail and simple bevelled forms, very little surface texture, no grime, one hard white key light with crisp highlights and deep black shadows, a cool rim light, no light leaks or flares. The background is pure black; at most a faint, very dark, barely visible hint of a starship hull edge in one corner, unlit. One bold object, large in the frame, slightly cut off by one edge or set on a diagonal. One vivid accent color only. No people, no text, no letters, no numerals, no logos, no interface, no border. Maker style: rugged fishing-port marine hardware; chunky teal-enamelled steel with bolted clamp bands and chrome fittings; the accent is warm amber glass glowing yellow-orange. Object: press plates: a stack of curved chrome printing plates with teal enamel edges, the top plate lifted at an angle, faint amber light reflected in its engraved surface."
+    "prompt": "One piece of starship equipment as a picture for a space trading computer game from around 1999: raw, pulpy, slightly cheesy late-1990s raytraced CG with its own odd personality, not refined modern product design. Glossy plasticky shading, chunky simple forms, a few greebles, hard white key light, harsh specular hotspots, deep black shadows. Pure black background, at most a faint dark hint of hull in one corner. The object is large in frame, often on a diagonal or cut off by an edge. No people, no text, no letters, no numerals, no logos, no interface, no border. COLOUR: colourless raw grey steel with one yellow-and-black hazard stripe. OBJECT: press plates: a stack of curved raw grey steel printing plates, the top one lifted on a chain, engraved with fine abstract lines."
    },
    "warrant": {
     "model": "google/gemini-3-pro-image",
