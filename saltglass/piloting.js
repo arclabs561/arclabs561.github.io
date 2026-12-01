@@ -97,7 +97,7 @@ function loadArt() {
   if (art.ready) return art;
   art.ready = true;
   for (const [key, file] of [
-    ['shearwater', 'shearwater-overhead.webp?v=art3'], ['tender', 'tender.webp?v=fl1'], ['rocks', 'asteroids.webp?v=fl1'],
+    ['shearwater', 'shearwater-overhead.webp?v=art4'], ['tender', 'tender.webp?v=fl1'], ['rocks', 'asteroids.webp?v=fl1'],
     ['quay', 'station-low-bell.webp?v=fl2'], ['berth', 'station-berth.webp?v=fl2'], ['planet', 'planet.webp?v=fl2']
   ]) {
     const image = new Image();
@@ -213,9 +213,9 @@ function renderRocks(image) {
 
 // ---------- Flight view ----------
 
-const shearwaterLength = 48;
-// Nozzle centers on the 320x128 overhead sprite (nose right), in sprite pixels.
-const nozzles = [[14, 18], [14, 45], [14, 82], [14, 108]];
+const shearwaterLength = 54;
+// Exhaust centers of the two outrigger nacelles on the 320x315 overhead sprite (nose right), in sprite pixels.
+const nozzles = [[44, 57], [44, 246]];
 
 function flightPainter(canvas) {
   const context = canvas.getContext('2d');
