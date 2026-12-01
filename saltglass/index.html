@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><link rel="icon" href="data:,"><title>Saltglass Reach · Anno</title>
 <link rel="preload" as="font" type="font/woff2" href="fonts/arimo-latin-400-normal.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/arimo-latin-700-normal.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/tinos-latin-400-normal.woff2" crossorigin>
-<link rel="stylesheet" href="port.css?v=fix2"><script>/* Scale the 1024x768 screen to the window on desktop; phones keep the reflowed layout. */(()=>{const r=document.documentElement;function stage(){const w=innerWidth,h=innerHeight;if(w<820||h<560){r.classList.remove('staged');r.style.zoom='';window.stageZoom=1;return}const z=Math.min(w/1024,h/768);r.style.zoom=z;r.classList.add('staged');window.stageZoom=z;const W=w/z,H=h/z;r.style.setProperty('--sx',Math.max(0,Math.floor((W-1024)/2))+'px');r.style.setProperty('--sy',Math.max(0,Math.floor((H-768)/2))+'px');r.style.setProperty('--H',Math.floor(H)+'px')}stage();addEventListener('resize',stage)})()</script></head>
+<link rel="stylesheet" href="port.css?v=fix4"><script>/* Scale the 1024x768 screen to the window on desktop; phones keep the reflowed layout. */(()=>{const r=document.documentElement;function stage(){const w=innerWidth,h=innerHeight;if(w<820||h<560){r.classList.remove('staged');r.style.zoom='';window.stageZoom=1;return}const z=Math.min(w/1024,h/768);r.style.zoom=z;r.classList.add('staged');window.stageZoom=z;const W=w/z,H=h/z;r.style.setProperty('--sx',Math.max(0,Math.floor((W-1024)/2))+'px');r.style.setProperty('--sy',Math.max(0,Math.floor((H-768)/2))+'px');r.style.setProperty('--H',Math.floor(H)+'px')}stage();addEventListener('resize',stage)})()</script></head>
 <body><main>
 <section id="port" aria-label="Docked at Saltglass Reach">
 <img class="vista" src="assets/saltglass.webp?v=art5" width="612" height="285" alt="Rose salt pans under a violet dusk, a long pier of plain piles and a row of slender lighthouse towers with glowing lamps, and a large pale moon.">
@@ -66,18 +66,26 @@
 <dialog id="course-chart" class="metal" aria-labelledby="chart-title">
   <h2 id="chart-title" class="visually-hidden">Saltglass pilot chart</h2>
   <div class="chart-body">
-    <div class="chart-map"><canvas id="chart-field" aria-hidden="true"></canvas></div>
+    <div class="chart-map"><canvas id="chart-field" aria-hidden="true"></canvas><span class="chart-date" id="chart-date"></span></div>
     <div class="chart-notes">
       <dl>
         <dt>Destination:</dt><dd id="chart-destination"></dd>
+        <dt>Authority:</dt><dd id="chart-authority"></dd>
+        <dt>Standing:</dt><dd id="chart-standing"></dd>
+        <dt>Cargo:</dt><dd id="chart-cargo"></dd>
+        <dt>Services:</dt><dd id="chart-services"></dd>
         <dt id="chart-route-label">Route:</dt><dd><span id="chart-route"></span><span id="chart-choices" role="group" aria-labelledby="chart-route-label"><button type="button" class="chart-choice" data-course="west" aria-pressed="true">West channel</button><button type="button" class="chart-choice" data-course="cut" aria-pressed="false">Old cut</button></span></dd>
-        <dt>Sounding:</dt><dd id="chart-sounding"></dd>
       </dl>
-      <div id="chart-source"><p class="chart-key">Notice 42, 11:00:</p><div id="chart-reading"></div></div>
+      <div id="chart-source"><p class="chart-key">Notice 42, 11:00:</p><p id="chart-sounding"></p><div id="chart-reading"></div></div>
     </div>
-    <p class="chart-strip"><span class="chart-key">Track:</span> <span id="chart-track"></span></p>
+    <div class="chart-strip"><p><span class="chart-key">Berths:</span> <span id="chart-berths"></span></p><p><span class="chart-key">Hazards:</span> <span id="chart-hazards"></span></p></div>
   </div>
   <form method="dialog" class="actions">
+    <button id="chart-borders" type="button" aria-pressed="false">Hide Borders</button>
+    <button id="chart-clear" type="button">Clear Route</button>
+    <button id="chart-zoom-out" class="dome zoom-out" type="button" aria-label="Zoom the chart out"></button>
+    <button id="chart-zoom-in" class="dome zoom-in" type="button" aria-label="Zoom the chart in"></button>
+    <span class="chart-spacer"></span>
     <button id="chart-plot" type="button">Plot Course</button>
     <button id="chart-abort" type="button">Abort Crossing</button>
     <button id="chart-redock" type="button">Redock</button>
@@ -141,4 +149,4 @@ note.textContent='The port board is dark. Part of its works did not arrive from 
 document.getElementById('signal').textContent='Port offline. Reload to retry.';for(const b of document.querySelectorAll('#port nav button'))b.disabled=true;}
 addEventListener('error',e=>{if(!window.saltglassStarted&&e.filename&&new URL(e.filename,location.href).pathname.startsWith(new URL('.',location.href).pathname))portDown()});
 setTimeout(portDown,15000);</script>
-<script type="module" src="port.js?v=fix3" onerror="portDown()"></script></body></html>
+<script type="module" src="port.js?v=fix4" onerror="portDown()"></script></body></html>

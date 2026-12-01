@@ -514,28 +514,46 @@ export function paintHologram(canvas, kind) {
 
 // ---------- Course chart ----------
 
+// Each node carries the authority whose waters it lies in: Saltglass for the Soundings Office,
+// Low Bell for the yards, null for open water.
 const chartNodes = [
-  {...planet, label: 'Saltglass Reach', style: 'world'},
-  {...westBerth, label: 'West berth', style: 'port'},
-  {...westBuoy, label: 'West buoy', style: 'mark'},
-  {...cutBuoy, label: 'Cut buoy', style: 'mark'},
-  {...quay, label: 'Low Bell', style: 'port'}
+  {...planet, label: 'Saltglass Reach', style: 'world', authority: 'saltglass'},
+  {...westBerth, label: 'West berth', style: 'port', authority: 'saltglass'},
+  {...westBuoy, label: 'West buoy', style: 'mark', authority: 'saltglass'},
+  {...cutBuoy, label: 'Cut buoy', style: 'mark', authority: null},
+  {...quay, label: 'Low Bell', style: 'port', authority: 'lowbell'}
 ];
+// Extra unlabelled points that only widen a territory, so Low Bell's yards reach past the quay.
+const territoryPoints = [
+  {x: 600, y: 240, authority: 'lowbell'}, {x: 470, y: 160, authority: 'lowbell'}, {x: 610, y: 120, authority: 'lowbell'},
+  {x: 40, y: 140, authority: 'saltglass'}, {x: 190, y: 230, authority: 'saltglass'}
+];
+// Muted territory tints: rose-violet for the Soundings Office, teal for the Low Bell yards.
+const territoryTint = {saltglass: [168, 92, 150], lowbell: [54, 150, 146]};
 const lanes = [[planet, westBerth], [westBerth, westBuoy], [westBuoy, quay], [westBerth, cutBuoy], [cutBuoy, quay]];
+export const chartZooms = [1, 1.5, 2];
 
-function chartProjection(w, h) {
+// zoom scales the map around focus (a harbor point), keeping that point where it sat at 1x.
+function chartProjection(w, h, zoom = 1, focus = null) {
   const scale = Math.min((w - 110) / (quay.x - westBerth.x), (h - 60) / (planet.y - cutBuoy.y));
   const mx = (westBerth.x + quay.x) / 2;
   const my = (cutBuoy.y + planet.y) / 2;
-  const ox = Math.round(w / 2 - 24 - mx * scale);
-  const oy = Math.round(h / 2 - my * scale);
-  return point => [Math.round(ox + point.x * scale), Math.round(oy + point.y * scale)];
+  const ox = w / 2 - 24 - mx * scale;
+  const oy = h / 2 - my * scale;
+  const fx = focus ? ox + focus.x * scale : w / 2;
+  const fy = focus ? oy + focus.y * scale : h / 2;
+  const project = point => [Math.round(fx + (ox + point.x * scale - fx) * zoom), Math.round(fy + (oy + point.y * scale - fy) * zoom)];
+  project.scale = scale * zoom;
+  return project;
 }
+
+// The last projection each chart canvas was painted with, so a click picks what was drawn.
+const chartViews = new WeakMap();
 
 // Which course a click on the chart picks: the buoy nearest the click, if close.
 export function chartRouteAt(canvas, clientX, clientY) {
   const box = canvas.getBoundingClientRect();
-  const at = chartProjection(box.width, box.height);
+  const at = chartViews.get(canvas) ?? chartProjection(box.width, box.height);
   for (const [route, buoy] of [['west', westBuoy], ['cut', cutBuoy]]) {
     const [x, y] = at(buoy);
     if (Math.hypot(clientX - box.left - x, clientY - box.top - y) <= 24) return route;
@@ -543,10 +561,43 @@ export function chartRouteAt(canvas, clientX, clientY) {
   return null;
 }
 
-// The pilot chart as a navigation map: black well, 1 px grey lanes, hollow nodes with white
-// labels at the right, the plotted course in green, a dashed green square on the destination
-// and the Shearwater as a small red arrow.
-export function paintCourseChart(canvas, route, ship) {
+// Territory: one soft additive radial gradient per node on an offscreen layer, so neighbouring
+// nodes of one authority merge into a single cloud, laid under the lanes at low alpha.
+let territoryLayer = null;
+function paintTerritory(context, canvas, at, ratio) {
+  territoryLayer ??= surface(1, 1);
+  if (territoryLayer.width !== canvas.width) territoryLayer.width = canvas.width;
+  if (territoryLayer.height !== canvas.height) territoryLayer.height = canvas.height;
+  const layer = territoryLayer.getContext('2d');
+  layer.setTransform(1, 0, 0, 1, 0, 0);
+  layer.globalCompositeOperation = 'source-over';
+  layer.clearRect(0, 0, territoryLayer.width, territoryLayer.height);
+  layer.setTransform(ratio, 0, 0, ratio, 0, 0);
+  layer.globalCompositeOperation = 'lighter';
+  const radius = 115 * at.scale;
+  for (const node of [...chartNodes, ...territoryPoints]) {
+    if (!node.authority) continue;
+    const [r, g, b] = territoryTint[node.authority];
+    const [x, y] = at(node);
+    const blob = layer.createRadialGradient(x, y, 0, x, y, radius);
+    blob.addColorStop(0, `rgba(${r},${g},${b},0.6)`);
+    blob.addColorStop(0.5, `rgba(${r},${g},${b},0.32)`);
+    blob.addColorStop(1, `rgba(${r},${g},${b},0)`);
+    layer.fillStyle = blob;
+    layer.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+  }
+  context.save();
+  context.setTransform(1, 0, 0, 1, 0, 0);
+  context.globalAlpha = 0.36;
+  context.drawImage(territoryLayer, 0, 0);
+  context.restore();
+}
+
+// The pilot chart as a navigation map: black well, soft territory clouds, 1 px grey lanes,
+// hollow nodes with white labels at the right, the plotted course in green, a dashed green
+// square on the destination and the Shearwater as a small red arrow. route null draws no course.
+// view: {zoom, borders}.
+export function paintCourseChart(canvas, route, ship, view = {}) {
   const {w, h, ratio} = fit(canvas);
   const context = canvas.getContext('2d');
   context.setTransform(1, 0, 0, 1, 0, 0);
@@ -554,7 +605,14 @@ export function paintCourseChart(canvas, route, ship) {
   context.fillRect(0, 0, canvas.width, canvas.height);
   if (!w) return;
   context.setTransform(ratio, 0, 0, ratio, 0, 0);
-  const at = chartProjection(w, h);
+  const course = courses[route] ?? null;
+  const origin = course?.from ?? ship ?? launch;
+  const position = ship ?? {...origin, angle: course?.buoy ? bearing(origin, course.buoy) : 0};
+  const zoom = view.zoom ?? 1;
+  const at = chartProjection(w, h, zoom, zoom > 1 ? position : null);
+  chartViews.set(canvas, at);
+
+  if (view.borders !== false) paintTerritory(context, canvas, at, ratio);
 
   context.lineWidth = 1;
   context.strokeStyle = '#7c7c7c';
@@ -567,12 +625,11 @@ export function paintCourseChart(canvas, route, ship) {
   }
   context.stroke();
 
-  const {from, buoy, to} = courses[route];
-  if (buoy) {
+  if (course?.buoy) {
     context.strokeStyle = '#20e020';
     context.lineWidth = 2;
     context.beginPath();
-    for (const [index, point] of [from, buoy, to].entries()) {
+    for (const [index, point] of [course.from, course.buoy, course.to].entries()) {
       const [x, y] = at(point);
       context[index ? 'lineTo' : 'moveTo'](x + 0.5, y + 0.5);
     }
@@ -601,14 +658,15 @@ export function paintCourseChart(canvas, route, ship) {
     context.fillText(node.label, x + 6, ly);
   }
 
-  const [dx, dy] = at(to);
-  context.strokeStyle = '#20e020';
-  context.lineWidth = 1;
-  context.setLineDash([2, 2]);
-  context.strokeRect(dx - 6.5, dy - 6.5, 14, 14);
-  context.setLineDash([]);
+  if (course) {
+    const [dx, dy] = at(course.to);
+    context.strokeStyle = '#20e020';
+    context.lineWidth = 1;
+    context.setLineDash([2, 2]);
+    context.strokeRect(dx - 6.5, dy - 6.5, 14, 14);
+    context.setLineDash([]);
+  }
 
-  const position = ship ?? {...from, angle: buoy ? bearing(from, buoy) : 0};
   const [sx, sy] = at(position);
   context.save();
   context.translate(sx + 0.5, sy + 0.5);

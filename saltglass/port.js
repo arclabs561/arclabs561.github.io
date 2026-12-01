@@ -1,6 +1,6 @@
 import init, {extract, inspect, set_register, has_table} from './engine/pkg/saltglass_reader.js?v=anno3';
 import {fitTable} from './classical-tables.js?v=anno3';
-import {paintCourseChart,chartRouteAt,runCrossing} from './piloting.js?v=fix2';
+import {paintCourseChart,chartRouteAt,chartZooms,runCrossing} from './piloting.js?v=fix4';
 
 const $ = selector => document.querySelector(selector);
 const log = "From the landing field at Saltglass Reach you can usually see two moons. For the third, stand on the mail shed step and look through the gap in the cliffs. Iona Vale chalked the spot for visitors. She renews the mark whenever it rains.\n\nVale captains the Shearwater for the Brackwater Packet Company. This morning she brought the company’s new tide tables over from Low Bell, along with one passenger. The tables say the mail road stays dry until noon. The passenger walked in at eleven with his boots full of water.";
@@ -571,7 +571,7 @@ function draw(rerun=false) {
   for(const [id,active,on,off] of circuits){
     const line=$(id);line.dataset.active=String(active);line.textContent=active?on:off;line.title=line.textContent;
   }
-  $('#port-fix').textContent={
+  $('#port-fix').textContent=underway && state.navOff?'No Course':{
     saltglass:'West berth',approach:'Saltglass approach',choose:'Bound for Low Bell',
     crossing:routes[state.route]?.name,'low-bell':'Low Bell Quay',returning:'Bound for Saltglass'
   }[state.position];
@@ -772,6 +772,7 @@ function sailTo(position,route=state.route){
   crossing?.stop();
   crossing=null;
   state.flight=null;
+  state.navOff=false;
   state.position=position;
   state.route=route;
   save();
@@ -892,20 +893,57 @@ function activeCourse(){
 }
 
 let chartDraft='west';
+// Chart view, kept for the session: territory borders on or off and the zoom step (1x, 1.5x, 2x).
+const chartView={borders:true,zoom:0};
+// What the chart's info column says about each landing place.
+const ports={
+  saltglass:{destination:'West berth, Saltglass Reach',authority:'Soundings Office, Saltglass',
+    standing:()=>state.paid.notice?'Filed pilot':'No record',cargo:'Mail, Salt, Tide tables',
+    services:'Mail office, Outfitter, Reader lab',berths:'West berth, one packet stair'},
+  lowbell:{destination:'Low Bell Quay',authority:'Low Bell yards',
+    standing:()=>state.paid.mail?'Vouched for by the mail desk':'No record',cargo:'Mail, Copper wire, Lamp oil',
+    services:'Mail office, Outfitter',berths:'Quay steps, two at low water'}
+};
+const hazards={west:'Sandbars at low water',cut:'Unsounded shoals in the old cut',home:'Shoals off the west berth at low water',return:'Sandbars at low water'};
+function chartCourse(){
+  if(state.position==='choose')return chartDraft;
+  return state.navOff?null:activeCourse();
+}
 function renderChart(){
   const plotting=state.position==='choose';
-  const route=plotting?chartDraft:activeCourse();
-  const entry=routes[route];
-  const track=entry?.track ?? (route==='return'?'Low Bell · West buoy · Saltglass Reach':'West berth · Saltglass Reach');
-  $('#chart-track').textContent=track;
-  $('#chart-destination').textContent=route==='home' || route==='return'?'West berth, Saltglass':'Low Bell Quay';
-  $('#chart-route').textContent=plotting?'':entry?.name ?? (route==='return'?'West channel, inbound':'West berth approach');
-  $('#chart-sounding').textContent=entry?.sounding ?? (route==='return'?'Return by the marked west buoy.':'Brake between the blue markers to land.');
+  const route=chartCourse();
+  const course=plotting?chartDraft:activeCourse();
+  const entry=routes[course];
+  const home=course==='home' || course==='return';
+  const place=route?ports[home?'saltglass':'lowbell']:null;
+  const none='None';
+  $('#chart-destination').textContent=place?.destination ?? 'No course set';
+  $('#chart-authority').textContent=place?.authority ?? none;
+  $('#chart-standing').textContent=place?.standing() ?? none;
+  $('#chart-cargo').textContent=place?.cargo ?? none;
+  $('#chart-services').textContent=place?.services ?? none;
+  $('#chart-berths').textContent=place?.berths ?? none;
+  $('#chart-hazards').textContent=route?hazards[route]:'None plotted';
+  $('#chart-date').textContent=GAME_DATE;
+  $('#chart-route').textContent=plotting?'':!route?'Not plotted':entry?.name ?? (course==='return'?'West channel, inbound':'West berth approach');
+  $('#chart-sounding').textContent=entry?.sounding ?? '';
   $('#chart-choices').hidden=!plotting;
   for(const choice of chart.querySelectorAll('.chart-choice'))choice.setAttribute('aria-pressed',String(choice.dataset.course===chartDraft));
-  $('#chart-plot').hidden=!plotting;
+  // Plot Course: on the berth it clears the berth on the drafted route; underway it restores a cleared course.
+  const plot=$('#chart-plot');
+  plot.hidden=!plotting && !(state.navOff && crossing);
+  plot.disabled=plotting && !chartDraft;
+  $('#chart-clear').disabled=!route;
   $('#chart-abort').hidden=state.position!=='crossing';
   $('#chart-redock').hidden=state.position!=='choose';
+  const borders=$('#chart-borders');
+  borders.textContent=chartView.borders?'Hide Borders':'Show Borders';
+  borders.setAttribute('aria-pressed',String(!chartView.borders));
+  $('#chart-zoom-out').disabled=chartView.zoom===0;
+  $('#chart-zoom-in').disabled=chartView.zoom===chartZooms.length-1;
+  const zoomNote=chartZooms[chartView.zoom]+' times';
+  $('#chart-zoom-out').setAttribute('aria-label','Zoom the chart out, now '+zoomNote);
+  $('#chart-zoom-in').setAttribute('aria-label','Zoom the chart in, now '+zoomNote);
   $('#chart-source').hidden=!entry;
   if(entry){
     const text=state.filing?.text ?? notices.amended.text;
@@ -915,7 +953,7 @@ function renderChart(){
     if(!state.filing)reading.append(el('p','The original fitted reading was not saved.','small'));
     if(state.amendment)reading.append(el('p','Clerk’s amendment: “She” is Iona Vale.','small'));
   }
-  paintCourseChart($('#chart-field'),route,chartFlight?.snapshot());
+  paintCourseChart($('#chart-field'),route,chartFlight?.snapshot(),{borders:chartView.borders,zoom:chartZooms[chartView.zoom]});
 }
 
 function openChart(){
@@ -935,8 +973,19 @@ function pickCourse(course){
 $('#show-chart').onclick=openChart;
 for(const choice of chart.querySelectorAll('.chart-choice'))choice.onclick=()=>pickCourse(choice.dataset.course);
 $('#chart-field').addEventListener('click',event=>pickCourse(chartRouteAt(event.currentTarget,event.clientX,event.clientY)));
+$('#chart-borders').onclick=()=>{chartView.borders=!chartView.borders;renderChart();};
+$('#chart-zoom-out').onclick=()=>{chartView.zoom=Math.max(0,chartView.zoom-1);renderChart();if($('#chart-zoom-out').disabled)$('#chart-zoom-in').focus();};
+$('#chart-zoom-in').onclick=()=>{chartView.zoom=Math.min(chartZooms.length-1,chartView.zoom+1);renderChart();if($('#chart-zoom-in').disabled)$('#chart-zoom-out').focus();};
+$('#chart-clear').onclick=()=>{
+  if(state.position==='choose')chartDraft=null;
+  else{state.navOff=true;save();draw();}
+  renderChart();
+  $('#chart-done').focus();
+};
 $('#chart-plot').onclick=()=>{
+  if(state.position!=='choose'){state.navOff=false;save();draw();renderChart();$('#chart-done').focus();return;}
   const route=chartDraft;
+  if(!route)return;
   chart.close();
   sailTo('crossing',route);
 };

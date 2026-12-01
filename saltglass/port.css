@@ -329,13 +329,16 @@ select,input{height:19px;padding:0 3px}
 .spec-plate dd{margin:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .spec-plate .group-start{margin-top:var(--lh-store)}
 #outfit-status{margin:var(--lh-store) 0 0}
-/* Page arrows as glossy domes: an inert black sphere, or a red one with a white chevron. */
-#outfitter .actions .page{width:25px;min-width:0;padding:0;border-radius:50%;
+/* Page arrows as glossy domes: an inert black sphere, or a red one with a white chevron. The
+   chart's zoom buttons are the same domes with a minus and a plus. */
+#outfitter .actions .page,#course-chart .actions .dome{width:25px;min-width:0;padding:0;border-radius:50%;
   background:radial-gradient(circle at 50% 50%,#0000 0 9px,#2A2A2A 9.5px 10.5px,#8A8A84 11px,#3A3A3A 12.5px);box-shadow:none}
-#outfitter .actions .page::before{inset:3px;border-radius:50%;background:radial-gradient(circle at 40% 32%,#5A5A5A,#141414 45%,#000 75%)}
-#outfitter .actions .page:enabled::before{background:
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 19'%3E%3Cpath d='M5.5 11.5l4-4 4 4' fill='none' stroke='%23FFF' stroke-width='2'/%3E%3C/svg%3E") center/100% no-repeat,
+#outfitter .actions .page::before,#course-chart .actions .dome::before{inset:3px;border-radius:50%;background:radial-gradient(circle at 40% 32%,#5A5A5A,#141414 45%,#000 75%)}
+#outfitter .actions .page:enabled::before,#course-chart .actions .dome:enabled::before{background:
+  var(--dome-glyph,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 19'%3E%3Cpath d='M5.5 11.5l4-4 4 4' fill='none' stroke='%23FFF' stroke-width='2'/%3E%3C/svg%3E")) center/100% no-repeat,
   radial-gradient(circle at 40% 32%,#FF8A8A,#B01010 40%,#5A0606 80%)}
+#course-chart .zoom-out{--dome-glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 19'%3E%3Cpath d='M5 9.5h9' stroke='%23FFF' stroke-width='2'/%3E%3C/svg%3E")}
+#course-chart .zoom-in{--dome-glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 19'%3E%3Cpath d='M5 9.5h9M9.5 5v9' stroke='%23FFF' stroke-width='2'/%3E%3C/svg%3E")}
 #page-down:enabled::before{transform:scaleY(-1)}
 #page-up{left:148px}#page-down{left:178px}
 #outfitter .actions{position:absolute;left:0;top:288px;width:600px;height:25px;display:block}
@@ -364,29 +367,42 @@ select,input{height:19px;padding:0 3px}
 .reply-copy p{margin:0 0 13px}
 .reply-copy p:last-child{margin:0}
 #mail-reply .actions,#quay-reply .actions{height:36px;justify-content:center}
+/* Hail portrait: a 96 px frame at the top left of the text, which flows beside it. The slot stays
+   hidden until its picture has decoded, so a missing file leaves plain text and nothing moves. */
+.portrait{display:block;float:left;width:96px;height:96px;margin:1px 9px 4px 0;border:1px solid #2A2A2A;box-shadow:0 0 0 1px #000;background:#141414;object-fit:cover}
+.portrait.small{width:48px;height:48px;margin:0 7px 2px 0}
+.clerk-says{display:flow-root}
+.clerk-says:empty{display:none}
 
-/* Course chart: a navigation map. Black map well, info column at right, a strip below, footer. */
+/* Course chart: a navigation map. Black map well with soft territory clouds and the date at the
+   lower right, an info column of grey "Label:" lines over indented white values, a Berths and
+   Hazards strip below, and the footer: map toggles and zoom domes at left, actions at right. */
 #course-chart{width:600px;padding:6px 6px 0}
 .chart-body{display:grid;grid-template-columns:420px minmax(0,1fr);grid-template-rows:400px auto;gap:4px}
-.chart-map{min-width:0;padding:0;overflow:hidden}
+.chart-map{position:relative;min-width:0;padding:0;overflow:hidden}
 #chart-field{display:block;width:100%;height:100%;cursor:default}
-.chart-notes{min-width:0;padding:5px 4px 4px 5px;overflow:auto;font:10px/12px var(--sans);-webkit-font-smoothing:antialiased}
+.chart-date{position:absolute;right:6px;bottom:4px;color:#5C5C5C;font:10px/12px var(--sans);pointer-events:none}
+.chart-notes{min-width:0;padding:5px 4px 4px 5px;overflow:auto;font:10px/12px var(--sans);-webkit-font-smoothing:antialiased;
+  scrollbar-width:thin;scrollbar-color:#5A5A5A #000}
 .chart-notes dl{margin:0}
-.chart-notes dt,.chart-key{margin:0;color:var(--ink-header)}
-.chart-notes dd{margin:0 0 12px 6px}
+.chart-notes dt,.chart-key{margin:0;color:var(--ink-dim)}
+.chart-notes dd{margin:0 0 7px 8px;color:#FFF}
 #chart-route:empty{display:none}
-#chart-choices{display:block;margin:1px 0 0 -6px}
-.chart-choice{display:block;width:100%;height:13px;min-width:0;margin:0;padding:0 0 0 6px;border-radius:0;background:none;box-shadow:none;
+#chart-choices{display:block;margin:1px 0 0 -8px}
+.chart-choice{display:block;width:100%;height:13px;min-width:0;margin:0;padding:0 0 0 8px;border-radius:0;background:none;box-shadow:none;
   color:#FFF;font:10px/13px var(--sans);text-align:left;text-shadow:none}
 .chart-choice::before{content:none}
 .chart-choice[aria-pressed=true]{background:var(--list-hi)}
 .chart-choice:focus-visible{outline:1px dotted #FFF;outline-offset:-1px}
+#chart-source{margin-top:2px;padding-top:5px;border-top:1px solid var(--rule)}
 #chart-source .chart-key{margin-bottom:1px}
-#chart-reading{margin-left:6px;overflow-wrap:anywhere}
+#chart-sounding,#chart-reading{margin:0 0 6px 8px;overflow-wrap:anywhere}
 #chart-reading p{margin:0 0 6px}
-.chart-strip{grid-column:1/-1;margin:0;padding:3px 5px 3px 6px;font:10px/12px var(--sans);color:#FFF}
-#course-chart .actions{height:36px}
-
+.chart-strip{grid-column:1/-1;margin:0;padding:3px 5px 3px 6px;font:10px/13px var(--sans);color:#FFF}
+.chart-strip p{margin:0}
+#course-chart .actions{height:36px;gap:5px}
+#course-chart .actions button:not(.dome){min-width:0;padding:0 12px}
+.chart-spacer{flex:1}
 /* ---------- Flight ---------- */
 #orbit{isolation:isolate;position:relative;display:grid;align-items:end;min-height:min(78svh,700px);padding:12px;background:#000;overflow:hidden;text-align:center}
 #approach-vista{position:absolute;z-index:-1;top:7%;left:0;width:100%;height:auto;mask-image:linear-gradient(0deg,transparent,#000 14%,#000 88%,transparent)}
@@ -549,7 +565,10 @@ select,input{height:19px;padding:0 3px}
   .chart-notes,.chart-strip{font-size:13px;line-height:17px;overflow:visible}
   .chart-choice{height:auto;min-height:40px;font-size:14px;line-height:40px}
   #course-chart .actions{position:sticky;bottom:-4px;height:auto;padding:6px 0 4px;background:var(--metal)}
+  #course-chart .actions{flex-wrap:wrap}
   #course-chart .actions button{flex:1 1 auto;min-width:0}
+  #course-chart .actions .dome{flex:none;width:44px}
+  .chart-spacer{display:none}
   #helm-help{width:calc(100vw - 16px);left:8px;top:round(down,10vh,1px)}
   .key-list{grid-template-columns:110px 1fr}
   #outfitter{--fs-store:12px;--lh-store:15px}
