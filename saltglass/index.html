@@ -135,4 +135,11 @@
   </div>
   <form method="dialog" class="actions"><button>Okay</button></form>
 </dialog>
-<noscript>The port reader requires JavaScript and WebAssembly.</noscript><script type="module" src="port.js?v=flight3"></script></body></html>
+<noscript>The port reader requires JavaScript and WebAssembly.</noscript>
+<script>/* If the port's code fails to arrive or to start, say so in the description well instead of leaving a port that looks live. */
+function portDown(){if(window.saltglassStarted)return;const well=document.getElementById('landing-copy');const note=document.createElement('p');note.className='port-prose';
+note.textContent='The port board is dark. Part of its works did not arrive from the yard. Reload to try again.';well.replaceChildren(note);
+document.getElementById('signal').textContent='Port offline. Reload to retry.';for(const b of document.querySelectorAll('#port nav button'))b.disabled=true;}
+addEventListener('error',e=>{if(!window.saltglassStarted&&e.filename&&new URL(e.filename,location.href).pathname.startsWith(new URL('.',location.href).pathname))portDown()});
+setTimeout(portDown,15000);</script>
+<script type="module" src="port.js?v=flight3" onerror="portDown()"></script></body></html>

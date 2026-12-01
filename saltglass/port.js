@@ -1320,6 +1320,7 @@ function saveReport(report,text){
 };
 draw();
 if(state.position==='choose')openChart();
+window.saltglassStarted=true;
 try {
   const response=await fetch(new URL('./engine/pkg/saltglass_reader_bg.wasm?v=ship1',import.meta.url));
   if(!response.ok)throw new Error('Reader download failed');
