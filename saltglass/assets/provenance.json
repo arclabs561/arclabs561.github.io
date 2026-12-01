@@ -286,23 +286,19 @@
    "model": "google/gemini-3-pro-image",
    "response_model": "google/gemini-3-pro-image",
    "provider": "Google",
-   "date": "2026-12-01T02:39:47.010065+00:00",
+   "date": "2026-12-01T12:30:36.239284+00:00",
    "aspect_ratio": "1:1",
-   "style_references": [
-    "kestrel2-top.png"
-   ],
-   "prompt": "Use the attached image only as the reference for render style, materials and lighting (our own late-1990s raytraced top-down sprite). Render, seen exactly from directly above as a top-down orthographic view, lit evenly from overhead with soft fill, on a pure black background, whole object visible and centered, filling 85 percent of the frame, crisp, no shadow, no text, no logo: an original small orbital wireless-relay station for a fishing port called Low Bell: a ring of salt-white ceramic and gunmetal modules around a central hub carrying a squat bell-shaped relay dome, four thin antenna booms, one docking arm with a small amber beacon, a few teal window strips."
+   "style_references": [],
+   "prompt": "A single space station seen in a three-quarter oblique view from above, rendered as late-1990s raytraced CG for a space trading computer game: dark gunmetal and charcoal hull panelling with fine greebles and recessed seams, smooth glossy shading, one hard key light from the upper left with deep shadow on the lower right, a few small saturated window lights, pure black background, the whole station visible and centred, filling 85 percent of the frame. No text, no logos, no planet, no nebula, no stars. Station: an orbital fishing-port relay station: a dark ring of modules around a squat central hub crowned by a smooth truncated-cone tower with an amber glowing dome, two thin relay antenna booms tipped with small amber lights, a few teal window lights."
   },
   "station-berth.webp": {
    "model": "google/gemini-3-pro-image",
    "response_model": "google/gemini-3-pro-image",
    "provider": "Google",
-   "date": "2026-12-01T02:39:46.077645+00:00",
+   "date": "2026-12-01T12:30:36.304020+00:00",
    "aspect_ratio": "1:1",
-   "style_references": [
-    "kestrel2-top.png"
-   ],
-   "prompt": "Use the attached image only as the reference for render style, materials and lighting (our own late-1990s raytraced top-down sprite). Render, seen exactly from directly above as a top-down orthographic view, lit evenly from overhead with soft fill, on a pure black background, whole object visible and centered, filling 85 percent of the frame, crisp, no shadow, no text, no logo: an original orbital mail berth for a salt-flat port: a long gunmetal pier-like spar with three docking cradles along one side, a slender lighthouse tower module at its tip with a single amber lamp, salt-white ceramic panels, rose-red marker stripes."
+   "style_references": [],
+   "prompt": "A single space station seen in a three-quarter oblique view from above, rendered as late-1990s raytraced CG for a space trading computer game: dark gunmetal and charcoal hull panelling with fine greebles and recessed seams, smooth glossy shading, one hard key light from the upper left with deep shadow on the lower right, a few small saturated window lights, pure black background, the whole station visible and centred, filling 85 percent of the frame. No text, no logos, no planet, no nebula, no stars. Station: an orbital mail berth: a long dark spar with three docking cradles along one side, a slender smooth cylindrical lighthouse tower at its tip topped by a glowing white sphere, small rose-pink window lights along the spar, salt-white ceramic used only as thin accent bands."
   },
   "tender.webp": {
    "model": "google/gemini-3-pro-image",
@@ -325,6 +321,15 @@
     "kestrel2-top.png"
    ],
    "prompt": "Use the attached image only as the reference for render style, materials and lighting (our own late-1990s raytraced top-down sprite). Render, seen exactly from directly above as a top-down orthographic view, lit evenly from overhead with soft fill, on a pure black background, whole object visible and centered, filling 85 percent of the frame, crisp, no shadow, no text, no logo: a cluster of four irregular rocky asteroids of different sizes, grey-brown fractal rock with crisp craters and facets, salt-white mineral crust on their edges, each well separated from the others on the black background."
+  },
+  "planet.webp": {
+   "model": "google/gemini-3-pro-image",
+   "response_model": "google/gemini-3-pro-image",
+   "provider": "Google",
+   "date": "2026-12-01T12:31:04.430390+00:00",
+   "aspect_ratio": "1:1",
+   "style_references": [],
+   "prompt": "A view from space rendered as late-1990s raytraced CG for a space trading computer game: one planet as a hard-edged disc against pure black space with sparse sharp small stars, lit from the upper left with the terminator on the lower right falling to true black. A fictional salt world (not Earth: invented irregular fractal coastlines, no recognisable continents) in bold saturated colour, smooth raytraced sphere shading, not low-poly, not pixel art: bright bone-white salt continents, vivid rose-red and deep wine seas, thin bright pale-blue atmospheric rim, a few crisp cloud streaks. The planet is centred and fills about 80 percent of the frame height. No moons, no nebula, no glow, no lens flare, no text."
   }
  },
  "makers": {
