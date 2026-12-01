@@ -509,7 +509,7 @@ function draw(rerun=false) {
   if(!docked)showService(false);
   if(atLowBell){
     const vista=$('#lowbell-vista');
-    if(!vista.hasAttribute('src'))vista.src='assets/low-bell.webp?v=art4';
+    if(!vista.hasAttribute('src'))vista.src='assets/low-bell.webp?v=art5';
     const result=routes[state.route];
     $('#quay-outcome').textContent=result.arrival;
     $('#quay-dialog-copy').textContent=result.arrival;
