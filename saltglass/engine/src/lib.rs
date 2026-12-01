@@ -65,7 +65,7 @@ fn mentions(text: &str, reader: &str, vessels: bool) -> Result<Vec<anno::Entity>
                 ("Brackwater Packet Company", EntityType::Organization),
             ] { lexicon.insert(&name.to_lowercase(), kind, 1.0); }
             if vessels {
-                lexicon.insert("kestrel", EntityType::custom("VESSEL", EntityCategory::Misc), 1.0);
+                lexicon.insert("shearwater", EntityType::custom("VESSEL", EntityCategory::Misc), 1.0);
             }
             Box::new(LexiconNER::new(lexicon))
         }

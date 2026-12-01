@@ -1,5 +1,5 @@
 // Flight, radar, target hologram and course chart for the Saltglass crossing.
-// Gameplay runs in a fixed 640x360 harbor (world units). The flight view follows the Kestrel
+// Gameplay runs in a fixed 640x360 harbor (world units). The flight view follows the Shearwater
 // with the camera centered on her, as a late-90s space trader does; the harbor scrolls under her.
 const width = 640;
 const height = 360;
@@ -38,7 +38,7 @@ export function launchCrossing(route, saved) {
   };
 }
 
-// Advances the Kestrel one step. Returns the speed lost against the harbor boundary, if any.
+// Advances the Shearwater one step. Returns the speed lost against the harbor boundary, if any.
 export function advanceCrossing(ship, route, input, seconds) {
   const turn = Number(input.has('right')) - Number(input.has('left'));
   ship.angle += turn * 2.6 * seconds;
@@ -97,7 +97,7 @@ function loadArt() {
   if (art.ready) return art;
   art.ready = true;
   for (const [key, file] of [
-    ['kestrel', 'kestrel-overhead.webp?v=art3'], ['tender', 'tender.webp?v=fl1'], ['rocks', 'asteroids.webp?v=fl1'],
+    ['shearwater', 'shearwater-overhead.webp?v=art3'], ['tender', 'tender.webp?v=fl1'], ['rocks', 'asteroids.webp?v=fl1'],
     ['quay', 'station-low-bell.webp?v=fl1'], ['berth', 'station-berth.webp?v=fl1'], ['planet', 'approach.webp?v=art4']
   ]) {
     const image = new Image();
@@ -217,7 +217,7 @@ function renderRocks(image) {
 
 // ---------- Flight view ----------
 
-const kestrelLength = 48;
+const shearwaterLength = 48;
 // Nozzle centers on the 320x128 overhead sprite (nose right), in sprite pixels.
 const nozzles = [[14, 18], [14, 45], [14, 82], [14, 108]];
 
@@ -288,22 +288,22 @@ function flightPainter(canvas) {
     context.restore();
   }
 
-  // Composes the Kestrel at her heading with the key light fixed to the screen (upper left),
+  // Composes the Shearwater at her heading with the key light fixed to the screen (upper left),
   // so the light does not turn with the hull.
   function composeShip(heading, ratio) {
     const box = 64;
     const px = Math.round(box * ratio);
     if (ship.width !== px) { ship.width = ship.height = px; glow.width = glow.height = px; }
-    const kestrel = images.kestrel;
+    const shearwater = images.shearwater;
     shipContext.setTransform(1, 0, 0, 1, 0, 0);
     shipContext.globalCompositeOperation = 'source-over';
     shipContext.clearRect(0, 0, px, px);
     shipContext.setTransform(ratio, 0, 0, ratio, 0, 0);
     shipContext.translate(box / 2, box / 2);
     shipContext.rotate(heading);
-    const length = kestrelLength;
-    const beam = length * kestrel.naturalHeight / kestrel.naturalWidth;
-    shipContext.drawImage(kestrel, -length / 2, -beam / 2, length, beam);
+    const length = shearwaterLength;
+    const beam = length * shearwater.naturalHeight / shearwater.naturalWidth;
+    shipContext.drawImage(shearwater, -length / 2, -beam / 2, length, beam);
     shipContext.setTransform(1, 0, 0, 1, 0, 0);
     shipContext.globalCompositeOperation = 'source-atop';
     const light = shipContext.createLinearGradient(px * 0.2, px * 0.2, px * 0.8, px * 0.8);
@@ -318,14 +318,14 @@ function flightPainter(canvas) {
 
   // Additive, tapered, flickering exhaust from each nozzle.
   function plumes(heading, seconds) {
-    const kestrel = images.kestrel;
-    const k = kestrelLength / kestrel.naturalWidth;
+    const shearwater = images.shearwater;
+    const k = shearwaterLength / shearwater.naturalWidth;
     context.save();
     context.rotate(heading);
     context.globalCompositeOperation = 'lighter';
     nozzles.forEach(([nx, ny], index) => {
-      const x = (nx - kestrel.naturalWidth / 2) * k;
-      const y = (ny - kestrel.naturalHeight / 2) * k;
+      const x = (nx - shearwater.naturalWidth / 2) * k;
+      const y = (ny - shearwater.naturalHeight / 2) * k;
       const flicker = 0.82 + 0.18 * Math.sin(seconds * 47 + index * 1.9) * Math.sin(seconds * 31 + index);
       const length = 15 * flicker;
       const flame = context.createLinearGradient(x, 0, x - length, 0);
@@ -347,12 +347,12 @@ function flightPainter(canvas) {
   return (state, seconds) => {
     const {w, h, ratio} = fit(canvas);
     if (!w || !h) return;
-    const {ship: kestrel, route, thrust, tender, hit} = state;
+    const {ship: shearwater, route, thrust, tender, hit} = state;
     const scale = Math.min(w, h) < 560 ? 1.5 : 2;
     const cx = Math.round(w / 2);
     const cy = Math.round(h / 2);
-    const toX = x => cx + (x - kestrel.x) * scale;
-    const toY = y => cy + (y - kestrel.y) * scale;
+    const toX = x => cx + (x - shearwater.x) * scale;
+    const toY = y => cy + (y - shearwater.y) * scale;
 
     context.setTransform(1, 0, 0, 1, 0, 0);
     context.globalAlpha = 1;
@@ -364,8 +364,8 @@ function flightPainter(canvas) {
     for (const layer of stars) {
       layer.pattern ??= context.createPattern(layer.canvas, 'repeat');
       const span = layer.tile * ratio;
-      const ox = -((kestrel.x * scale * layer.depth * ratio) % span);
-      const oy = -((kestrel.y * scale * layer.depth * ratio) % span);
+      const ox = -((shearwater.x * scale * layer.depth * ratio) % span);
+      const oy = -((shearwater.y * scale * layer.depth * ratio) % span);
       layer.pattern.setTransform(new DOMMatrix([1, 0, 0, 1, Math.round(ox), Math.round(oy)]));
       context.fillStyle = layer.pattern;
       context.fillRect(0, 0, canvas.width, canvas.height);
@@ -391,16 +391,16 @@ function flightPainter(canvas) {
     sprite(images.quay, toX(quay.x), toY(quay.y), 150);
     for (const buoy of [westBuoy, cutBuoy]) buoyMark(buoy, toX(buoy.x), toY(buoy.y), seconds);
 
-    const target = targetOf(kestrel, route);
+    const target = targetOf(shearwater, route);
     chevrons(toX(target.x), toY(target.y), target.radius * scale);
 
     sprite(images.tender, toX(tender.x), toY(tender.y), 30, Math.PI);
 
-    if (loaded(images.kestrel)) {
+    if (loaded(images.shearwater)) {
       context.save();
       context.translate(cx, cy);
-      if (thrust) plumes(kestrel.angle, seconds);
-      const box = composeShip(kestrel.angle, ratio);
+      if (thrust) plumes(shearwater.angle, seconds);
+      const box = composeShip(shearwater.angle, ratio);
       context.drawImage(ship, -box / 2, -box / 2, box, box);
       if (hit > 0) {
         // Shield flare: the hull's own silhouette in cyan, fading.
@@ -423,7 +423,7 @@ function flightPainter(canvas) {
 
 // ---------- Radar ----------
 
-// Radar: black, centered on the Kestrel, hollow circles for the Reach and the two
+// Radar: black, centered on the Shearwater, hollow circles for the Reach and the two
 // landing places, 1-2 px dots for buoys and traffic. No rings or crosshair.
 export function paintRadar(canvas, ship, tender) {
   const {w, h, ratio} = fit(canvas);
@@ -563,7 +563,7 @@ export function chartRouteAt(canvas, clientX, clientY) {
 
 // The pilot chart as a navigation map: black well, 1 px grey lanes, hollow nodes with white
 // labels at the right, the plotted course in green, a dashed green square on the destination
-// and the Kestrel as a small red arrow.
+// and the Shearwater as a small red arrow.
 export function paintCourseChart(canvas, route, ship) {
   const {w, h, ratio} = fit(canvas);
   const context = canvas.getContext('2d');

@@ -2,23 +2,23 @@ import init, {extract, inspect} from './engine/pkg/saltglass_reader.js?v=contact
 import {paintCourseChart,chartRouteAt,runCrossing} from './piloting.js?v=flight3';
 
 const $ = selector => document.querySelector(selector);
-const log = "From the landing field at Saltglass Reach you can usually see two moons. For the third, stand on the mail shed step and look through the gap in the cliffs. Iona Vale chalked the spot for visitors. She renews the mark whenever it rains.\n\nVale captains the Kestrel for the Brackwater Packet Company. This morning she brought the company’s new tide tables over from Low Bell, along with one passenger. The tables say the mail road stays dry until noon. The passenger walked in at eleven with his boots full of water.";
-const dispatch = 'Iona Vale brought the Kestrel in from Low Bell for the Brackwater Packet Company. Landed at the west berth: one passenger, one case of tide tables. Outward mail held for the eleven o’clock sounding.';
+const log = "From the landing field at Saltglass Reach you can usually see two moons. For the third, stand on the mail shed step and look through the gap in the cliffs. Iona Vale chalked the spot for visitors. She renews the mark whenever it rains.\n\nVale captains the Shearwater for the Brackwater Packet Company. This morning she brought the company’s new tide tables over from Low Bell, along with one passenger. The tables say the mail road stays dry until noon. The passenger walked in at eleven with his boots full of water.";
+const dispatch = 'Iona Vale brought the Shearwater in from Low Bell for the Brackwater Packet Company. Landed at the west berth: one passenger, one case of tide tables. Outward mail held for the eleven o’clock sounding.';
 let arrivalCopy = dispatch;
 const portHistory = 'At low water, the mail road runs straight across the salt. At high water, its white posts mark the channel to the west berth. The Brackwater Packet Company pays the lighthouse keeper out of the road tolls.';
 const berthNews = {
   open: 'The tide table gives the mail cart until noon. A passenger walked in at eleven and is drying his socks on the radio. The clerk has put the dispatch on the board.',
-  accepted: 'Captain Vale has the Kestrel facing out. The clerk has laid both notices on the counter with an ink bottle on each corner. The passenger has drawn a wet line across yesterday’s table with one finger.',
-  loaded: 'The mail is aboard the Kestrel. Captain Vale has left the corrected sounding on the bridge. She recommends the west channel. No one has sounded the old cut this morning.',
+  accepted: 'Captain Vale has the Shearwater facing out. The clerk has laid both notices on the counter with an ink bottle on each corner. The passenger has drawn a wet line across yesterday’s table with one finger.',
+  loaded: 'The mail is aboard the Shearwater. Captain Vale has left the corrected sounding on the bridge. She recommends the west channel. No one has sounded the old cut this morning.',
   delivered: 'A wire from Low Bell hangs from the nail where the tide table used to be: “Mail received. One pair of socks left on your radio. Kindly send by next packet.”'
 };
 const routes = {
   west: {
     name: 'West channel',
     track: 'Saltglass Reach → West buoy → Low Bell',
-    sounding: 'Notice 42 sends the Kestrel by the west channel.',
-    underway: 'The lamps carry the Kestrel past the west bar with a fathom to spare. Low Bell answers on the landing frequency.',
-    arrival: 'The mail clerk meets the Kestrel at the quay. The bags make the afternoon sorting.',
+    sounding: 'Notice 42 sends the Shearwater by the west channel.',
+    underway: 'The lamps carry the Shearwater past the west bar with a fathom to spare. Low Bell answers on the landing frequency.',
+    arrival: 'The mail clerk meets the Shearwater at the quay. The bags make the afternoon sorting.',
     reply: '“You’ve caught the outgoing sacks. Wait here while I get your receipt stamped.”'
   },
   cut: {
@@ -26,7 +26,7 @@ const routes = {
     track: 'Saltglass Reach → Cut buoy → Low Bell',
     sounding: 'Notice 42 gives no sounding for the old cut.',
     underway: 'The old cut shoals before the turn. Vale backs into the channel and follows the lamps around the bar.',
-    arrival: 'The Kestrel comes in after the afternoon sorting. The clerk signs for the bags and puts them aside for the morning.',
+    arrival: 'The Shearwater comes in after the afternoon sorting. The clerk signs for the bags and puts them aside for the morning.',
     reply: '“The mail cart’s gone. I’ll keep your bags dry and put them on the first run tomorrow.”'
   }
 };
@@ -35,7 +35,7 @@ const flightPositions=['approach','crossing','returning'];
 // path is in the Anno repository and is linked from the outfit's bench window.
 function anno(name,doc){return {name,doc:'https://github.com/arclabs561/anno/'+(doc.endsWith('/')?'tree':'blob')+'/main/'+doc.replace(/\/$/,'')};}
 const catalog = {
-  vessels: ['Vessel Register', 0, 'A stack of etched salt-glass discs on a steel axle, one disc for every hull licensed at Low Bell. Seat it in the reader and the clerk can enter the Kestrel as a vessel on an incoming slip. A visiting ship waits until someone etches a disc for her.', anno('LexiconNER','docs/BACKENDS.md')],
+  vessels: ['Vessel Register', 0, 'A stack of etched salt-glass discs on a steel axle, one disc for every hull licensed at Low Bell. Seat it in the reader and the clerk can enter the Shearwater as a vessel on an incoming slip. A visiting ship waits until someone etches a disc for her.', anno('LexiconNER','docs/BACKENDS.md')],
   neural: ['Survey Receiver', 1, 'A frosted crystal dish ground at the Glinnery for survey crews working ports that never filed a register. The operator sets the kinds of names to listen for; nobody tells the dish which names to expect. The first sounding brings the GLiNER-small-v2 cartridge aboard. Crews call it expensive. They are right.', anno('GLiNER-small via GLiNER.js','docs/BACKENDS.md')],
   tide: ['Tide Comparator', 2, 'Two reels run the same wire past one read head. Where the readings part company the deck splits the tape, leaving the clerk two entries to settle by hand. Both reels can agree on a bad reading.', anno('Reader agreement (EnsembleNER)','docs/BACKENDS.md')],
   pilot: ['Harbor Pilot', 3, 'A sighting arm over a salt-glass arc, standard on the Low Bell packets. The pilot checks the port index before taking a reading from the context drum. It settles a familiar signature even when the rest of the wire is garbled.', anno('StackedNER','docs/BACKENDS.md')],
@@ -157,12 +157,12 @@ let experiment = 'mentions';
 let surveyCutoff=0.5;
 let surveyLabels='person, vessel, location, organization';
 const notices = {
-  posted: {number:'41', text:'14 May 2026 · Tide office forecast for 15 May. Mail road passable until noon. Hold the Kestrel at Saltglass Reach for the Low Bell carts.'},
-  amended: {number:'42', text:'15 May 2026 · 11:00. 🌙 Iona Vale sounded the west berth. She found two feet of water over the mail road. Load the bags here and send the Kestrel to Low Bell by the west channel.'}
+  posted: {number:'41', text:'14 May 2026 · Tide office forecast for 15 May. Mail road passable until noon. Hold the Shearwater at Saltglass Reach for the Low Bell carts.'},
+  amended: {number:'42', text:'15 May 2026 · 11:00. 🌙 Iona Vale sounded the west berth. She found two feet of water over the mail road. Load the bags here and send the Shearwater to Low Bell by the west channel.'}
 };
 const experiments = {
-  neural:['Neural survey (GLiNER)','🌙 Iona Vale sounded the west berth. She reports the mail road underwater. Send the Kestrel by the Low Bell channel.'],
-  tide:['Tide comparator (CRF and HMM)','🌙 Low Bell, third watch. Captain Iona Vale of the Brackwater Packet Company took the Kestrel through Fox Cut. At Saltglass Reach, Mara Fox signed for the tide book. Her receipt lists one missing page.'],
+  neural:['Neural survey (GLiNER)','🌙 Iona Vale sounded the west berth. She reports the mail road underwater. Send the Shearwater by the Low Bell channel.'],
+  tide:['Tide comparator (CRF and HMM)','🌙 Low Bell, third watch. Captain Iona Vale of the Brackwater Packet Company took the Shearwater through Fox Cut. At Saltglass Reach, Mara Fox signed for the tide book. Her receipt lists one missing page.'],
   mentions:['Mentions', log],
   compare:['Compare readers', '🌙 Iona Vale reached Low Bell. Contact iona@example.org on May 12, 2026.'],
   links:['Linked mentions', 'Iona Vale sailed to Low Bell. Iona Vale returned to Saltglass Reach.'],
@@ -411,7 +411,7 @@ function registerLines(text, fitted, current){
   const lines=el('dl',undefined,'label-lines');
   lines.id='register-comparison';
   const hull=current.find(row=>category(row.label)==='vessel');
-  labelLine(lines,'Hull register:',hull?hull.text+', registered vessel':(arrivalCopy===dispatch?'Kestrel, no hull entry':'No hull entry'));
+  labelLine(lines,'Hull register:',hull?hull.text+', registered vessel':(arrivalCopy===dispatch?'Shearwater, no hull entry':'No hull entry'));
   for(const installed of [false,true]){
     const reading=installed===fitted?current:read(text,'pilot',installed);
     const vessels=reading.filter(row=>category(row.label)==='vessel');
@@ -735,8 +735,8 @@ function drawFlight(){
     crossing=runCrossing(field,activeCourse(),state.flight,(reading,x,y,tender)=>{
       let call='Hold thrust toward the marked buoy, then turn for Low Bell.';
       if(launched && performance.now()-launched<7000)call=launchCall;
-      else if(reading.canDock)call=(approach || returning?'Saltglass':'Low Bell')+' to Kestrel: berth clear.'+(touch?' Land when ready.':' Press L to land.');
-      else if(reading.approaching)call='Kestrel, brake between the markers.';
+      else if(reading.canDock)call=(approach || returning?'Saltglass':'Low Bell')+' to Shearwater: berth clear.'+(touch?' Land when ready.':' Press L to land.');
+      else if(reading.approaching)call='Shearwater, brake between the markers.';
       else if(returning)call=reading.target==='West berth'?'The west berth lamps are ahead. Saltglass is listening.':'Clear the west buoy on the return to Saltglass.';
       else if(approach)call='“Saltglass here. Return to the west berth when you’re ready to land.”';
       else if(reading.target==='Low Bell')call=routes[route].underway;
@@ -936,7 +936,7 @@ function drawBoard(content){
     title.textContent=state.route?'Arrival Receipt':'Departure Copy';
     const receipt=el('dl',undefined,'label-lines receipt');
     labelLine(receipt,'Dispatch:',state.receipt?'Notice 42, 15 May, 11:00 sounding':'Corrected tables received');
-    labelLine(receipt,'Vessel:','Kestrel to Low Bell');
+    labelLine(receipt,'Vessel:','Shearwater to Low Bell');
     if(state.route)labelLine(receipt,'Route:',routes[state.route].name+'. '+routes[state.route].arrival);
     else labelLine(receipt,'Signed:','Mail transferred at the west berth. Signed for by Iona Vale.');
     desc.append(receipt);
@@ -987,7 +987,7 @@ function sprite(node,i,atlas=ATLAS){
   const x=columns>1?(i%columns)*100/(columns-1):0, y=rows>1?Math.floor(i/columns)*100/(rows-1):0;
   node.style.backgroundPosition=x+'% '+y+'%';
 }
-// The store at the port the Kestrel is tied up at.
+// The store at the port the Shearwater is tied up at.
 function shopPort(){return state.position==='low-bell'?'low-bell':'saltglass';}
 function owned(id){if(outfits[id].issued)return Number(!!state.licenses[outfits[id].issued]);return stocked(id)?state.gear[id] ?? 0:Number(isFitted(id));}
 function listed(id){if(outfits[id].issued)return owned(id)>0;return makers[outfits[id].maker].port===shopPort() || owned(id)>0;}
@@ -996,7 +996,7 @@ function freeSpace(){return shipSpace()-Object.entries(state.gear).reduce((sum,[
 function tons(n){return n+(n===1?' ton':' tons');}
 // Purse: commas below a million, then millions to two places.
 function credits(n){return n>=1e6?(Math.floor(n/1e4)/100).toFixed(2)+'M cr':n.toLocaleString('en-US')+' cr';}
-// The Survey receiver opens the lab once it is aboard and the Kestrel is at Saltglass, where the lab is.
+// The Survey receiver opens the lab once it is aboard and the Shearwater is at Saltglass, where the lab is.
 function opensLab(id){return id==='tide' || id==='neural' && owned('neural')>0 && shopPort()==='saltglass';}
 // Why Buy is closed for a counted outfit, in this order: the limit, the license, the
 // money, the hold. Null when the purchase can go through.
@@ -1238,7 +1238,7 @@ function exportPortLog(){
       {reader:state.reader,vessel_register:state.vessels,entities:read(notice.text),evidence_status:'draft'});
   }
   if(state.receipt){
-    report.receipt={signed_by:'Iona Vale',signed_as:'departure witness',vessel:'Kestrel',destination:'Low Bell'};
+    report.receipt={signed_by:'Iona Vale',signed_as:'departure witness',vessel:'Shearwater',destination:'Low Bell'};
     if(state.route){
       report.receipt.route=routes[state.route].name;
       report.receipt.arrival=routes[state.route].arrival;
@@ -1256,7 +1256,7 @@ function saveReport(report,text){
 draw();
 if(state.position==='choose')openChart();
 try {
-  const response=await fetch(new URL('./engine/pkg/saltglass_reader_bg.wasm?v=contact1',import.meta.url));
+  const response=await fetch(new URL('./engine/pkg/saltglass_reader_bg.wasm?v=ship1',import.meta.url));
   if(!response.ok)throw new Error('Reader download failed');
   readerModule=WebAssembly.compileStreaming && response.headers.get('Content-Type')?.split(';')[0]==='application/wasm'
     ? await WebAssembly.compileStreaming(response)
