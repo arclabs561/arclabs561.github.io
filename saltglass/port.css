@@ -421,7 +421,7 @@ select,input{height:19px;padding:0 3px}
   #helm-help{left:round(down,50vw - var(--rail) / 2 - 165px,1px);top:round(down,50vh - 110px,1px)}
   #approach-vista{top:34%;translate:0 -50%;mask-image:radial-gradient(ellipse closest-side,#000 75%,transparent 142%),linear-gradient(0deg,transparent,#000 10%,#000 90%,transparent);mask-composite:intersect}
   .flight-radio{margin-left:0}
-  #course-chart{left:round(down,max(0px,50vw - var(--rail) / 2 - 300px),1px);top:round(down,max(0px,50vh - 238px),1px)}
+  #course-chart{left:round(down,max(0px,50vw - var(--rail) / 2 - 300px),1px);top:round(down,max(0px,50vh - 234px),1px)}
 }
 /* Windows are placed from the port origin so every edge lands on a whole pixel. */
 @media (min-width:640px){
@@ -447,6 +447,7 @@ select,input{height:19px;padding:0 3px}
 @media (max-width:819px){
   #ship-rail{display:grid;grid-template-columns:150px 1fr;gap:4px;padding:4px}
   .housing::before,.scope,.berth-glass,.target-glass{display:none}
+  #berth-contact,#target-contact{height:auto;min-height:28px}
   .housing{grid-column:1/-1;margin:0;min-height:auto;display:flex;justify-content:flex-end}
   .maker-plate{position:static;translate:none;width:auto;padding:2px 8px;display:flex;align-items:baseline;gap:5px}
   .maker-plate b{font-size:13px;line-height:15px}
