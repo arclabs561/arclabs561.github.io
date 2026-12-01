@@ -242,9 +242,9 @@ function flightPainter(canvas) {
       context.translate(x + sx * half, y + sy * half);
       context.rotate(Math.atan2(-sy, -sx));
       context.beginPath();
-      context.moveTo(-3, -5);
+      context.moveTo(-3, -4);
       context.lineTo(3, 0);
-      context.lineTo(-3, 5);
+      context.lineTo(-3, 4);
       context.strokeStyle = '#1f3dff';
       context.lineWidth = 3;
       context.stroke();
@@ -506,14 +506,17 @@ export function paintHologram(canvas, kind) {
   paint.fillRect(0, 0, layer.width, layer.height);
   paint.globalCompositeOperation = 'destination-in';
   paint.drawImage(shape, 0, 0);
-  // Scan lines: one bright row, one dim row, each one CSS pixel.
+  // Scan lines: one bright row, one dim row, each one CSS pixel, applied as an alpha mask.
+  const lines = surface(layer.width, layer.height);
+  const mask = lines.getContext('2d');
   const row = Math.max(1, Math.round(ratio));
-  for (let y = 0; y < layer.height; y += row * 2) {
-    paint.fillStyle = '#000';
-    paint.fillRect(0, y, layer.width, row);
-    paint.fillStyle = '#00000052';
-    paint.fillRect(0, y + row, layer.width, row);
+  for (let y = 0; y < lines.height; y += row * 2) {
+    mask.fillStyle = '#000';
+    mask.fillRect(0, y, lines.width, row);
+    mask.fillStyle = '#00000052';
+    mask.fillRect(0, y + row, lines.width, row);
   }
+  paint.drawImage(lines, 0, 0);
   context.shadowColor = '#ff0000';
   context.shadowBlur = 8 * ratio;
   context.drawImage(layer, 0, 0);
@@ -604,6 +607,11 @@ export function paintCourseChart(canvas, route, ship) {
     context.arc(x + 0.5, y + 0.5, node.style === 'world' ? 4 : 3, 0, TAU);
     context.fill();
     context.stroke();
+    // A black halo so a lane or the plotted course never runs through a name.
+    context.strokeStyle = '#000';
+    context.lineWidth = 3;
+    context.lineJoin = 'round';
+    context.strokeText(node.label, x + 8, y + 4);
     context.fillStyle = '#ffffff';
     context.fillText(node.label, x + 8, y + 4);
   }
