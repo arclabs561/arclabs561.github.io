@@ -141,4 +141,4 @@ note.textContent='The port board is dark. Part of its works did not arrive from 
 document.getElementById('signal').textContent='Port offline. Reload to retry.';for(const b of document.querySelectorAll('#port nav button'))b.disabled=true;}
 addEventListener('error',e=>{if(!window.saltglassStarted&&e.filename&&new URL(e.filename,location.href).pathname.startsWith(new URL('.',location.href).pathname))portDown()});
 setTimeout(portDown,15000);</script>
-<script type="module" src="port.js?v=fix2" onerror="portDown()"></script></body></html>
+<script type="module" src="port.js?v=fix3" onerror="portDown()"></script></body></html>

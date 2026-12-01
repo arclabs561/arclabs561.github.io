@@ -1,8 +1,8 @@
 // The Survey Receiver: Anno's GLiNERBiCandle in its own WebAssembly module, loaded only after
 // an explicit, agreed survey from the lab. Every file comes from a pinned Hugging Face revision
-// and is checked against model-weights.json before use. The checkpoint is published as F32
-// PyTorch weights; the worker converts them once to F16 safetensors and caches that copy,
-// which is checked against its own recorded digest each time it is read back.
+// and is checked against model-weights.json before use. The weights come as a published F16
+// safetensors copy (or, if the record points at the upstream F32 PyTorch checkpoint, the worker
+// converts that once); the cached copy is checked against its recorded digest each time it is read.
 import initSurvey, {pth_index, Receiver} from './engine/survey-pkg/saltglass_survey.js?v=bi1';
 import {zipEntries, toF16Safetensors} from './survey-weights.js?v=bi1';
 
@@ -11,7 +11,7 @@ let record, receiver, wasm, channels = {key: '', value: null, ms: 0}, loadStats 
 
 async function manifest() {
   if (record) return record;
-  const response = await fetch(new URL('./model-weights.json?v=bi1', import.meta.url));
+  const response = await fetch(new URL('./model-weights.json?v=bi2', import.meta.url));
   if (!response.ok) throw new Error('Could not read the survey cartridge record.');
   record = (await response.json()).survey;
   return record;
@@ -82,6 +82,14 @@ async function convertedWeights(cache, survey, status, consent) {
   if (cached) return {bytes: cached, source: 'verified browser cache'};
   if (!consent) throw new Error('The survey cartridge is not aboard. Agree to the download to fetch it.');
   const source = survey.files.weights;
+  if (source.dtype === 'F16') {
+    // The published half-precision copy: verified against the same record as a local conversion.
+    const bytes = await download(source, status, 'cartridge');
+    if (!await matches(bytes, survey.converted))
+      throw new Error('The cartridge did not match its record. Run the survey again.');
+    try { await cache?.put(key, new Response(bytes)); } catch {}
+    return {bytes, source: 'verified download (F16)'};
+  }
   let raw = await download(source, status, 'cartridge');
   status('Converting the cartridge to half precision…');
   const entries = zipEntries(raw);

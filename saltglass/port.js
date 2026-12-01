@@ -164,10 +164,10 @@ let screen = 'log', selected = state.reader, ready = false, labResult = null;
 let crossing;
 let experiment = 'mentions';
 let surveyCutoff=0.5;
-let surveyLabels='person, vessel, location, organization';
+let surveyLabels='person, vessel, place, organization';
 let surveyConsent=false, surveyManifest=null;
 async function surveyRecord(){
-  surveyManifest ??= fetch(new URL('./model-weights.json?v=bi1',import.meta.url)).then(r=>{if(!r.ok)throw new Error('Could not read the survey cartridge record.');return r.json();}).then(d=>d.survey);
+  surveyManifest ??= fetch(new URL('./model-weights.json?v=bi2',import.meta.url)).then(r=>{if(!r.ok)throw new Error('Could not read the survey cartridge record.');return r.json();}).then(d=>d.survey);
   return surveyManifest;
 }
 async function surveyAboard(record){
@@ -178,7 +178,7 @@ const notices = {
   amended: {number:'42', text:'15 May 2026 · 11:00. 🌙 Iona Vale sounded the west berth. She found two feet of water over the mail road. Load the bags here and send the Shearwater to Low Bell by the west channel.'}
 };
 const experiments = {
-  neural:['Neural survey (GLiNER Bi)','🌙 Iona Vale sounded the west berth. She reports the mail road underwater. Send the Shearwater by the Low Bell channel.'],
+  neural:['Neural survey (GLiNER Bi)','🌙 Iona Vale brought the Petrel in from Low Bell for the Brackwater Packet Company. She tied up at the west berth before noon, and the Shearwater waited for the tide.'],
   tide:['Tide comparator (CRF and HMM)','🌙 Low Bell, third watch. Captain Iona Vale of the Brackwater Packet Company took the Shearwater through Fox Cut. At Saltglass Reach, Mara Fox signed for the tide book. Her receipt lists one missing page.'],
   mentions:['Mentions', log],
   compare:['Compare readers', '🌙 Iona Vale reached Low Bell. Contact iona@example.org on May 12, 2026.'],
@@ -706,8 +706,8 @@ function draw(rerun=false) {
       }
       const weights=record.files.weights, mb=n=>Math.round(n/1e6)+' MB';
       result.append(
-        el('p','The first survey brings the cartridge aboard: '+mb(weights.bytes)+' from Hugging Face ('+weights.repository+' and the '+record.files.label_tokenizer.repository+' label tokenizer, '+record.license+'), plus '+mb(record.files.tokenizer.bytes+record.files.config.bytes+record.files.label_tokenizer.bytes)+' of tokenizers. Every file is checked against its SHA-256 before use.'),
-        el('p','The worker converts the weights to '+mb(record.converted.bytes)+' at half precision and keeps that copy in this browser’s cache. Loading takes about 1 GB of memory'+(memory?' (this browser reports '+memory+' GB)':'')+'. Your passage stays here.','small'));
+        el('p','The first survey brings the cartridge aboard: '+mb(weights.bytes)+' from Hugging Face ('+weights.repository+(weights.converted_from?', a half-precision copy of '+weights.converted_from.repository:'')+', and the '+record.files.label_tokenizer.repository+' label tokenizer, '+record.license+'), plus '+mb(record.files.tokenizer.bytes+record.files.config.bytes+record.files.label_tokenizer.bytes)+' of tokenizers. Every file is checked against its SHA-256 before use.'),
+        el('p',(weights.dtype==='F16'?'The weights arrive at half precision and stay in this browser’s cache.':'The worker converts the weights to '+mb(record.converted.bytes)+' at half precision and keeps that copy in this browser’s cache.')+' Loading takes about 1 GB of memory'+(memory?' (this browser reports '+memory+' GB)':'')+'. Your passage stays here.','small'));
       scan.hidden=true;
       result.scrollIntoView({block:'nearest'});
       const agree=command('Download',()=>{surveyConsent=true;agree.remove();decline.remove();scan.hidden=false;run(false,true);},'Download the '+mb(weights.bytes)+' survey cartridge and run the survey');

@@ -28,7 +28,7 @@ self.onmessage = async ({data}) => {
       const report=await compareTides(data.text,status);
       self.postMessage({report});
     }else if(data.experiment==='neural'){
-      const {survey}=await import('./neural-reader.js?v=bi1');
+      const {survey}=await import('./neural-reader.js?v=bi2');
       const report=await survey(data.text,data.labels,data.threshold,status,data.consent===true);
       let baseline=null;
       try { baseline=JSON.parse(extract(data.text,data.reader,data.vessels)); } catch {}
