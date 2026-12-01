@@ -1,28 +1,68 @@
 {
   "survey": {
-    "repository": "onnx-community/gliner_small-v2",
-    "revision": "6b17161d3a8ef6737ee6492659a095daed73d868",
-    "path": "onnx/model_quantized.onnx",
-    "bytes": 183403734,
-    "sha256": "cc6565062918f49172b7e2a8dd92c77d09e122f50d73fdedb41962ddc8f289c8",
-    "delivery": "Fetched directly from Hugging Face on an explicit local survey.",
-    "base_model_license": "Apache-2.0",
-    "license_evidence": "https://huggingface.co/urchade/gliner_small-v2",
-    "conversion_card": "https://huggingface.co/onnx-community/gliner_small-v2/blob/6b17161d3a8ef6737ee6492659a095daed73d868/README.md"
+    "reader": "GLiNERBiCandle",
+    "anno_revision": "74f5898fd766d4d77c80a0843fc995fa7102d85a",
+    "anno_source": "https://github.com/arclabs561/anno/tree/74f5898fd766d4d77c80a0843fc995fa7102d85a/crates/anno/src/backends/gliner_bi_candle",
+    "license": "Apache-2.0",
+    "license_evidence": [
+      "https://huggingface.co/knowledgator/gliner-bi-edge-v2.0",
+      "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2"
+    ],
+    "delivery": "Fetched directly from Hugging Face at the pinned revisions after the player agrees to the download. Every file is checked against its size and SHA-256 before use.",
+    "files": {
+      "weights": {
+        "repository": "knowledgator/gliner-bi-edge-v2.0",
+        "revision": "3a401e4902d93df04971c795fb1f42f37801aced",
+        "path": "pytorch_model.bin",
+        "bytes": 243267415,
+        "sha256": "185e0841b73fc671e2da60ce6f9be857abba9771d6424a1267b7908988be48b9",
+        "dtype": "F32",
+        "note": "Text encoder, span layers and the all-MiniLM-L6-v2 label encoder in one PyTorch checkpoint."
+      },
+      "config": {
+        "repository": "knowledgator/gliner-bi-edge-v2.0",
+        "revision": "3a401e4902d93df04971c795fb1f42f37801aced",
+        "path": "gliner_config.json",
+        "bytes": 6411,
+        "sha256": "96437817871747d6301e6aede29d04a745b53992dfa554e06b2fb6de09540cf8"
+      },
+      "tokenizer": {
+        "repository": "knowledgator/gliner-bi-edge-v2.0",
+        "revision": "3a401e4902d93df04971c795fb1f42f37801aced",
+        "path": "tokenizer.json",
+        "bytes": 3583227,
+        "sha256": "bc2788d5ddc9e2ced5d7a6aa695b30bb0c56751e60fd65ac595b16b9f0784812"
+      },
+      "label_tokenizer": {
+        "repository": "sentence-transformers/all-MiniLM-L6-v2",
+        "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "path": "tokenizer.json",
+        "bytes": 466247,
+        "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+      }
+    },
+    "converted": {
+      "dtype": "F16",
+      "bytes": 121626280,
+      "sha256": "81c29e1c137401097c78859913ec0f95f5dc983050dc8e7a2de318b08cdb0e67",
+      "cache_key": "survey-cache/gliner-bi-edge-v2.0-f16.safetensors",
+      "method": "survey-weights.js: every F32 tensor rounded to F16 (nearest even), keys sorted, written as one safetensors file. No F16 file is published upstream, so the conversion runs in the survey worker and only its result is cached."
+    },
+    "min_device_memory_gb": 2
   },
   "historical_crf": {
     "source": "https://github.com/arclabs561/anno/blob/136a7e7aea5c8abc6b722822c2b5f5473f5ede88/crates/anno/src/backends/crf_weights.json",
     "bytes": 956589,
     "sha256": "77f25b81e528750835349a766a8056435b8d65110de1362d2733cff7f0b985a0",
-    "delivery": "Previously embedded in the port WASM. Excluded starting at gh-pages commit 1b6f72c8.",
-    "provenance": "The fitted CRF reader uses hand-tuned weights. The Tide comparator loads the trained table from the pinned Hub release.",
+    "delivery": "Previously embedded in the port WASM. Excluded starting at commit 1b6f72c8 on the gh-pages branch of the arclabs561/anno repository.",
+    "provenance": "No longer embedded. The Context Drum and the Tide comparator both load the trained table from the pinned Hub release below.",
     "provenance_evidence": "https://github.com/arclabs561/anno/blob/136a7e7aea5c8abc6b722822c2b5f5473f5ede88/crates/anno/src/backends/crf/mod.rs"
   },
   "classical": {
     "repository": "arclabs561/anno-classical-ner",
     "revision": "d0432ebd218a5e1434f40a2d8903ae207729122a",
     "training_data": "English WikiANN",
-    "delivery": "Fetched when the Tide comparator bench is run. Each table is verified before installation in the Anno WASM worker.",
+    "delivery": "Fetched when the Context Drum is fitted or benched, or the Tide comparator is run. Each table is verified before installation in the Anno WASM instance that reads with it.",
     "tables": {
       "trained_crf": {
         "name": "CRF",

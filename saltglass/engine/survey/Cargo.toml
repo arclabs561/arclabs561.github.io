@@ -1,0 +1,25 @@
+[package]
+name = "saltglass-survey"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# The survey receiver: Anno's GLiNERBiCandle in its own WebAssembly module, loaded only after
+# the player agrees to the download. Build with simd128 (see ../../README.md).
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+anno = { git = "https://github.com/arclabs561/anno", rev = "74f5898fd766d4d77c80a0843fc995fa7102d85a", default-features = false, features = ["candle"] }
+candle-core = "0.11.1"
+wasm-bindgen = "=0.2.130"
+serde_json = "1"
+getrandom = { version = "0.3", features = ["wasm_js"] }
+getrandom02 = { package = "getrandom", version = "0.2", features = ["js"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+
+[workspace]

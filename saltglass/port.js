@@ -1,4 +1,5 @@
-import init, {extract, inspect} from './engine/pkg/saltglass_reader.js?v=contact1';
+import init, {extract, inspect, set_register, has_table} from './engine/pkg/saltglass_reader.js?v=anno3';
+import {fitTable} from './classical-tables.js?v=anno3';
 import {paintCourseChart,chartRouteAt,runCrossing} from './piloting.js?v=fix2';
 
 const $ = selector => document.querySelector(selector);
@@ -32,31 +33,36 @@ const routes = {
 };
 const flightPositions=['approach','crossing','returning'];
 // Every outfit stands for one Anno capability: [name, atlas cell, copy, {name, doc}]. The doc
-// path is in the Anno repository and is linked from the outfit's bench window.
-function anno(name,doc){return {name,doc:'https://github.com/arclabs561/anno/'+(doc.endsWith('/')?'tree':'blob')+'/main/'+doc.replace(/\/$/,'')};}
+// path is in the Anno repository at the revision the engine is built from, and is linked from
+// the outfit's bench window.
+const ANNO_REVISION='74f5898fd766d4d77c80a0843fc995fa7102d85a';
+function anno(name,doc){
+  const [path,anchor]=doc.split('#');
+  return {name,doc:'https://github.com/arclabs561/anno/'+(path.endsWith('/')?'tree':'blob')+'/'+ANNO_REVISION+'/'+path.replace(/\/$/,'')+(anchor?'#'+anchor:'')};
+}
 const catalog = {
-  vessels: ['Vessel Register', 0, 'Milky glass discs stacked in a chrome cradle, one disc for every hull on the Brackwater books, turned by a crank on the side. Seat it in the reader and the clerk can enter the Shearwater as a vessel on an incoming slip. A visiting ship waits until someone etches a disc for her.', anno('LexiconNER','docs/BACKENDS.md')],
-  neural: ['Survey Receiver', 1, 'A faceted crystal dish on a slate stand, ground at the Glinnery for survey crews working ports that never filed a register. It crackles violet while it listens. The operator sets the kinds of names to listen for; nobody tells the dish which names to expect. The first sounding brings the Glinnery’s small No. 2 lens aboard. Crews call it expensive. They are right.', anno('GLiNER-small via GLiNER.js','docs/BACKENDS.md')],
-  tide: ['Tide Comparator', 2, 'A black enamel box with two ivory reels on one wire, and a read head for each. Where the heads part company the deck splits the tape and leaves the clerk two entries to settle by hand. Both heads can agree on a bad reading.', anno('Reader agreement (EnsembleNER)','docs/BACKENDS.md')],
-  pilot: ['Harbor Pilot', 3, 'A stubby teal-enamelled sighting arm, standard on the Low Bell packets. The pilot checks the gazetteer before taking a reading from the context drum. It settles a familiar signature even when the rest of the wire is garbled.', anno('StackedNER','docs/BACKENDS.md')],
-  crf: ['Context Drum', 4, 'A fat ribbed drum of ivory porcelain with a small green readout, each rib cut to a hand-written rule. A word on either side of a signature can change the reading, which is why clerks keep the whole sentence on file. Clerks call it slow. It calls them hasty.', anno('CrfNER','docs/BACKENDS.md')],
-  registry: ['Port Gazetteer', 5, 'A fan of glass plates that glow blue, one for every name in the gazetteer. Captain Vale was issued a second plate under her surname after the packet office tired of sending her mail back unsigned.', anno('LexiconNER registry','docs/BACKENDS.md')],
-  heuristic: ['Wire Sorter', 6, 'A grey block with three glass insulators that glow orange, and a fistful of cable. This cheap mail-room set takes its bearings from capitals and nearby words, and gives a fair account of a typed wire. The relay at Low Bell sends everything in lower case.', anno('HeuristicNER','docs/BACKENDS.md')],
+  vessels: ['Vessel Register', 0, 'Milky glass discs stacked in a chrome cradle, one disc for every hull on the Brackwater books, turned by a crank on the side. Seat it in the reader and the clerk can enter the Shearwater as a vessel on an incoming slip. A visiting ship waits until someone etches a disc for her.', anno('LexiconNER','crates/anno/src/backends/lexicon.rs')],
+  neural: ['Survey Receiver', 1, 'A faceted crystal dish on a slate stand, ground at the Glinnery for survey crews working ports that never filed a register. It crackles violet while it listens. The operator sets the kinds of names to listen for; nobody tells the dish which names to expect. The first sounding brings the Glinnery’s bi-edge lens aboard, and the dish tunes each listening word once. Crews call it expensive. They are right.', anno('GLiNERBiCandle (GLiNER bi-edge v2.0)','crates/anno/src/backends/gliner_bi_candle/')],
+  tide: ['Tide Comparator', 2, 'A black enamel box with two ivory reels on one wire, and a read head for each. Where the heads part company the deck splits the tape and leaves the clerk two entries to settle by hand. Both heads can agree on a bad reading.', anno('Trained CRF and HMM (WikiANN)','docs/BACKENDS.md#classical-no-feature-gate')],
+  pilot: ['Harbor Pilot', 3, 'A stubby teal-enamelled sighting arm, standard on the Low Bell packets. The pilot checks the gazetteer first, then reads dates and addresses off the wire’s patterns. It settles a familiar signature even when the rest of the wire is garbled.', anno('StackedNER (register, then patterns)','crates/anno/src/backends/stacked/mod.rs')],
+  crf: ['Context Drum', 4, 'A fat ribbed drum of ivory porcelain with a small green readout, its ribs cut against a long run of English wire traffic. A word on either side of a signature can change the reading, which is why clerks keep the whole sentence on file. It often reads a name long, carrying the next word or the full stop with it. Clerks call it slow. It calls them hasty.', anno('CrfNER (trained, WikiANN)','crates/anno/src/backends/crf/mod.rs')],
+  registry: ['Port Gazetteer', 5, 'A fan of glass plates that glow blue, one for every name in the gazetteer. Captain Vale was issued a second plate under her surname after the packet office tired of sending her mail back unsigned.', anno('LexiconNER registry','crates/anno/src/backends/lexicon.rs')],
+  heuristic: ['Wire Sorter', 6, 'A grey block with three glass insulators that glow orange, and a fistful of cable. This cheap mail-room set takes its bearings from capitals and nearby words, and gives a fair account of a typed wire. The relay at Low Bell sends everything in lower case.', anno('HeuristicNER','docs/BACKENDS.md#patterns-heuristics-and-composed-models')],
   patterns: ['Mail Shutter', 7, 'An armoured iris with a magenta core. The mail office uses it to pick dates and addresses out of incoming wires, and closes the blades over them when the clerk copies a wire for the public board.', anno('RegexNER + PII redaction','crates/anno/src/pii.rs')],
-  officer: ['Watch Officer', 8, 'A hinged chrome arm with a long stylus that draws a pencil line from “she” back to the name it means, working from the page alone. It is right more often than a tired clerk and wrong more often than a careful one.', anno('MentionRankingCoref + uncertain reference','crates/anno/src/discourse/uncertain_reference.rs')],
-  etcher: ['Etching Pen', 9, 'A fat red engraver shaped like a pen, which throws sparks as it cuts. It makes a new disc for the Vessel Register from a name you have seen with your own eyes, and the register reads that hull on every slip that follows. Etch carefully; the glass does not forgive.', anno('Lexicon insert','docs/BACKENDS.md')],
+  officer: ['Watch Officer', 8, 'A hinged chrome arm with a long stylus that draws a pencil line from “she” back to the name it means, working from the page alone. It is right more often than a tired clerk and wrong more often than a careful one.', anno('Pronoun mentions (MentionRankingCoref) + SimpleCorefResolver','crates/anno/src/backends/coref/mention_ranking/mod.rs')],
+  etcher: ['Etching Pen', 9, 'A fat red engraver shaped like a pen, which throws sparks as it cuts. It makes a new disc for the Vessel Register from a name you have seen with your own eyes, and the register reads that hull on every slip that follows. Etch carefully; the glass does not forgive.', anno('Lexicon insert (LexiconNER)','crates/anno/src/backends/lexicon.rs')],
   namesake: ['Namesake Desk', 10, 'A grey steel card cabinet with a magnifier on an arm, for people who share a name with a place, a ship or each other. The desk keeps Fox Cut the channel apart from Mara Fox the signer, which saves the mail office a great deal of apology.', anno('Coalescing and entity linking','crates/anno/src/coalesce/')],
   plotter: ['Chart Plotter', 11, 'A dark glass screen with the coast traced in lime-green phosphor. Besides the buoys, it draws a fine line between names that belong together: this captain, that packet, the port she sails for. It has never once drawn a line between the clerk and the lighthouse keeper, though the whole port has.', anno('Relation extraction','crates/anno/src/backends/inference/relation_extraction.rs')],
   tideclock: ['Tide Clock', 12, 'A heavy chrome chronometer with a plain white dial. It reads every date and hour in a wire and sets them against the tide table. Packet captains set their excuses by it.', anno('RegexNER dates and times','docs/BACKENDS.md')],
   foglamp: ['Fog Lamp', 13, 'A fat searchlight with a yellow-white lens. Low Bell builds them for the relay wires, which arrive in lower case and fog alike; the lamp finds a name whether or not anyone bothered with the capitals.', anno('Case-insensitive LexiconNER','docs/BACKENDS.md')],
-  sounding: ['Sounding Line', 14, 'A small winch, a steel line and a plummet of icy cyan glass. Drop it beside any reading and it tells you how deep the clerk’s own record goes, and how far your instruments fell short of it.', anno('Evaluation against a reference','crates/anno-eval/')],
+  sounding: ['Sounding Line', 14, 'A small winch, a steel line and a plummet of icy cyan glass. Drop it beside any reading and it tells you how deep the clerk’s own record goes, and how far your instruments fell short of it.', anno('Exact-match scoring (site engine, not anno-eval)','crates/anno-eval/')],
   mast: ['Signal Mast', 15, 'A chrome lattice mast with a red beacon that hears the Low Bell operator from the west bar. It matches a name on one port’s wire to the same person on the other’s, so Captain Vale is not two captains. The operator still answers in lower case.', anno('Cross-document identity','crates/anno/src/coalesce/')],
   mailhold: ['Mail Hold', 16, 'Fat sky-blue canisters with room for four more tons of mail. More bags means more slips read on a single crossing. The packet office pays by the bag and has never asked about the socks.', anno('Batch reading','docs/BACKENDS.md')],
   ballast: ['Brine Ballast', 17, 'A chubby grey tank with rose-pink brine in its sight window. It steadies the readings: an instrument that is sure of everything learns to say how sure. The brine is pinker in the sun.', anno('Calibration and thresholds','crates/anno-eval/src/eval/threshold_analysis.rs')],
-  spares: ['Spare Lenses', 18, 'A grey case of emerald-green lens blanks, ground at the Glinnery. Keep one aboard and the survey receiver re-seats from your own stores instead of sending to Lantern Shoal for another.', anno('Cached model weights','docs/BACKENDS.md')],
+  spares: ['Spare Lenses', 18, 'A grey case of emerald-green lens blanks, ground at the Glinnery. Keep one aboard and the survey receiver re-seats from your own stores instead of sending to Lantern Shoal for another.', anno('Site cache, not Anno','docs/BACKENDS.md')],
   plating: ['Press Plates', 19, 'Raw steel plates on a chain under a hazard stripe, one for each edition of a notice from the Low Bell press. Lay two side by side and the names that came and went between printings stand out at once. The press has never printed the same notice twice, and is proud of it.', anno('Publication edition comparison','crates/anno/src/publication.rs')],
-  warrant: ['Registry Warrant', 20, 'A laminated card from the Soundings Office under a red seal. It lets the bearer etch new hulls into a Vessel Register. The clerk issues one to any pilot whose filings hold up, and takes it back from any pilot whose do not.', anno('Lexicon insert (LexiconNER)','docs/BACKENDS.md')],
-  survey: ['Survey License', 21, 'A card of frosted crystal from the Glinnery, issued on the Low Bell quay. It admits the bearer to the lens works\u2019 catalog. The Glinnery does not sell lenses to strangers; it sells them to licensed strangers.', anno('GLiNER zero-shot readers','docs/BACKENDS.md')]
+  warrant: ['Registry Warrant', 20, 'A laminated card from the Soundings Office under a red seal. It lets the bearer etch new hulls into a Vessel Register. The clerk issues one to any pilot whose filings hold up, and takes it back from any pilot whose do not.', anno('Lexicon insert (LexiconNER)','crates/anno/src/backends/lexicon.rs')],
+  survey: ['Survey License', 21, 'A card of frosted crystal from the Glinnery, issued on the Low Bell quay. It admits the bearer to the lens works\u2019 catalog. The Glinnery does not sell lenses to strangers; it sells them to licensed strangers.', anno('GLiNERBiCandle','crates/anno/src/backends/gliner_bi_candle/')]
 };
 // Trade terms. Each maker sells its line at one port, so each port's Outfitter carries only
 // its own; an outfit already aboard is listed everywhere so it can be sold. Prices in credits, mass
@@ -78,6 +84,7 @@ const outfits = {
   // Licenses are issued, not sold: listed once held, never bought or sold at the counter.
   warrant:term('soundings',0,0,1,{issued:'warrant'}), survey:term('glinnery',0,0,1,{issued:'survey'})
 };
+const HULL_NAME=/^\p{L}[\p{L} '’-]{1,39}$/u;
 const SHIP_SPACE=12, STARTING_CREDITS=1850, PAYOUTS={notice:1200, mail:2500};
 const readers = ['pilot','crf','registry','heuristic','patterns'];
 // Outfit art atlases. Each is one uniform grid in row-major order; catalog[id][1] is the cell
@@ -98,7 +105,7 @@ for(const [prefix,atlas] of [['atlas',ATLAS],['preview',PREVIEWS]]){
   style.setProperty('--'+prefix+'-render',atlas.cell[0]<100?'pixelated':'auto');
 }
 const benchCards = {
-  pilot: ['Bridge crossfeed','Raw CRF','Crossfeed','Iona Vale at Low Bell. Mail iona@example.org.'],
+  pilot: ['Bridge crossfeed','Patterns only','Crossfeed','Iona Vale at Low Bell. Mail iona@example.org.'],
   crf: ['Context drum','Landing log','Sounding','Iona Vale chalked a mark on the step for visitors.','🌙 Iona Vale sounded the west berth.'],
   registry: ['Alias index','Full signature','Surname only','Iona Vale reached Low Bell.','Vale reached Low Bell.'],
   heuristic: ['Wire receiver','Typescript','Low Bell relay','Dr. Oren Quill arrived at Saltglass Reach.','dr. oren quill arrived at saltglass reach.'],
@@ -142,6 +149,8 @@ const state = {
   credits: Number.isFinite(saved?.credits) && saved.credits>=0 ? Math.floor(saved.credits) : STARTING_CREDITS,
   paid: {notice:saved?.paid?.notice===true, mail:saved?.paid?.mail===true},
   licenses: {warrant:saved?.licenses?.warrant===true, survey:saved?.licenses?.survey===true},
+  // Hulls the player has etched into the vessel register (added later; read defensively).
+  etched: Array.isArray(saved?.etched) ? [...new Set(saved.etched.filter(name=>typeof name==='string' && HULL_NAME.test(name.trim())).map(name=>name.trim()))].slice(0,32) : [],
   gear: Object.fromEntries(Object.keys(outfits).filter(stocked).map(id=>[id,saved?.gear?.[id]])
     .filter(([,n])=>Number.isInteger(n) && n>0).map(([id,n])=>[id,Math.min(n,outfits[id].max)]))
 };
@@ -156,12 +165,20 @@ let crossing;
 let experiment = 'mentions';
 let surveyCutoff=0.5;
 let surveyLabels='person, vessel, location, organization';
+let surveyConsent=false, surveyManifest=null;
+async function surveyRecord(){
+  surveyManifest ??= fetch(new URL('./model-weights.json?v=bi1',import.meta.url)).then(r=>{if(!r.ok)throw new Error('Could not read the survey cartridge record.');return r.json();}).then(d=>d.survey);
+  return surveyManifest;
+}
+async function surveyAboard(record){
+  try { return Boolean(await (await caches.open('saltglass-survey-v2')).match(new URL(record.converted.cache_key,import.meta.url).href)); } catch { return false; }
+}
 const notices = {
   posted: {number:'41', text:'14 May 2026 · Soundings Office forecast for 15 May. Mail road passable until noon. Hold the Shearwater at Saltglass Reach for the Low Bell carts.'},
   amended: {number:'42', text:'15 May 2026 · 11:00. 🌙 Iona Vale sounded the west berth. She found two feet of water over the mail road. Load the bags here and send the Shearwater to Low Bell by the west channel.'}
 };
 const experiments = {
-  neural:['Neural survey (GLiNER)','🌙 Iona Vale sounded the west berth. She reports the mail road underwater. Send the Shearwater by the Low Bell channel.'],
+  neural:['Neural survey (GLiNER Bi)','🌙 Iona Vale sounded the west berth. She reports the mail road underwater. Send the Shearwater by the Low Bell channel.'],
   tide:['Tide comparator (CRF and HMM)','🌙 Low Bell, third watch. Captain Iona Vale of the Brackwater Packet Company took the Shearwater through Fox Cut. At Saltglass Reach, Mara Fox signed for the tide book. Her receipt lists one missing page.'],
   mentions:['Mentions', log],
   compare:['Compare readers', '🌙 Iona Vale reached Low Bell. Contact iona@example.org on May 12, 2026.'],
@@ -206,8 +223,28 @@ function el(tag,text,cls) {
 }
 function action(name,fn) { const node=el('button',name); node.onclick=fn; return node; }
 function read(text,reader=state.reader,vessels=state.vessels) {
+  // The Context Drum reads with the trained CRF table; until it is aboard the drum is blank.
+  if(reader==='crf' && !drumReady()){if(drumState==='idle')fitDrum();return [];}
   return JSON.parse(extract(text,reader,vessels));
 }
+// The Context Drum's table: fetched from the pinned Anno release, verified, then installed in
+// this page's reader. Started when the drum is fitted or benched.
+let drumState='idle';
+function drumReady(){return ready && has_table('trained_crf');}
+function fitDrum(){
+  if(!ready || drumState==='loading' || drumReady())return;
+  drumState='loading';
+  $('#signal').textContent='Anno WebAssembly · Context Drum, receiving its trained table…';
+  fitTable('trained_crf').then(()=>{
+    drumState='ready';
+    $('#signal').textContent='Anno WebAssembly · Context Drum, trained table verified';
+  },()=>{
+    drumState='failed';
+    $('#signal').textContent='Anno WebAssembly · Context Drum table did not arrive. Fit the drum again to retry.';
+  }).finally(()=>{draw();if($('#outfitter').open)shop();});
+}
+// Keep the page's vessel register in step with the hulls etched into it.
+function syncRegister(){if(ready)state.etched=JSON.parse(set_register(JSON.stringify(state.etched)));}
 function category(label) {
   return ({PER:'person',PERSON:'person',ORG:'organization',ORGANIZATION:'organization',
     LOC:'place',LOCATION:'place',GPE:'place',VESSEL:'vessel'})[label.toUpperCase()] || label.toLowerCase();
@@ -324,9 +361,13 @@ function showAnalysis(result,text,report){
   if(report.experiment==='tide'){
     showTideTape(result,text,report);
   } else if(report.entities){
-    const summary=report.experiment==='neural'?'GLiNER: '+report.entities.length+(report.entities.length===1?' return':' returns')+' in '+report.scan_ms+' ms':report.entities.length+' mentions';
+    const summary=report.experiment==='neural'?'GLiNER Bi: '+report.entities.length+(report.entities.length===1?' return':' returns')+' in '+report.scan_ms+' ms':report.entities.length+' mentions';
     result.append(el('p',summary,'small'),annotated(text,report.entities,false,true));
-    if(report.baseline){
+    if(report.experiment==='neural'){
+      const log=[(report.opened_this_scan?'Seated from '+report.weights_source+' in '+(report.open_ms/1000).toFixed(1)+' s. ':'')+'Listening words tuned in '+report.label_encode_ms+' ms.'];
+      result.append(el('p',log.join(' '),'small'));
+    }
+    if(report.baseline && catalog[report.baseline_reader]){
       const comparison=el('details');
       comparison.append(el('summary','Compare '+catalog[report.baseline_reader][0]+': '+report.baseline.length+' returns'),annotated(text,report.baseline));
       result.append(comparison);
@@ -459,17 +500,29 @@ function watchLedger(){
   ledger.ontoggle=()=>{
     if(!ledger.open || ledger.children.length>1)return;
     const rows=read(log);
-    const chain=JSON.parse(inspect(log,state.reader,state.vessels,'links'));
     const record=el('ol');
-    for(const match of log.matchAll(/Iona Vale|\bVale\b|\b[Ss]he\b/g)){
-      const start=Array.from(log.slice(0,match.index)).length;
-      const end=start+Array.from(match[0]).length;
-      const mention=rows.find(e=>e.start===start && e.end===end);
-      const linked=chain.find(g=>g.some(m=>m.start===start && m.end===end));
-      const status=linked?'linked to '+linked.filter(m=>m.start!==start).map(m=>m.text).join(', '):mention?'detected as '+category(mention.label):'missed';
-      record.append(el('li',match[0]+': '+status));
+    const officer=owned('officer')>0;
+    let chain=[], watch=null;
+    try {
+      if(state.reader!=='crf' || drumReady()){
+        chain=JSON.parse(inspect(log,state.reader,state.vessels,'links'));
+        // The Watch Officer runs Anno's pronoun detector beside the fitted reader and links
+        // each she or he back through the resolver, or leaves it unsettled.
+        if(officer)watch=JSON.parse(inspect(log,state.reader,state.vessels,'watch'));
+      }
+    } catch {}
+    const lines=[];
+    for(const e of rows.filter(e=>category(e.label)==='person')){
+      const linked=chain.find(g=>g.some(m=>m.start===e.start && m.end===e.end));
+      lines.push([e.start,e.text+': '+(linked?'linked to '+linked.filter(m=>m.start!==e.start).map(m=>m.text).join(', '):'detected as person')]);
     }
+    for(const p of watch?.pronouns ?? []){
+      lines.push([p.pronoun.start,p.pronoun.text+' ['+p.pronoun.start+', '+p.pronoun.end+'): '+(p.status==='linked'?'Watch Officer links to '+p.antecedent.text+' ['+p.antecedent.start+', '+p.antecedent.end+')':'unsettled')]);
+    }
+    for(const [,line] of lines.sort((a,b)=>a[0]-b[0]))record.append(el('li',line));
     ledger.append(annotated(log,rows),record);
+    if(!officer)ledger.append(el('p','Pronouns are not traced. A Watch Officer from the Low Bell yards draws each “she” back to a name.','small'));
+    else if(watch)ledger.append(el('p','Watch Officer: Anno’s pronoun detector and rule-based resolver, read from the page alone. Check its lines against your own.','small'));
   };
   return ledger;
 }
@@ -583,7 +636,7 @@ function draw(rerun=false) {
   }
   if(screen==='lab') {
     const input=el('textarea');input.id='sample';input.rows=5;input.maxLength=6000;input.value=state.sample;
-    const readerName=state.reader==='pilot'?'Harbor Pilot (registry, patterns, hand-tuned CRF)':catalog[state.reader][0];
+    const readerName=state.reader==='pilot'?'Harbor Pilot (register, then patterns)':state.reader==='crf'?'Context Drum (trained CRF)':catalog[state.reader][0];
     const caption=el('label','Passage:');caption.htmlFor=input.id;
     const result=el('div',undefined,'lab-result');result.setAttribute('aria-live','polite');
     const exporter=$('#export');
@@ -593,9 +646,11 @@ function draw(rerun=false) {
       cancelAnalysis();labResult=null;result.replaceChildren();
       scan.disabled=!ready;exporter.disabled=!ready || externalBench;stop.hidden=true;scan.hidden=false;
     };
-    const run=(download=false)=>{
+    const run=(download=false,consent=surveyConsent)=>{
       if(pending)return;
       const text=input.value;
+      // The survey downloads its cartridge only after the player agrees to the size.
+      if(neural && !labResult && !consent && !download){askSurvey(text);return;}
       if(labResult){
         if(download)saveReport(labResult,text);
         else showAnalysis(result,text,labResult);
@@ -605,19 +660,20 @@ function draw(rerun=false) {
         cancelAnalysis();
         result.textContent=message;
         scan.disabled=false;exporter.disabled=externalBench;stop.hidden=true;scan.hidden=false;
-        if(neural && /out of memory|memory allocation/i.test(message)){
+        if(neural && /out of memory|memory allocation|memory\.grow|unreachable|reports [\d.]+ GB/i.test(message)){
           const useFitted=action('Read with '+catalog[state.reader][0],()=>{
             experiment='mentions';
             draw(true);
             focusTitle();
           });
           useFitted.className='row';
-          result.replaceChildren(el('p','The survey cartridge ran out of browser memory.'),useFitted);
+          const room=/reports [\d.]+ GB/.test(message)?message:'The receiver ran out of room in this browser before it could seat the cartridge.';
+          result.replaceChildren(el('p',room),el('p','The dish stays on its bracket. Your passage was not sent anywhere.','small'),useFitted);
         }
       };
       try {
         const module = labWorker ? undefined : readerModule;
-        labWorker ??= new Worker(new URL('./reader-worker.js?v=contact1',import.meta.url),{type:'module'});
+        labWorker ??= new Worker(new URL('./reader-worker.js?v=anno3',import.meta.url),{type:'module'});
         const worker=labWorker;
         pending=true;scan.disabled=true;exporter.disabled=true;
         stop.hidden=false;scan.hidden=true;result.textContent=experiment==='neural'?'Opening survey receiver…':'Reading manifest…';
@@ -634,8 +690,29 @@ function draw(rerun=false) {
         worker.onerror=()=>{
           if(worker===labWorker)fail('Reader interrupted. Run Anno to retry.');
         };
-        worker.postMessage({module,text,experiment,threshold:surveyCutoff,labels:[...new Set(surveyLabels.split(',').map(s=>s.trim()).filter(Boolean))],reader:state.reader,vessels:state.vessels,readers});
+        worker.postMessage({module,text,experiment,threshold:surveyCutoff,labels:[...new Set(surveyLabels.split(',').map(s=>s.trim()).filter(Boolean))],reader:state.reader,vessels:state.vessels,readers,etched:state.etched,consent});
       } catch(error){fail(String(error));}
+    };
+    // Consent step: the size, the source and the memory the receiver needs, before any download.
+    const askSurvey=async()=>{
+      const record=await surveyRecord();
+      const cached=await surveyAboard(record);
+      if(cached){surveyConsent=true;run(false,true);return;}
+      const memory=navigator.deviceMemory;
+      result.replaceChildren();
+      if(memory && memory<record.min_device_memory_gb){
+        result.append(el('p','The Glinnery receiver needs at least '+record.min_device_memory_gb+' GB of memory to seat its cartridge. This browser reports '+memory+' GB, so the dish stays on its bracket.'));
+        return;
+      }
+      const weights=record.files.weights, mb=n=>Math.round(n/1e6)+' MB';
+      result.append(
+        el('p','The first survey brings the cartridge aboard: '+mb(weights.bytes)+' from Hugging Face ('+weights.repository+' and the '+record.files.label_tokenizer.repository+' label tokenizer, '+record.license+'), plus '+mb(record.files.tokenizer.bytes+record.files.config.bytes+record.files.label_tokenizer.bytes)+' of tokenizers. Every file is checked against its SHA-256 before use.'),
+        el('p','The worker converts the weights to '+mb(record.converted.bytes)+' at half precision and keeps that copy in this browser’s cache. Loading takes about 1 GB of memory'+(memory?' (this browser reports '+memory+' GB)':'')+'. Your passage stays here.','small'));
+      scan.hidden=true;
+      result.scrollIntoView({block:'nearest'});
+      const agree=command('Download',()=>{surveyConsent=true;agree.remove();decline.remove();scan.hidden=false;run(false,true);},'Download the '+mb(weights.bytes)+' survey cartridge and run the survey');
+      const decline=command('Not Now',()=>{agree.remove();decline.remove();scan.hidden=false;result.textContent='Survey not run. Nothing was downloaded.';scan.focus();});
+      agree.focus();
     };
     input.oninput=()=>{state.sample=input.value;reset();};
     if(tide)$('#service-title').textContent='Tide Comparator';
@@ -651,6 +728,7 @@ function draw(rerun=false) {
     const selector=el('select');
     selector.id='experiment';
     for(const [value,[name]] of Object.entries(experiments)){
+      if(value==='neural' && !owned('neural') && experiment!=='neural')continue;
       const option=el('option',name);option.value=value;selector.append(option);
     }
     selector.value=experiment;
@@ -677,8 +755,8 @@ function draw(rerun=false) {
       dial.value=surveyCutoff;
       dial.onchange=()=>{surveyCutoff=Number(dial.value);reset();};
       cutoff.append(dial);
-      content.append(label,tuning,cutoff,el('p','The first scan downloads 183 MB of weights plus runtime and tokenizer. Your passage stays in this browser.','small'));
-      source.append('Baseline: '+catalog[state.reader][0]+', read by ',anno,' in WebAssembly.');
+      content.append(label,tuning,cutoff,el('p','The first survey asks before it downloads 243 MB of weights from Hugging Face; the browser keeps a 122 MB half-precision copy. The listening words are tuned once and reused. Your passage stays in this browser.','small'));
+      source.append('Receiver: GLiNERBiCandle (GLiNER bi-edge v2.0), run by ',anno,' in its own WebAssembly worker. Baseline: '+catalog[state.reader][0]+'.');
     }else{
       source.append('Reader: '+(experiment==='redact'?'contact patterns':readerName)+', run by ',anno,' in WebAssembly.');
     }
@@ -1023,6 +1101,13 @@ function drawBoard(content){
   if(state.notice==='amended' && ready){
     const original=spans.find(e=>e.text==='Iona Vale');
     desc.append(el('p',catalog[state.reader][0]+' reads the signature as '+(original?category(original.label):'unmarked')+'.','small'));
+    if(owned('officer')>0 && (state.reader!=='crf' || drumReady())){
+      try {
+        const traced=JSON.parse(inspect(notice.text,state.reader,state.vessels,'watch')).pronouns
+          .map(p=>p.pronoun.text+(p.status==='linked'?' → '+p.antecedent.text:' unsettled')).join('; ');
+        desc.append(el('p','Watch Officer: '+(traced || 'no pronouns to trace')+'.','small'));
+      } catch {}
+    }
     if(state.amendment){
       const pencil=el('p',undefined,'pencil');pencil.append(el('span','Clerk’s pencil: ','label'),'Iona Vale is a person; “She” is Iona Vale.');
       desc.append(pencil);
@@ -1083,6 +1168,60 @@ function sellBlock(id){
   if((o.space ?? 0)-o.mass>freeSpace())return 'Clear the hold first.';
   return null;
 }
+// Benches for outfits that run something of their own on the notice or a test slip.
+const ETCH_SLIP='The Petrel came alongside at the west berth, and the Shearwater made room for her.';
+function clerkReference(){
+  const text=notices.amended.text;
+  return [['15 May 2026','DATE'],['11:00','TIME'],['Iona Vale','PER'],['Shearwater','VESSEL'],['Low Bell','LOC']].map(([word,label])=>{
+    const start=Array.from(text.slice(0,text.indexOf(word))).length;
+    return {text:word,start,end:start+Array.from(word).length,label};
+  });
+}
+const workBenches={
+  officer(preview,specs){
+    const text=notices.amended.text;
+    const watch=JSON.parse(inspect(text,state.reader,state.vessels,'watch'));
+    const list=el('ol');
+    for(const p of watch.pronouns)list.append(el('li',p.pronoun.text+' ['+p.pronoun.start+', '+p.pronoun.end+'): '+(p.status==='linked'?'→ '+p.antecedent.text:'unsettled')));
+    preview.append(el('p','Notice 42 with '+catalog[state.reader][0]+':','label'),annotated(text,read(text)),list);
+    specs([['Detector','Anno pronoun mentions'],['Linker','SimpleCorefResolver'],['Aboard',owned('officer')?'Yes, in the port ledger':'Not aboard']]);
+  },
+  etcher(preview,specs){
+    const can=owned('etcher')>0 && state.licenses.warrant && state.vessels;
+    preview.append(el('p','Test slip, register in:','label'),annotated(ETCH_SLIP,read(ETCH_SLIP,'pilot',true)));
+    if(can){
+      const label=el('label','Hull to etch:');const input=el('input');input.id='etch-name';label.htmlFor=input.id;input.maxLength=40;
+      input.placeholder='Petrel';
+      const note=el('p',undefined,'small');note.setAttribute('role','status');
+      const etch=action('Etch Hull',()=>{
+        const name=input.value.trim().replace(/\s+/g,' ');
+        if(!HULL_NAME.test(name)){note.textContent='Letters, spaces, hyphens and apostrophes only, 2 to 40 characters.';return;}
+        if([...state.etched,'Shearwater'].some(n=>n.toLowerCase()===name.toLowerCase())){note.textContent=name+' is already on the register.';return;}
+        if(state.etched.length>=32){note.textContent='The register has no blank discs left.';return;}
+        state.etched=[...state.etched,name];syncRegister();labResult=null;save();shop();draw();
+        $('#etch-name')?.focus();
+      });
+      etch.className='row';
+      preview.append(label,input,etch,note);
+    }else preview.append(el('p','Etching needs the pen aboard, the Registry Warrant and the Vessel Register fitted.','small'));
+    preview.append(el('p','Etched: '+(state.etched.length?state.etched.join(', '):'none yet')+'. The glass does not forgive: an etched hull stays on the register.','small'));
+    specs([['Register','Shearwater'+(state.etched.length?' + '+state.etched.length+' etched':'')],['Pen',owned('etcher')?'Aboard':'Not aboard'],['Warrant',state.licenses.warrant?'Held':'Not held']]);
+  },
+  sounding(preview,specs){
+    const text=notices.amended.text, gold=clerkReference();
+    const score=JSON.parse(inspect(text,state.reader,state.vessels,'score:'+JSON.stringify(gold)));
+    const pct=x=>Math.round(x*100)+'%';
+    preview.append(el('p','Notice 42, '+catalog[state.reader][0]+(state.vessels?' with the register':'')+':','label'),annotated(text,read(text)));
+    const lines=el('dl',undefined,'label-lines');
+    labelLine(lines,'Clerk’s marks:',gold.map(g=>g.text+' '+category(g.label)).join(', '));
+    labelLine(lines,'Exact:',score.strict.hits+' of '+score.reference+' found, '+score.predicted+' marked · precision '+pct(score.strict.precision)+', recall '+pct(score.strict.recall)+', F1 '+pct(score.strict.f1));
+    labelLine(lines,'Range only:',score.boundary.hits+' of '+score.reference+' · F1 '+pct(score.boundary.f1));
+    labelLine(lines,'Missed:',score.missed.map(m=>m.text+' '+category(m.label)).join(', ') || 'none');
+    labelLine(lines,'Extra:',score.spurious.map(m=>m.text+' '+category(m.label)).join(', ') || 'none');
+    preview.append(lines,el('p','Exact-match scoring in the Saltglass engine. Anno’s evaluation crate does not build for the browser yet.','small'));
+    specs([['Reference','Clerk, notice 42'],['Match','Exact range and label'],['Strict F1',pct(score.strict.f1)]]);
+  }
+};
 let shopPage=0;
 function turnPage(step){
   const all=Object.keys(catalog).filter(listed);
@@ -1128,7 +1267,7 @@ function shop(){
   const inBay=readers.includes(selected);
   const requires=({
     vessels:'the auxiliary socket.',neural:'Survey License.',
-    tide:'two tide tapes from the Anno archive (941 KiB).',etcher:'Vessel Register, Registry Warrant.',spares:'Survey License.'})[selected] ?? (inBay?'the reader bay.':'');
+    tide:'two tide tapes from the Anno archive (941 KiB).',crf:'the reader bay and a trained CRF table from the Anno archive (934 KiB).',etcher:'Vessel Register, Registry Warrant.',spares:'Survey License.'})[selected] ?? (inBay?'the reader bay.':'');
   $('#requires').textContent=requires?'Requires: '+requires:'';
   $('#requires').hidden=!requires;
   sprite($('#large-icon'),index,PREVIEWS);
@@ -1165,7 +1304,19 @@ function shop(){
   }
   if(selected==='neural'){
     preview.replaceChildren(el('p','Variable-label survey:','label'),el('p',shopPort()==='saltglass'?'Open the lab, set the dial to vessel and try the tide sounding with the Vessel Register out.':'The Reader Lab at Saltglass Reach runs the receiver. Take it home, set the dial to vessel and try the tide sounding with the Vessel Register out.'));
-    specs([['Cartridge','GLiNER-small-v2'],['Weights','183 MB, int8'],['Channels','1 to 8 labels'],['Processor','Local CPU']]);
+    specs([['Cartridge','GLiNER bi-edge v2.0'],['Weights','243 MB in, 122 MB F16 aboard'],['Channels','1 to 8 labels, tuned once'],['Processor','Anno, local CPU']]);
+    return;
+  }
+  if(ready && Object.hasOwn(workBenches,selected)){
+    preview.replaceChildren();
+    // Not every reader can run the bench before its table is aboard.
+    if(state.reader==='crf' && !drumReady()){
+      if(drumState==='idle')fitDrum();
+      preview.append(el('p',benchChecks[selected]),el('p','Waiting for the Context Drum’s table…','small'));
+      $('#equipment').replaceChildren();
+      return;
+    }
+    workBenches[selected](preview,specs);
     return;
   }
   if(!Object.hasOwn(benchCards,selected)){
@@ -1185,7 +1336,7 @@ function shop(){
   const fromLedger=screen==='ledger' && selected==='vessels';
   const text=onNotice?notices[state.notice].text:fromLedger?arrivalCopy:(benchSide && back?back:front);
   let reader=selected;
-  if(selected==='pilot' && !onNotice && !benchSide)reader='crf';
+  if(selected==='pilot' && !onNotice && !benchSide)reader='patterns';
   if(selected==='vessels')reader='pilot';
   const withRoll=selected==='vessels'?Boolean(benchSide):state.vessels;
   const shutter=selected==='patterns' && !onNotice && benchSide;
@@ -1210,8 +1361,10 @@ function shop(){
     specs([['Ship socket',state.vessels?'Register fitted':'Empty'],['Register',benchSide?'Inserted':'Withdrawn'],['Hull return',hull?hull.text+', vessel':'No match']]);
     return;
   }
-  const count=shutter?'Public copy':rows.length+' '+(rows.length===1?'mention':'mentions');
-  const mechanisms={pilot:'Hybrid reader',crf:'Hand-tuned CRF',registry:'Gazetteer',heuristic:'Case heuristics',patterns:'Pattern matching'};
+  const drumWaiting=reader==='crf' && !drumReady();
+  if(drumWaiting)preview.append(el('p',drumState==='failed'?'The drum table did not arrive. Fit the drum or open the bench again to retry.':'Receiving the drum’s trained table (934 KiB) from the Anno release…','small'));
+  const count=shutter?'Public copy':drumWaiting?'Table not aboard':rows.length+' '+(rows.length===1?'mention':'mentions');
+  const mechanisms={pilot:'Stacked reader',crf:'Trained CRF (WikiANN)',registry:'Gazetteer',heuristic:'Case heuristics',patterns:'Pattern matching'};
   specs([['Mechanism',mechanisms[selected]],['Reader bay',isFitted(selected)?'Fitted':'Available'],['Bench return',count]]);
 }
 // Price plate: price and purse, a blank line, then mass and what is left to buy.
@@ -1240,9 +1393,11 @@ function trade(sign){
   (button.disabled?$('#tile-'+selected) ?? $('#done'):button).focus();
 }
 function updateFit(){
+  if(state.reader==='crf' && drumState==='failed')drumState='idle';
   labResult=null;save();shop();draw();
   (selected==='vessels'?$('#done'):$('#tile-'+selected)).focus();
   $('#signal').textContent='Anno WebAssembly · '+catalog[state.reader][0];
+  if(state.reader==='crf')fitDrum();
 }
 $('#fit').onclick=()=>{if(stocked(selected) && !opensLab(selected)){trade(1);return;}if(opensLab(selected)){
   if(screen==='board' && state.mission==='accepted')state.sample=notices[state.notice].text;
@@ -1316,7 +1471,8 @@ function exportPortLog(){
 function saveReport(report,text){
   const source=report.experiment==='redact'?{}:{text};
   const manifest='manifest' in report;
-  const fitted=report.experiment==='tide'?{}:{reader:report.experiment==='neural'?report.model:state.reader,vessel_register:state.vessels};
+  const fitted=report.experiment==='tide'?{}:{reader:report.experiment==='neural'?report.model:state.reader,vessel_register:state.vessels,etched_hulls:state.etched};
+  fitted.anno_revision=ANNO_REVISION;fitted.offsets='unicode_scalar';
   const blob=new Blob([manifest?report.manifest:JSON.stringify({...fitted,...report,...source},null,2)],{type:manifest?'text/plain':'application/json'});
   const a=el('a');a.href=URL.createObjectURL(blob);a.download=manifest?(experiment==='brat'?'saltglass.ann':'saltglass.bio'):'saltglass-log.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
@@ -1324,10 +1480,10 @@ draw();
 if(state.position==='choose')openChart();
 window.saltglassStarted=true;
 try {
-  const response=await fetch(new URL('./engine/pkg/saltglass_reader_bg.wasm?v=ship1',import.meta.url));
+  const response=await fetch(new URL('./engine/pkg/saltglass_reader_bg.wasm?v=anno3',import.meta.url));
   if(!response.ok)throw new Error('Reader download failed');
   readerModule=WebAssembly.compileStreaming && response.headers.get('Content-Type')?.split(';')[0]==='application/wasm'
     ? await WebAssembly.compileStreaming(response)
     : await WebAssembly.compile(await response.arrayBuffer());
-  await init({module_or_path:readerModule});ready=true;draw();if($('#outfitter').open)shop();if(chart.open)renderChart();$('#signal').textContent='Anno WebAssembly · '+catalog[state.reader][0];}
+  await init({module_or_path:readerModule});ready=true;syncRegister();draw();if($('#outfitter').open)shop();if(chart.open)renderChart();$('#signal').textContent='Anno WebAssembly · '+catalog[state.reader][0];if(state.reader==='crf')fitDrum();}
 catch {readerFailed=true;draw();if($('#outfitter').open)shop();$('#signal').textContent='Reader unavailable. Reload to retry.';}
