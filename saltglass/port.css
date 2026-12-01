@@ -158,6 +158,8 @@ button:focus-visible{outline:1px dotted #FFF;outline-offset:-7px}
 #ship-rail dd{margin:0;color:#FFF}
 #ship-rail .one-line{padding:1px 4px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #ship-rail .one-line dd{overflow:hidden;text-overflow:ellipsis}
+/* Nova's "Free:" line: a grey label and a white value on one line under the cargo. */
+#ship-rail .rail-key{color:var(--ink-dim)}
 /* Target well. Docked: a grey "No Target" (the well still opens the west berth ledger).
    Underway: name, class, a red scan-line hologram, range at bottom left, owner at bottom right. */
 #berth-contact{display:grid;place-items:center;width:100%;height:110px;min-width:0;padding:0;color:var(--ink-dim);font:inherit;background:none;box-shadow:none;border-radius:0;text-shadow:none}

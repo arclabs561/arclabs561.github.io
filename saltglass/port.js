@@ -39,8 +39,39 @@ const catalog = {
   crf: ['Context drum', 4, 'An early context lens of ribbed salt-glass rings, ground to a set of hand-cut rules. A word on either side of a signature can change the reading, which is why clerks keep the whole sentence on file.'],
   registry: ['Port gazetteer', 5, 'A fan of salt-glass plates, one for every name on the port list. Captain Vale was issued a second plate under her surname after the packet office tired of sending her mail back unsigned.'],
   heuristic: ['Wire sorter', 6, 'Three glass terminals and a fistful of cable. This cheap mail-room set takes its bearings from capitals and nearby words, and gives a fair account of a typed wire. The relay at Low Bell sends everything in lower case.'],
-  patterns: ['Mail shutter', 7, 'An iris of smoked salt glass in an armored housing. The mail office uses it to pick dates and addresses out of incoming wires, and closes the blades over them when the clerk copies a wire for the public board.']
+  patterns: ['Mail shutter', 7, 'An iris of smoked salt glass in an armored housing. The mail office uses it to pick dates and addresses out of incoming wires, and closes the blades over them when the clerk copies a wire for the public board.'],
+  officer: ['Watch Officer', 8, 'A glass stylus on a hinged arm that draws a pencil line from “she” back to the name it means, working from the page alone. It is right more often than a tired clerk and wrong more often than a careful one.'],
+  etcher: ['Etching Pen', 9, 'Cuts a new disc for the vessel register from a name you have seen with your own eyes. The register then reads that hull on every slip that follows. Etch carefully; the glass does not forgive.'],
+  namesake: ['Namesake Desk', 10, 'A card index for people who share a name with a place, a ship or each other. The desk keeps Fox Cut the channel apart from Mara Fox the signer, which saves the mail office a great deal of apology.'],
+  plotter: ['Chart Plotter', 11, 'A backlit glass plate etched with the coast between Saltglass and Low Bell. It marks the buoys and the filed sounding, and it will not argue with the tide table.'],
+  tideclock: ['Tide Clock', 12, 'A marine chronometer with a single curved hand for the tide. Packet captains set their watches by it and their excuses against it.'],
+  foglamp: ['Fog Lamp', 13, 'A stepped salt-glass lens behind a hull shutter. In a salt fog it shows the next buoy about a breath before you hit it.'],
+  sounding: ['Sounding Line', 14, 'Fine steel line on a hull winch, ending in a glass plummet. Lower it, count the fathoms, and you have something the notice board cannot print yesterday.'],
+  mast: ['Signal Mast', 15, 'A folding relay mast that reaches the Low Bell operator from the west bar. The operator answers in lower case. Nothing can be done about this.'],
+  mailhold: ['Mail Hold', 16, 'Racks of sealed canisters that add 4 tons of mail space each. The packet office pays by the bag and has never once asked about the passengers’ socks.'],
+  ballast: ['Brine Ballast', 17, 'A tank of salt-pan brine with a long sight glass. It steadies the hull on the crossing and turns a pleasant shade of pink in the sun.'],
+  spares: ['Spare Lenses', 18, 'Six blank salt-glass lenses in a padded case. A cracked reader can be re-seated at any berth with a bench.'],
+  plating: ['Hull Plating', 19, 'Curved gunmetal plates for the hull, salted at the seams by the time they are fitted. Each set adds a little armor and a little weight.']
 };
+// Trade terms. Each maker sells its line at one port, as each Nova world's Outfitter carries only
+// its own; an outfit already aboard is listed everywhere so it can be sold. Prices in credits, mass
+// in tons, max is how many one hull can carry. The reader slot and the auxiliary socket keep their
+// own rules (one fitted, no charge); everything else is counted in state.gear.
+const makers = {
+  works:{name:'Saltglass works',port:'saltglass'}, soundings:{name:'Soundings Office',port:'saltglass'},
+  yards:{name:'Low Bell yards',port:'low-bell'}, glinnery:{name:'The Glinnery',port:'low-bell'}
+};
+const licenseNames = {warrant:'Registry Warrant', survey:'Survey License'};
+const term=(maker,price=0,mass=0,max=1,more={})=>({maker,price,mass,max,...more});
+const outfits = {
+  vessels:term('works'), neural:term('glinnery',0,0,1,{license:'survey'}), tide:term('soundings'),
+  pilot:term('yards'), crf:term('soundings'), registry:term('works'), heuristic:term('yards'), patterns:term('works'),
+  officer:term('yards',900,1), etcher:term('soundings',450,0,1,{license:'warrant',register:true}), namesake:term('soundings',1400,2),
+  plotter:term('works',600,1), tideclock:term('works',250,0), foglamp:term('yards',300,1,2), sounding:term('yards',150,1),
+  mast:term('yards',700,1), mailhold:term('works',800,3,3,{space:4}), ballast:term('yards',200,2,2),
+  spares:term('glinnery',120,0,5,{license:'survey'}), plating:term('yards',500,2,4)
+};
+const SHIP_SPACE=12, STARTING_CREDITS=1850, PAYOUTS={notice:1200, mail:2500};
 const readers = ['pilot','crf','registry','heuristic','patterns'];
 // Outfit art atlases. Each is one uniform grid in row-major order; catalog[id][1] is the cell
 // index in both. ATLAS holds the grid icons and the rail's fitted-reader icon (4 columns by 5 rows
@@ -84,13 +115,20 @@ const state = {
   position: ['saltglass','choose','low-bell',...flightPositions].includes(saved?.position)
     ? saved.position : saved?.away === true ? 'approach' : 'saltglass',
   route: Object.hasOwn(routes,saved?.route) ? saved.route : null,
-  flight: flightPositions.includes(saved?.position) ? saved.flight : null
+  flight: flightPositions.includes(saved?.position) ? saved.flight : null,
+  // Added after the first saves: read defensively, and an older save starts with the purse.
+  credits: Number.isFinite(saved?.credits) && saved.credits>=0 ? Math.floor(saved.credits) : STARTING_CREDITS,
+  paid: {notice:saved?.paid?.notice===true, mail:saved?.paid?.mail===true},
+  licenses: {warrant:saved?.licenses?.warrant===true, survey:saved?.licenses?.survey===true},
+  gear: Object.fromEntries(Object.keys(outfits).filter(stocked).map(id=>[id,saved?.gear?.[id]])
+    .filter(([,n])=>Number.isInteger(n) && n>0).map(([id,n])=>[id,Math.min(n,outfits[id].max)]))
 };
 if(state.position==='choose' && state.mission!=='loaded' ||
    state.position==='crossing' && (state.mission!=='loaded' || !state.route) ||
    ['low-bell','returning'].includes(state.position) && (state.mission!=='delivered' || !state.route)){
   state.position='saltglass';
 }
+settle();
 let screen = 'log', selected = state.reader, ready = false, labResult = null;
 let crossing;
 let experiment = 'mentions';
@@ -111,7 +149,22 @@ const experiments = {
   conll:['Token manifest (BIO)', 'Iona Vale reached Low Bell.'],
   redact:['Redact contacts', 'Reach the fictional harbor clerk at iona@example.org.']
 };
+// Outfits counted in state.gear: everything but the reader slot, the socket and the tide bench.
+function stocked(id){return !['vessels','tide',...readers].includes(id);}
+// Filing notice 42 and landing the mail at Low Bell each pay once and grant a license. Checked on
+// every save, so whichever code moves the mission along, the purse follows.
+function settle(){
+  if(state.filing?.notice==='42'){
+    state.licenses.warrant=true;
+    if(!state.paid.notice){state.paid.notice=true;state.credits+=PAYOUTS.notice;}
+  }
+  if(state.mission==='delivered'){
+    state.licenses.survey=true;
+    if(!state.paid.mail){state.paid.mail=true;state.credits+=PAYOUTS.mail;}
+  }
+}
 function save() {
+  settle();
   const {sample,...progress}=state;
   try { localStorage.setItem(key,JSON.stringify(progress)); } catch {}
 }
@@ -419,6 +472,11 @@ function draw(rerun=false) {
     crossing:routes[state.route]?.name,'low-bell':'Low Bell quay',returning:'Bound for Saltglass'
   }[state.position];
   $('#ship-cargo').textContent=state.mission==='loaded'?'Low Bell mail':'Empty';
+  $('#ship-free').textContent=tons(freeSpace());
+  const held=Object.keys(licenseNames).filter(id=>state.licenses[id]);
+  $('#license-line').hidden=!held.length;
+  // Terse like the rest of the rail: the full name alone, the short names together.
+  $('#ship-licenses').textContent=held.length===1?licenseNames[held[0]]:held.map(id=>({warrant:'Warrant',survey:'Survey'})[id]).join(', ');
   $('#ship-rail').dataset.docked=String(docked || atLowBell);
   $('#ship-rail').dataset.outbound=String(underway);
   // The third bar is the speed gauge. Docked, it reads empty instead of disappearing.
@@ -907,42 +965,88 @@ function sprite(node,i,atlas=ATLAS){
   const x=columns>1?(i%columns)*100/(columns-1):0, y=rows>1?Math.floor(i/columns)*100/(rows-1):0;
   node.style.backgroundPosition=x+'% '+y+'%';
 }
+// The store at the port the Kestrel is tied up at.
+function shopPort(){return state.position==='low-bell'?'low-bell':'saltglass';}
+function owned(id){return stocked(id)?state.gear[id] ?? 0:Number(isFitted(id));}
+function listed(id){return makers[outfits[id].maker].port===shopPort() || owned(id)>0;}
+function shipSpace(){return SHIP_SPACE+Object.entries(state.gear).reduce((sum,[id,n])=>sum+(outfits[id].space ?? 0)*n,0);}
+function freeSpace(){return shipSpace()-Object.entries(state.gear).reduce((sum,[id,n])=>sum+outfits[id].mass*n,0);}
+function tons(n){return n+(n===1?' ton':' tons');}
+// Nova's purse: commas below a million, then millions to two places.
+function credits(n){return n>=1e6?(Math.floor(n/1e4)/100).toFixed(2)+'M cr':n.toLocaleString('en-US')+' cr';}
+// The Survey receiver opens the lab once it is aboard and the Kestrel is at Saltglass, where the lab is.
+function opensLab(id){return id==='tide' || id==='neural' && owned('neural')>0 && shopPort()==='saltglass';}
+// Why Buy is closed for a counted outfit, in the order Nova checks: the limit, the license, the
+// money, the hold. Null when the purchase can go through.
+function buyBlock(id){
+  const o=outfits[id];
+  if(owned(id)>=o.max)return 'Can\u2019t carry any more.';
+  if(o.register && !state.vessels)return 'Needs the Vessel Register.';
+  if(o.license && !state.licenses[o.license])return 'You need a '+licenseNames[o.license]+'.';
+  if(o.price>state.credits)return 'Not enough credits.';
+  if(o.mass-(o.space ?? 0)>freeSpace())return 'No room in the hold.';
+  return null;
+}
+function sellBlock(id){
+  const o=outfits[id];
+  if(!owned(id))return null;
+  if((o.space ?? 0)-o.mass>freeSpace())return 'Clear the hold first.';
+  return null;
+}
 function shop(){
+  if(!listed(selected))selected=Object.keys(catalog).find(listed);
   // The label stays "Done" so the store buttons never move; from the ledger it returns there.
   $('#done').title=(screen==='ledger' || (screen==='log' && selected==='vessels' && state.vessels))?'Return to the port ledger':'';
   $('#bay-reader').textContent=catalog[state.reader][0];
   $('#bay-roll').textContent=state.vessels?'Vessel register':'Empty';
+  $('#bay-free').textContent=tons(freeSpace());
   const inv=$('#inventory');inv.replaceChildren();
-  for(const [id,[name,index]] of Object.entries(catalog)){
+  const shown=Object.keys(catalog).filter(listed);
+  for(const id of shown){
+    const [name,index]=catalog[id];
     const tile=action('',()=>{selected=id;benchSide=Number(id==='vessels' && state.vessels);shop();$('#tile-'+id).focus();});tile.id='tile-'+id;tile.className='tile';
     tile.setAttribute('aria-pressed',String(id===selected));
     const icon=el('span',undefined,'sprite');sprite(icon,index);
     tile.append(icon,el('span',name,'tile-label'));
-    if(isFitted(id)){
-      tile.setAttribute('aria-description','Fitted');
-      const count=el('span','1','owned');
+    const n=owned(id);
+    tile.setAttribute('aria-description',(n?(stocked(id)?n+' aboard':'Fitted')+'. ':'')+makers[outfits[id].maker].name);
+    if(n){
+      const count=el('span',String(n),'owned');
       count.setAttribute('aria-hidden','true');
       tile.append(count);
     }
     inv.append(tile);
   }
   // Nova's grid always shows its 4×5 cells; the unused ones stay empty.
-  for(let i=Object.keys(catalog).length;i<20;i++){const cell=el('span',undefined,'tile vacant');cell.setAttribute('aria-hidden','true');inv.append(cell);}
+  for(let i=shown.length;i<20;i++){const cell=el('span',undefined,'tile vacant');cell.setAttribute('aria-hidden','true');inv.append(cell);}
   const [name,index,desc]=catalog[selected];$('#item-name').textContent=name;$('#description').textContent=desc;
   // Nova's description well is prose, then a requirement line after a blank line.
-  $('#requires').textContent='Requires: '+({
-    vessels:'the auxiliary socket.',neural:'a 183 MB cartridge download (GLiNER-small-v2, int8) and the local processor.',
-    tide:'941 KiB of trained CRF and HMM tables from the Anno release.'})[selected] ?? 'the reader bay.';
+  const inBay=readers.includes(selected);
+  const requires=({
+    vessels:'the auxiliary socket.',neural:'Survey License; a 183 MB cartridge download (GLiNER-small-v2, int8) and the local processor.',
+    tide:'941 KiB of trained CRF and HMM tables from the Anno release.',etcher:'Vessel Register, Registry Warrant.',spares:'Survey License.'})[selected] ?? (inBay?'the reader bay.':'');
+  $('#requires').textContent=requires?'Requires: '+requires:'';
+  $('#requires').hidden=!requires;
   sprite($('#large-icon'),index,PREVIEWS);
   priceBlock();
-  $('#fit').disabled=!ready||isFitted(selected);$('#remove').disabled=!ready||selected!=='vessels'||!state.vessels;
-  $('#fit').textContent=['neural','tide'].includes(selected)?'Open Lab':'Fit';
-  $('#bench-title').textContent='Bench: '+name;
   const status=$('#outfit-status');
-  status.textContent=!ready?(readerFailed?'Reader offline.':'Reader starting.')
-    : isFitted(selected)?'Already fitted.'
-    : selected==='vessels'?'Socket empty.':'';
+  const lab=opensLab(selected);
+  $('#fit').textContent=lab?'Open Lab':'Buy';
+  $('#test').disabled=!Object.hasOwn(benchCards,selected) && !['neural','tide'].includes(selected);
+  if(stocked(selected) && !lab){
+    // Counted outfits trade for credits and need no reader.
+    const block=buyBlock(selected), sell=sellBlock(selected);
+    $('#fit').disabled=Boolean(block);$('#remove').disabled=!owned(selected) || Boolean(sell);
+    status.textContent=block ?? sell ?? '';
+  }else{
+    $('#fit').disabled=!ready||(lab?false:isFitted(selected));$('#remove').disabled=!ready||selected!=='vessels'||!state.vessels;
+    if(selected==='neural' && lab)$('#remove').disabled=false;
+    status.textContent=!ready?(readerFailed?'Reader offline.':'Reader starting.')
+      : !lab && isFitted(selected)?'Already fitted.'
+      : selected==='vessels'?'Socket empty.':'';
+  }
   status.hidden=!status.textContent;
+  $('#bench-title').textContent='Bench: '+name;
   const specs=rows=>{
     const plate=el('dl',undefined,'label-lines');
     for(const [label,value] of rows)labelLine(plate,label+':',value);
@@ -957,9 +1061,9 @@ function shop(){
   if(selected==='neural'){
     preview.replaceChildren(el('p','Variable-label survey:','label'),el('p','Open the lab, set the dial to vessel and try the tide sounding without the ship roll.'));
     specs([['Cartridge','GLiNER-small-v2'],['Weights','183 MB, int8'],['Channels','1 to 8 labels'],['Processor','Local CPU']]);
-    $('#fit').disabled=!ready;
     return;
   }
+  if(!Object.hasOwn(benchCards,selected)){preview.replaceChildren();$('#equipment').replaceChildren();return;}
   const [test,first,second,front,back]=benchCards[selected];
   const atDesk=screen==='board' && state.mission==='accepted';
   preview.replaceChildren();
@@ -1001,13 +1105,12 @@ function shop(){
   const mechanisms={pilot:'Hybrid reader',crf:'Hand-tuned CRF',registry:'Gazetteer',heuristic:'Case heuristics',patterns:'Pattern matching'};
   specs([['Mechanism',mechanisms[selected]],['Reader bay',isFitted(selected)?'Fitted':'Available'],['Bench return',count]]);
 }
-// Nova's price block, filled from what the port actually has: fittings cost nothing and there is
-// no purse, so those lines say so instead of inventing an economy. Colon labels, values in a
-// column, a blank line between the two groups.
+// Nova's price block: price and purse, a blank line, then mass and what is left to buy.
 function priceBlock(){
-  const bench=['neural','tide'].includes(selected);
-  const size=selected==='vessels'?'1 socket':bench?'Bench only':'1 bay';
-  const rows=[['Item Price:','0 cr'],['You Have:',isFitted(selected)?'1 fitted':'None'],['Item Size:',size],['Available:',isFitted(selected)?'0 units':bench?'On the bench':'1 unit']];
+  const o=outfits[selected], n=owned(selected);
+  const available=selected==='tide'?'On the bench'
+    : n>=o.max?'None' : o.max===1?'In stock' : (o.max-n)+(o.max-n===1?' unit':' units');
+  const rows=[['Item Price:',o.price?credits(o.price):'No charge'],['You Have:',credits(state.credits)],['Item Mass:',tons(o.mass)],['Available:',available]];
   const plate=$('#price');plate.replaceChildren();
   rows.forEach(([name,value],i)=>{
     const dt=el('dt',name),dd=el('dd',value);
@@ -1015,23 +1118,35 @@ function priceBlock(){
     plate.append(dt,dd);
   });
 }
+// Buy or sell one counted outfit at its listed price.
+function trade(sign){
+  const o=outfits[selected];
+  if(sign>0?buyBlock(selected):!owned(selected) || sellBlock(selected))return;
+  const n=owned(selected)+sign;
+  if(n)state.gear[selected]=n;else delete state.gear[selected];
+  state.credits-=sign*o.price;
+  save();shop();draw();
+  const button=sign>0?$('#fit'):$('#remove');
+  (button.disabled?$('#tile-'+selected) ?? $('#done'):button).focus();
+}
 function updateFit(){
   labResult=null;save();shop();draw();
   (selected==='vessels'?$('#done'):$('#tile-'+selected)).focus();
   $('#signal').textContent='Anno WebAssembly · '+catalog[state.reader][0];
 }
-$('#fit').onclick=()=>{if(selected==='neural' || selected==='tide'){
+$('#fit').onclick=()=>{if(stocked(selected) && !opensLab(selected)){trade(1);return;}if(opensLab(selected)){
   if(screen==='board' && state.mission==='accepted')state.sample=notices[state.notice].text;
   else if(state.sample===log)state.sample=experiments[selected][1];
   screen='lab';experiment=selected;labResult=null;$('#outfitter').close();draw();focusTitle();return;
 }if(selected==='vessels'){state.vessels=true;benchSide=1;}else state.reader=selected;updateFit();};
-$('#remove').onclick=()=>{state.vessels=false;benchSide=0;updateFit();};
+$('#remove').onclick=()=>{if(stocked(selected)){trade(-1);return;}state.vessels=false;benchSide=0;updateFit();};
 let shopEntry;
 function openShop(item){
   shopEntry=document.activeElement;
-  selected=item;benchSide=Number(item==='vessels' && state.vessels);
-  useNotice=screen==='board' && state.mission==='accepted';
-  shop();$('#outfitter').showModal();$('#tile-'+item).focus();
+  // Each port lists its own makers' line; an item it does not carry falls back to the first tile.
+  selected=listed(item)?item:Object.keys(catalog).find(listed);benchSide=Number(selected==='vessels' && state.vessels);
+  useNotice=screen==='board' && state.mission==='accepted' && state.position==='saltglass';
+  shop();$('#outfitter').showModal();$('#tile-'+selected).focus();
   // At the mission desk the bench opens over the store with the notice on it.
   if(useNotice)openBench();
 }
@@ -1044,8 +1159,9 @@ bench.addEventListener('close',()=>{if($('#outfitter').open)$('#test').focus();}
 $('#shop').onclick=()=>openShop(screen==='log'?'vessels':state.reader);
 // The service window covers the port's banks, so it carries its own way to the Outfitter.
 $('#service-shop').onclick=()=>openShop(screen==='ledger'?'vessels':state.reader);
+$('#quay-shop').onclick=()=>openShop(state.reader);
 $('#done').onclick=()=>{
-  if(screen==='log' && selected==='vessels' && state.vessels){
+  if(state.position==='saltglass' && screen==='log' && selected==='vessels' && state.vessels){
     screen='ledger';draw();shopEntry=$('#service-shop');
   }
   $('#outfitter').close();

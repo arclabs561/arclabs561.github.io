@@ -17,7 +17,7 @@
   <div class="console metal">
     <h1 class="port-title" id="lowbell-heading" tabindex="-1">Low Bell quay</h1>
     <nav class="bank" aria-label="Quay services"><button id="quay-receipt">Quay Receipt</button></nav>
-    <nav class="bank" aria-label="Ship services"><button id="quay-export">Export Receipt</button><button id="quay-leave" class="last-slot" aria-label="Leave for Saltglass">Leave</button></nav>
+    <nav class="bank" aria-label="Ship services"><button id="quay-shop">Outfitter</button><button id="quay-export">Export Receipt</button><button id="quay-leave" class="last-slot" aria-label="Leave for Saltglass">Leave</button></nav>
     <article>
       <div class="quay-copy">
         <p class="port-prose">The tide has reached the bottom stair. The bell above the mail shed sounds once for a packet boat and twice when the landing steps go under.</p>
@@ -53,7 +53,7 @@
     <div id="target-contact" hidden><span id="target-name"></span><span id="target-class"></span><canvas class="target-glass" id="target-hologram" aria-hidden="true"></canvas><span class="target-foot"><span><span class="target-key">Range:</span> <span id="target-range"></span></span><span id="target-owner"></span></span></div>
   </dd></div>
   <div class="one-line"><dt class="visually-hidden">Fitted reader</dt><dd id="ship-reader"></dd></div>
-  <div class="cargo"><dt>Cargo:</dt><dd id="ship-cargo">Empty</dd></div>
+  <div class="cargo"><dt>Cargo:</dt><dd id="ship-cargo">Empty</dd><dd class="rail-pair"><span class="rail-key">Free:</span> <span id="ship-free">12 tons</span></dd><dd class="rail-pair" id="license-line" hidden><span class="rail-key">Licenses:</span> <span id="ship-licenses"></span></dd></div>
 </dl>
 <div class="housing"><a class="maker-plate" href="https://github.com/arclabs561/anno" title="The Anno recognition library that reads every passage here">Readers by<b>Anno</b></a></div>
 </aside>
@@ -103,7 +103,7 @@
   <div class="shop-body">
     <div class="stock-cabinet">
       <div id="inventory" aria-label="Outfits"></div>
-      <dl class="bay-card visually-hidden"><dt>Reader aboard</dt><dd id="bay-reader"></dd><dt>Auxiliary socket</dt><dd id="bay-roll"></dd></dl>
+      <dl class="bay-card visually-hidden"><dt>Reader aboard</dt><dd id="bay-reader"></dd><dt>Auxiliary socket</dt><dd id="bay-roll"></dd><dt>Free space</dt><dd id="bay-free"></dd></dl>
     </div>
     <div class="details">
       <h3 id="item-name" class="visually-hidden"></h3><p id="description"></p><p id="requires"></p>
@@ -113,8 +113,8 @@
       <button class="page" id="page-up" aria-label="Previous page of outfits" disabled></button>
       <button class="page" id="page-down" aria-label="Next page of outfits" disabled></button>
       <button id="test" aria-haspopup="dialog">Test</button>
-      <button id="fit" aria-describedby="outfit-status">Fit</button>
-      <button id="remove" aria-describedby="outfit-status">Remove</button>
+      <button id="fit" aria-describedby="outfit-status">Buy</button>
+      <button id="remove" aria-describedby="outfit-status">Sell</button>
       <button id="done">Done</button>
     </div>
   </div>
