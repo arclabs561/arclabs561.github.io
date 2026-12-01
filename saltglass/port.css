@@ -84,12 +84,13 @@ button::before{
     linear-gradient(90deg,#0000 calc(100% - 9px),#00000073),
     linear-gradient(#290000 0 1px,#7A1414 1px 2px,#8A1616 2px 4px,#741010 50%,#5A0A0A calc(100% - 3px),#3A0404 calc(100% - 2px),#180000 calc(100% - 1px));
 }
+/* Hover darkens the core but keeps the label bright, so a live capsule never reads as disabled. */
 @media (hover:hover){
-  button:hover:not(:disabled)::before{filter:brightness(.6)}
-  button:hover:not(:disabled){color:#808080}
+  button:hover:not(:disabled)::before{filter:brightness(.75)}
+  button:hover:not(:disabled){color:#FFFFFF}
 }
 button:is(:active,[aria-pressed=true],[aria-current=true]):not(:disabled)::before{filter:brightness(.55);inset:6px 5px 5px 6px}
-button:active:not(:disabled){color:#808080;padding-top:1px}
+button:active:not(:disabled){color:#D8D8D8;padding-top:1px}
 button:is([aria-pressed=true],[aria-current=true]):not(:disabled){color:#E0E0E0;padding-top:1px}
 button:disabled{cursor:default;color:var(--cap-off-label)}
 button:disabled::before{background:linear-gradient(#080808,#101010 3px,#101010 calc(100% - 3px),#080808)}
@@ -234,7 +235,10 @@ dialog .actions button{font-weight:700}
 mark{color:var(--mark,#FFF);background:transparent}
 mark[role=button]{cursor:pointer}
 mark[aria-pressed=true]{background:#2A2A2A;outline:1px solid currentColor}
-.person{--mark:#B4DABD;--ink2:#B4DABD}.place{--mark:#C9B7D6;--ink2:#C9B7D6}.vessel{--mark:#E8D598;--ink2:#E8D598}.organization{--mark:#A9D8D5;--ink2:#A9D8D5}
+.person{--mark:#B4DABD;--ink2:#B4DABD}.pronoun,.name{--mark:#FFF;--ink2:#FFF}
+/* Pencilled: a name the clerk needs that no fitted reader has marked yet. */
+.unread{text-decoration:underline dashed #8F8F8F 1px;text-underline-offset:2px}
+mark.pronoun,mark.name{text-decoration:underline dotted #C6C6C6 1px;text-underline-offset:2px}.place{--mark:#C9B7D6;--ink2:#C9B7D6}.vessel{--mark:#E8D598;--ink2:#E8D598}.organization{--mark:#A9D8D5;--ink2:#A9D8D5}
 .key{display:inline-block;margin-right:10px;color:var(--ink2,var(--ink-header))}
 .span-detail{display:block;margin:4px 0;color:#FFF}
 .span-detail small{display:block;color:var(--ink-header)}

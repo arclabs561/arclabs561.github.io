@@ -15,7 +15,7 @@ const berthNews = {
 const routes = {
   west: {
     name: 'West channel',
-    track: 'Saltglass Reach → West buoy → Low Bell',
+    track: 'Saltglass Reach · West buoy · Low Bell',
     sounding: 'Notice 42 sends the Shearwater by the west channel.',
     underway: 'The lamps carry the Shearwater past the west bar with a fathom to spare. Low Bell answers on the landing frequency.',
     arrival: 'The mail clerk meets the Shearwater at the quay. The bags make the afternoon sorting.',
@@ -23,7 +23,7 @@ const routes = {
   },
   cut: {
     name: 'Old cut',
-    track: 'Saltglass Reach → Cut buoy → Low Bell',
+    track: 'Saltglass Reach · Cut buoy · Low Bell',
     sounding: 'Notice 42 gives no sounding for the old cut.',
     underway: 'The old cut shoals before the turn. Vale calls the soundings from the bow while you back the Shearwater off the bar and follow the lamps around it.',
     arrival: 'The Shearwater comes in after the afternoon sorting. The clerk signs for the bags and puts them aside for the morning.',
@@ -212,7 +212,18 @@ function category(label) {
   return ({PER:'person',PERSON:'person',ORG:'organization',ORGANIZATION:'organization',
     LOC:'place',LOCATION:'place',GPE:'place',VESSEL:'vessel'})[label.toUpperCase()] || label.toLowerCase();
 }
-function annotated(text,entities,compact=false,showEntry=false) {
+// A name the clerk needs but no fitted reader marked: shown pencilled (dashed underline), never
+// exported. Returns the spans with the unread name added, or the spans unchanged.
+function pencilUnread(text,spans,word,kind){
+  if(spans.some(e=>category(e.label)===kind))return spans;
+  const at=text.indexOf(word);
+  if(at<0)return spans;
+  const start=Array.from(text.slice(0,at)).length, end=start+Array.from(word).length;
+  if(spans.some(e=>e.start<end && start<e.end))return spans;
+  return [...spans,{text:word,start,end,label:'unread',unread:true}];
+}
+// pick, when given, is called with the span after a mark is chosen (the clerk's pencil).
+function annotated(text,entities,compact=false,showEntry=false,pick=null) {
   const part=el('div'); const detail=el('output',undefined,'span-detail'); const chars=Array.from(text);
   let paragraph=el('p'), cursor=0;
   part.append(paragraph);
@@ -227,17 +238,24 @@ function annotated(text,entities,compact=false,showEntry=false) {
     if(e.start<cursor || e.end>chars.length || e.end<=e.start) continue;
     plain(chars.slice(cursor,e.start).join(''));
     const type=category(e.label);
+    if(e.unread && !pick){
+      const pencilled=el('span',chars.slice(e.start,e.end).join(''),'unread');
+      pencilled.title='Unread: no fitted reader has an entry for this name';
+      pencilled.append(el('span',' (unread)','visually-hidden'));
+      paragraph.append(pencilled);cursor=e.end;continue;
+    }
     const mark=el('mark',chars.slice(e.start,e.end).join(''),type);
     const reveal=()=>{
       part.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed','false');
       mark.setAttribute('aria-pressed','true');
-      detail.textContent=compact?e.text+': '+type:e.text+': '+type+', characters ['+e.start+', '+e.end+')'+(Number.isFinite(e.score)?', model score '+e.score.toFixed(2):'');
+      detail.textContent=compact?e.text+': '+type:e.text+': '+type+', characters '+e.start+' to '+e.end+(Number.isFinite(e.score)?', model score '+e.score.toFixed(2):'');
       if(showEntry && e.source){
         const book=e.rule==='lexicon:Saltglass port registry'
           ? (type==='vessel'?'Vessel Register':'Port Gazetteer')
           : e.source;
         detail.append(el('small','Filed by '+book));
       }
+      pick?.(e);
     };
     mark.setAttribute('aria-pressed','false');mark.tabIndex=0;mark.setAttribute('role','button');mark.onclick=reveal;
     mark.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();reveal();}};
@@ -246,7 +264,7 @@ function annotated(text,entities,compact=false,showEntry=false) {
   }
   plain(chars.slice(cursor).join(''));
   const legend=el('div');
-  for(const t of new Set(entities.map(e=>category(e.label)))) legend.append(el('span',t,'key '+t));
+  for(const t of new Set(entities.map(e=>category(e.label)))) legend.append(el('span',t,'key '+t+(t==='unread'?' unread':'')));
   part.append(legend,detail);
   return part;
 }
@@ -393,6 +411,7 @@ function labelLine(list,name,value){
   list.append(el('dt',name),dd);
 }
 let amending=false, slipDraft='';
+let pencilStep=null, pencilNote='';
 function arrivalSlip(entities){
   const sheet=el('section',undefined,'ledger-sheet');
   if(amending){
@@ -411,7 +430,7 @@ function arrivalSlip(entities){
     return sheet;
   }
   const name=arrivalCopy===dispatch?'Arrivals, west berth:':'Clerk’s copy, west berth:';
-  sheet.append(el('p',name,'label'),annotated(arrivalCopy,entities,true,true));
+  sheet.append(el('p',name,'label'),annotated(arrivalCopy,pencilUnread(arrivalCopy,entities,'Shearwater','vessel'),true,true));
   return sheet;
 }
 
@@ -426,7 +445,7 @@ function registerLines(text, fitted, current){
     const result=el('span');
     if(vessels.length===0)result.textContent='No vessel detected';
     for(const vessel of vessels){
-      result.append(el('strong',vessel.text),' at characters ['+vessel.start+', '+vessel.end+')');
+      result.append(el('strong',vessel.text),' at characters '+vessel.start+' to '+vessel.end);
     }
     labelLine(lines,installed?'Register in:':'Register out:',result);
   }
@@ -795,7 +814,7 @@ function renderChart(){
   const plotting=state.position==='choose';
   const route=plotting?chartDraft:activeCourse();
   const entry=routes[route];
-  const track=entry?.track ?? (route==='return'?'Low Bell → West buoy → Saltglass Reach':'West berth · Saltglass Reach');
+  const track=entry?.track ?? (route==='return'?'Low Bell · West buoy · Saltglass Reach':'West berth · Saltglass Reach');
   $('#chart-track').textContent=track;
   $('#chart-destination').textContent=route==='home' || route==='return'?'West berth, Saltglass':'Low Bell Quay';
   $('#chart-route').textContent=plotting?'':entry?.name ?? (route==='return'?'West channel, inbound':'West berth approach');
@@ -811,7 +830,7 @@ function renderChart(){
     const reading=$('#chart-reading');
     reading.replaceChildren(annotated(text,spans,true,true));
     if(!state.filing)reading.append(el('p','The original fitted reading was not saved.','small'));
-    if(state.amendment)reading.append(el('p','Clerk’s amendment: She → Iona Vale','small'));
+    if(state.amendment)reading.append(el('p','Clerk’s amendment: “She” is Iona Vale.','small'));
   }
   paintCourseChart($('#chart-field'),route,chartFlight?.snapshot());
 }
@@ -974,17 +993,41 @@ function drawBoard(content){
     list.append(tab);
   }
   const spans=ready?read(notice.text):[];
-  desc.append(el('p','Notice '+notice.number+', Soundings Office:','label'),annotated(notice.text,spans,false,true));
+  const marking=state.notice==='amended' && ready && !state.amendment ? pencilStep : null;
+  if(!marking)pencilNote='';
+  // On notice 42 the ship stays pencilled until a fitted reader marks it. While the pencil is out,
+  // the pronoun and an unmarked signature become choosable too.
+  let shown=state.notice==='amended'?pencilUnread(notice.text,spans,'Shearwater','vessel'):spans;
+  if(marking){
+    shown=pencilUnread(notice.text,shown,'She','pronoun').map(e=>e.text==='She'?{...e,label:'pronoun',unread:false}:e);
+    if(!shown.some(e=>e.text==='Iona Vale'))shown=[...shown,{...pencilUnread(notice.text,[],'Iona Vale','person').at(-1),label:'name'}];
+  }
+  const pick=marking?e=>{
+    if(pencilStep==='pronoun'){
+      if(e.text==='She'){pencilStep='name';pencilNote='Now select the name “She” points back to.';}
+      else pencilNote='“'+e.text+'” is not a pronoun. Find the word that stands in for the witness.';
+    }else if(e.text==='Iona Vale'){
+      state.amendment=state.reader;pencilStep=null;pencilNote='';save();
+    }else pencilNote=e.text==='She'?'That is the pronoun. Now pick the name it stands for.':'“She” did not sound the berth as '+e.text+'. Who did?';
+    draw();
+    (document.querySelector('.bbs-desc mark.pronoun, .bbs-desc mark.name, .bbs-desc mark.person') ?? $('#service-commands button'))?.focus();
+  }:null;
+  desc.append(el('p','Notice '+notice.number+', Soundings Office:','label'),annotated(notice.text,shown,false,true,pick));
   if(state.notice==='amended' && ready){
     const original=spans.find(e=>e.text==='Iona Vale');
     desc.append(el('p',catalog[state.reader][0]+' reads the signature as '+(original?category(original.label):'unmarked')+'.','small'));
     if(state.amendment){
-      const pencil=el('p',undefined,'pencil');pencil.append(el('span','Clerk’s pencil: ','label'),'Iona Vale = person; She → Iona Vale');
+      const pencil=el('p',undefined,'pencil');pencil.append(el('span','Clerk’s pencil: ','label'),'Iona Vale is a person; “She” is Iona Vale.');
       desc.append(pencil);
       command('Erase Mark',()=>{state.amendment=null;save();draw();$('#service-commands button').focus();},'Erase amendment');
-    }else command('Mark Witness',()=>{state.amendment=state.reader;save();draw();$('#service-commands button').focus();},'Mark Iona Vale as person and link “She”');
+    }else if(marking){
+      command('Put Away',()=>{pencilStep=null;draw();$('#service-commands button').focus();},'Put the pencil away');
+    }else command('Mark Witness',()=>{
+      pencilStep='pronoun';pencilNote='Pencil out. Select the pronoun that stands for the witness.';draw();
+      document.querySelector('.bbs-desc mark')?.focus();
+    },'Mark the witness: select the pronoun, then the name');
   }
-  const feedback=el('p',undefined,'status');feedback.setAttribute('role','status');
+  const feedback=el('p',pencilNote,'status');feedback.setAttribute('role','status');
   const send=command('File Notice '+notice.number,()=>{
     if(state.notice==='posted'){feedback.textContent='The clerk taps the date. “They printed this yesterday. Who actually went down to the water?”';return;}
     if(!state.amendment){feedback.textContent='The clerk needs a named witness. Check the signature and the following pronoun.';return;}
@@ -1018,7 +1061,8 @@ function opensLab(id){return id==='tide' || id==='neural' && owned('neural')>0 &
 function buyBlock(id){
   const o=outfits[id];
   if(o.issued)return o.issued==='warrant'?'Issued by the clerk at Saltglass.':'Issued on the Low Bell quay.';
-  if(owned(id)>=o.max)return 'Can\u2019t carry any more.';
+  // A one-off fitted outfit is simply aboard; the receiver runs from the lab at Saltglass.
+  if(owned(id)>=o.max)return o.max>1?'Can\u2019t carry any more.':id==='neural'?'Aboard. Run it from the Reader Lab at Saltglass Reach.':'Aboard.';
   if(o.register && !state.vessels)return 'Needs the Vessel Register.';
   if(o.license && !state.licenses[o.license])return 'You need a '+licenseNames[o.license]+'.';
   if(o.price>state.credits)return 'Not enough credits.';
@@ -1113,7 +1157,7 @@ function shop(){
     return;
   }
   if(selected==='neural'){
-    preview.replaceChildren(el('p','Variable-label survey:','label'),el('p','Open the lab, set the dial to vessel and try the tide sounding without the ship roll.'));
+    preview.replaceChildren(el('p','Variable-label survey:','label'),el('p',shopPort()==='saltglass'?'Open the lab, set the dial to vessel and try the tide sounding with the Vessel Register out.':'The Reader Lab at Saltglass Reach runs the receiver. Take it home, set the dial to vessel and try the tide sounding with the Vessel Register out.'));
     specs([['Cartridge','GLiNER-small-v2'],['Weights','183 MB, int8'],['Channels','1 to 8 labels'],['Processor','Local CPU']]);
     return;
   }
@@ -1205,9 +1249,8 @@ function openShop(item){
   // Each port lists its own makers' line; an item it does not carry falls back to the first tile.
   selected=listed(item)?item:Object.keys(catalog).find(listed);benchSide=Number(selected==='vessels' && state.vessels);
   useNotice=screen==='board' && state.mission==='accepted' && state.position==='saltglass';
+  // At the mission desk the bench (Test) can also read the selected notice.
   shop();$('#outfitter').showModal();$('#tile-'+selected).focus();
-  // At the mission desk the bench opens over the store with the notice on it.
-  if(useNotice)openBench();
 }
 // The bench is its own small window stacked over the Outfitter.
 const bench=$('#bench');
@@ -1217,7 +1260,7 @@ $('#bench-done').onclick=()=>bench.close();
 bench.addEventListener('close',()=>{if($('#outfitter').open)$('#test').focus();});
 $('#shop').onclick=()=>openShop(screen==='log'?'vessels':state.reader);
 // The service window covers the port's banks, so it carries its own way to the Outfitter.
-$('#service-shop').onclick=()=>openShop(screen==='ledger'?'vessels':state.reader);
+$('#service-shop').onclick=()=>openShop(screen==='ledger' || screen==='board' && state.mission==='accepted' && !state.vessels?'vessels':state.reader);
 $('#quay-shop').onclick=()=>openShop(state.reader);
 $('#done').onclick=()=>{
   if(state.position==='saltglass' && screen==='log' && selected==='vessels' && state.vessels){
