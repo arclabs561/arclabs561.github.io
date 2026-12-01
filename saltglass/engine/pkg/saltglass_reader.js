@@ -42,6 +42,18 @@ export function extract(text, reader, vessels) {
 }
 
 /**
+ * Whether a verified table is already installed in this instance.
+ * @param {string} reader
+ * @returns {boolean}
+ */
+export function has_table(reader) {
+    const ptr0 = passStringToWasm0(reader, wasm.__wbindgen_export, wasm.__wbindgen_export2);
+    const len0 = WASM_VECTOR_LEN;
+    const ret = wasm.has_table(ptr0, len0);
+    return ret !== 0;
+}
+
+/**
  * @param {string} text
  * @param {string} reader
  * @param {boolean} vessels
@@ -115,6 +127,39 @@ export function install_table(reader, bytes) {
         }
     } finally {
         wasm.__wbindgen_add_to_stack_pointer(16);
+    }
+}
+
+/**
+ * Replace the etched hulls in this instance's vessel register. Takes a JSON array of names and
+ * returns the accepted names (deduplicated, case-insensitively, against the registered hull).
+ * @param {string} hulls_json
+ * @returns {string}
+ */
+export function set_register(hulls_json) {
+    let deferred3_0;
+    let deferred3_1;
+    try {
+        const retptr = wasm.__wbindgen_add_to_stack_pointer(-16) >>> 0;
+        const ptr0 = passStringToWasm0(hulls_json, wasm.__wbindgen_export, wasm.__wbindgen_export2);
+        const len0 = WASM_VECTOR_LEN;
+        wasm.set_register(retptr, ptr0, len0);
+        var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
+        var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
+        var r2 = getDataViewMemory0().getInt32(retptr + 4 * 2, true);
+        var r3 = getDataViewMemory0().getInt32(retptr + 4 * 3, true);
+        var ptr2 = r0;
+        var len2 = r1;
+        if (r3) {
+            ptr2 = 0; len2 = 0;
+            throw takeFromExternrefTable0(r2);
+        }
+        deferred3_0 = ptr2;
+        deferred3_1 = len2;
+        return getStringFromWasm0(ptr2, len2);
+    } finally {
+        wasm.__wbindgen_add_to_stack_pointer(16);
+        wasm.__wbindgen_export3(deferred3_0, deferred3_1, 1);
     }
 }
 function __wbg_get_imports() {
