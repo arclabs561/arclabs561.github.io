@@ -380,12 +380,6 @@ function draw(rerun=false) {
   $('#port').hidden=!docked;
   $('#low-bell-port').hidden=!atLowBell;
   $('#orbit').hidden=docked || atLowBell;
-  $('#harbor-call').textContent={
-    open:'Mail road flooded · use west berth',
-    accepted:'West berth · Kestrel awaiting dispatch',
-    loaded:'Mail aboard · Low Bell next',
-    delivered:'Low Bell · Mail received'
-  }[state.mission];
   const contact=$('#berth-contact');
   const underway=flightPositions.includes(state.position);
   contact.disabled=!docked;
@@ -416,7 +410,6 @@ function draw(rerun=false) {
     const vista=$('#lowbell-vista');
     if(!vista.hasAttribute('src'))vista.src='assets/low-bell.webp?v=art4';
     const result=routes[state.route];
-    $('#lowbell-call').textContent='Mail received · '+result.name;
     $('#quay-outcome').textContent=result.arrival;
     $('#quay-dialog-copy').textContent=result.arrival;
     $('#quay-dialog-line').textContent=result.reply;
@@ -436,11 +429,7 @@ function draw(rerun=false) {
   const formatLabel = {brat:'Download .ann',conll:'Download BIO'};
   $('#export').textContent=screen==='board'?(state.receipt?'Export receipt':'Export dispatch'):(screen==='lab' && formatLabel[experiment])||'Export log';
   if(screen==='log'){
-    const readPassage=action('Read a passage',()=>{
-      screen='lab';experiment='mentions';labResult=null;draw();$('#sample').focus();
-    });
-    readPassage.className='passage-entry';
-    landing.append(el('p',portHistory,'port-prose'),el('p',berthNews[state.mission],'port-prose'),readPassage);
+    landing.append(el('p',portHistory,'port-prose'),el('p',berthNews[state.mission],'port-prose'));
   }
   if(screen==='ledger'){
     const entities=ready?read(arrivalCopy,'pilot',state.vessels):[];
@@ -1028,6 +1017,7 @@ $('#outfitter').addEventListener('close',()=>{
 $('#berth-contact').onclick=()=>{screen='ledger';draw();focusTitle();};
 document.querySelectorAll('[data-screen]').forEach(b=>b.onclick=()=>{screen=b.dataset.screen;draw();focusTitle();});
 $('#leave').onclick=leavePort;
+$('#read-passage').onclick=()=>{screen='lab';experiment='mentions';labResult=null;draw();$('#sample').focus();};
 function exportPortLog(){
   const dispatchCopy=screen==='board' || state.position==='low-bell';
   if(!dispatchCopy){
