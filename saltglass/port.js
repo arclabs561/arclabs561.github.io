@@ -9,8 +9,8 @@ const portHistory = 'At low water, the mail road runs straight across the salt. 
 const berthNews = {
   open: 'The tide table gives the mail cart until noon. A passenger walked in at eleven and is drying his socks on the radio. The clerk has put the dispatch on the board.',
   accepted: 'Captain Vale has the Shearwater facing out. The clerk has laid both notices on the counter with an ink bottle on each corner. The passenger has drawn a wet line across yesterday’s table with one finger.',
-  loaded: 'The mail is aboard the Shearwater. Captain Vale has left the corrected sounding on the bridge. She recommends the west channel. No one has sounded the old cut this morning.',
-  delivered: 'A wire from Low Bell hangs from the nail where the tide table used to be: “Mail received. One pair of socks left on your radio. Kindly send by next packet.”'
+  loaded: 'The mail is aboard the Shearwater. Captain Vale is on the bridge with the corrected sounding and wants the west channel. Nobody has sounded the old cut this morning, and she would like to keep it that way. The passenger has gone aboard for the return in his stockinged feet.',
+  delivered: 'A wire from Low Bell hangs from the nail where the tide table used to be: “mail received. one pair socks left on your radio. kindly send by next packet. low bell”'
 };
 const routes = {
   west: {
@@ -25,7 +25,7 @@ const routes = {
     name: 'Old cut',
     track: 'Saltglass Reach → Cut buoy → Low Bell',
     sounding: 'Notice 42 gives no sounding for the old cut.',
-    underway: 'The old cut shoals before the turn. Vale backs into the channel and follows the lamps around the bar.',
+    underway: 'The old cut shoals before the turn. Vale calls the soundings from the bow while you back the Shearwater off the bar and follow the lamps around it.',
     arrival: 'The Shearwater comes in after the afternoon sorting. The clerk signs for the bags and puts them aside for the morning.',
     reply: '“The mail cart’s gone. I’ll keep your bags dry and put them on the first run tomorrow.”'
   }
@@ -35,27 +35,27 @@ const flightPositions=['approach','crossing','returning'];
 // path is in the Anno repository and is linked from the outfit's bench window.
 function anno(name,doc){return {name,doc:'https://github.com/arclabs561/anno/'+(doc.endsWith('/')?'tree':'blob')+'/main/'+doc.replace(/\/$/,'')};}
 const catalog = {
-  vessels: ['Vessel Register', 0, 'A stack of etched salt-glass discs on a steel axle, one disc for every hull licensed at Low Bell. Seat it in the reader and the clerk can enter the Shearwater as a vessel on an incoming slip. A visiting ship waits until someone etches a disc for her.', anno('LexiconNER','docs/BACKENDS.md')],
-  neural: ['Survey Receiver', 1, 'A frosted crystal dish ground at the Glinnery for survey crews working ports that never filed a register. The operator sets the kinds of names to listen for; nobody tells the dish which names to expect. The first sounding brings the GLiNER-small-v2 cartridge aboard. Crews call it expensive. They are right.', anno('GLiNER-small via GLiNER.js','docs/BACKENDS.md')],
-  tide: ['Tide Comparator', 2, 'Two reels run the same wire past one read head. Where the readings part company the deck splits the tape, leaving the clerk two entries to settle by hand. Both reels can agree on a bad reading.', anno('Reader agreement (EnsembleNER)','docs/BACKENDS.md')],
-  pilot: ['Harbor Pilot', 3, 'A sighting arm over a salt-glass arc, standard on the Low Bell packets. The pilot checks the port index before taking a reading from the context drum. It settles a familiar signature even when the rest of the wire is garbled.', anno('StackedNER','docs/BACKENDS.md')],
-  crf: ['Context Drum', 4, 'An early context lens of ribbed salt-glass rings, ground to a set of hand-cut rules. A word on either side of a signature can change the reading, which is why clerks keep the whole sentence on file.', anno('CrfNER','docs/BACKENDS.md')],
-  registry: ['Port Gazetteer', 5, 'A fan of salt-glass plates, one for every name on the port list. Captain Vale was issued a second plate under her surname after the packet office tired of sending her mail back unsigned.', anno('LexiconNER registry','docs/BACKENDS.md')],
-  heuristic: ['Wire Sorter', 6, 'Three glass terminals and a fistful of cable. This cheap mail-room set takes its bearings from capitals and nearby words, and gives a fair account of a typed wire. The relay at Low Bell sends everything in lower case.', anno('HeuristicNER','docs/BACKENDS.md')],
+  vessels: ['Vessel Register', 0, 'A stack of etched salt-glass discs on a steel axle, one disc for every hull on the Brackwater books. Seat it in the reader and the clerk can enter the Shearwater as a vessel on an incoming slip. A visiting ship waits until someone etches a disc for her.', anno('LexiconNER','docs/BACKENDS.md')],
+  neural: ['Survey Receiver', 1, 'A frosted crystal dish ground at the Glinnery for survey crews working ports that never filed a register. The operator sets the kinds of names to listen for; nobody tells the dish which names to expect. The first sounding brings the Glinnery’s small No. 2 lens aboard. Crews call it expensive. They are right.', anno('GLiNER-small via GLiNER.js','docs/BACKENDS.md')],
+  tide: ['Tide Comparator', 2, 'One reel of wire, two read heads. Where the heads part company the deck splits the tape and leaves the clerk two entries to settle by hand. Both heads can agree on a bad reading.', anno('Reader agreement (EnsembleNER)','docs/BACKENDS.md')],
+  pilot: ['Harbor Pilot', 3, 'A chrome sighting arm over a teal-enamelled arc, standard on the Low Bell packets. The pilot checks the gazetteer before taking a reading from the context drum. It settles a familiar signature even when the rest of the wire is garbled.', anno('StackedNER','docs/BACKENDS.md')],
+  crf: ['Context Drum', 4, 'An early context lens: porcelain rings in a black enamel drum, each ring cut to a hand-written rule. A word on either side of a signature can change the reading, which is why clerks keep the whole sentence on file.', anno('CrfNER','docs/BACKENDS.md')],
+  registry: ['Port Gazetteer', 5, 'A fan of salt-glass plates, one for every name in the gazetteer. Captain Vale was issued a second plate under her surname after the packet office tired of sending her mail back unsigned.', anno('LexiconNER registry','docs/BACKENDS.md')],
+  heuristic: ['Wire Sorter', 6, 'Three enamelled terminals and a fistful of cable. This cheap mail-room set takes its bearings from capitals and nearby words, and gives a fair account of a typed wire. The relay at Low Bell sends everything in lower case.', anno('HeuristicNER','docs/BACKENDS.md')],
   patterns: ['Mail Shutter', 7, 'An iris of smoked salt glass in an armored housing. The mail office uses it to pick dates and addresses out of incoming wires, and closes the blades over them when the clerk copies a wire for the public board.', anno('RegexNER + PII redaction','crates/anno/src/pii.rs')],
-  officer: ['Watch Officer', 8, 'A glass stylus on a hinged arm that draws a pencil line from “she” back to the name it means, working from the page alone. It is right more often than a tired clerk and wrong more often than a careful one.', anno('MentionRankingCoref + uncertain reference','crates/anno/src/discourse/uncertain_reference.rs')],
-  etcher: ['Etching Pen', 9, 'Cuts a new disc for the vessel register from a name you have seen with your own eyes. The register then reads that hull on every slip that follows. Etch carefully; the glass does not forgive.', anno('Lexicon insert','docs/BACKENDS.md')],
+  officer: ['Watch Officer', 8, 'An amber-tipped stylus on a teal-enamelled arm that draws a pencil line from “she” back to the name it means, working from the page alone. It is right more often than a tired clerk and wrong more often than a careful one.', anno('MentionRankingCoref + uncertain reference','crates/anno/src/discourse/uncertain_reference.rs')],
+  etcher: ['Etching Pen', 9, 'Cuts a new disc for the Vessel Register from a name you have seen with your own eyes. The register then reads that hull on every slip that follows. Etch carefully; the glass does not forgive.', anno('Lexicon insert','docs/BACKENDS.md')],
   namesake: ['Namesake Desk', 10, 'A card index for people who share a name with a place, a ship or each other. The desk keeps Fox Cut the channel apart from Mara Fox the signer, which saves the mail office a great deal of apology.', anno('Coalescing and entity linking','crates/anno/src/coalesce/')],
   plotter: ['Chart Plotter', 11, 'A backlit glass plate etched with the coast. Besides the buoys, it draws a fine line between names that belong together: this captain, that packet, the port she sails for.', anno('Relation extraction','crates/anno/src/backends/inference/relation_extraction.rs')],
   tideclock: ['Tide Clock', 12, 'A marine chronometer with a curved tide hand. It reads every date and hour in a wire and sets them against the tide table. Packet captains set their excuses by it.', anno('RegexNER dates and times','docs/BACKENDS.md')],
   foglamp: ['Fog Lamp', 13, 'A stepped lens of amber glass in a teal-enamelled housing. Low Bell builds them for the relay wires, which arrive in lower case and fog alike; the lamp finds a name whether or not anyone bothered with the capitals.', anno('Case-insensitive LexiconNER','docs/BACKENDS.md')],
   sounding: ['Sounding Line', 14, 'Enamelled winch, steel line, glass plummet. Drop it beside any reading and it tells you how deep the clerk’s own record goes, and how far your instruments fell short of it.', anno('Evaluation against a reference','crates/anno-eval/')],
   mast: ['Signal Mast', 15, 'A lattice mast that hears the Low Bell operator from the west bar. It matches a name on one port’s wire to the same person on the other’s, so Captain Vale is not two captains. The operator still answers in lower case.', anno('Cross-document identity','crates/anno/src/coalesce/')],
-  mailhold: ['Mail Hold', 16, 'Racks of sealed canisters, four tons each. More bags means more slips read on a single crossing. The packet office pays by the bag and has never asked about the socks.', anno('Batch reading','docs/BACKENDS.md')],
+  mailhold: ['Mail Hold', 16, 'Racks of sealed canisters with room for four more tons of mail. More bags means more slips read on a single crossing. The packet office pays by the bag and has never asked about the socks.', anno('Batch reading','docs/BACKENDS.md')],
   ballast: ['Brine Ballast', 17, 'A teal-enamelled tank of salt-pan brine behind a long sight glass. It steadies the readings: an instrument that is sure of everything learns to say how sure. The brine turns pink in the sun.', anno('Calibration and thresholds','crates/anno-eval/src/eval/threshold_analysis.rs')],
-  spares: ['Spare Lenses', 18, 'Six lens blanks in a slate case, ground at the Glinnery. Keep one aboard and the survey receiver re-seats from your own stores instead of sending to Lantern Shoal for another.', anno('Cached model weights','docs/BACKENDS.md')],
+  spares: ['Spare Lenses', 18, 'A lens blank in a slate case, ground at the Glinnery. Keep one aboard and the survey receiver re-seats from your own stores instead of sending to Lantern Shoal for another.', anno('Cached model weights','docs/BACKENDS.md')],
   plating: ['Press Plates', 19, 'Curved chrome plates from the Low Bell press, one for each edition of a notice. Lay two side by side and the names that came and went between printings stand out at once.', anno('Publication edition comparison','crates/anno/src/publication.rs')],
-  warrant: ['Registry Warrant', 20, 'A laminated card from the Soundings Office under a red seal. It lets the bearer etch new hulls into a vessel register. The clerk issues one to any pilot whose filings hold up, and takes it back from any pilot whose do not.', anno('Lexicon insert (LexiconNER)','docs/BACKENDS.md')],
+  warrant: ['Registry Warrant', 20, 'A laminated card from the Soundings Office under a red seal. It lets the bearer etch new hulls into a Vessel Register. The clerk issues one to any pilot whose filings hold up, and takes it back from any pilot whose do not.', anno('Lexicon insert (LexiconNER)','docs/BACKENDS.md')],
   survey: ['Survey License', 21, 'A card of frosted crystal from the Glinnery, issued on the Low Bell quay. It admits the bearer to the lens works\u2019 catalog. The Glinnery does not sell lenses to strangers; it sells them to licensed strangers.', anno('GLiNER zero-shot readers','docs/BACKENDS.md')]
 };
 // Trade terms. Each maker sells its line at one port, so each port's Outfitter carries only
@@ -99,16 +99,16 @@ for(const [prefix,atlas] of [['atlas',ATLAS],['preview',PREVIEWS]]){
 }
 const benchCards = {
   pilot: ['Bridge crossfeed','Raw CRF','Crossfeed','Iona Vale at Low Bell. Mail iona@example.org.'],
-  crf: ['Context drum','Landing log','Sounding','Iona Vale painted a white mark on the step for visitors.','🌙 Iona Vale sounded the west berth.'],
+  crf: ['Context drum','Landing log','Sounding','Iona Vale chalked a mark on the step for visitors.','🌙 Iona Vale sounded the west berth.'],
   registry: ['Alias index','Full signature','Surname only','Iona Vale reached Low Bell.','Vale reached Low Bell.'],
-  heuristic: ['Wire receiver','Typescript','Carbon copy','Dr. Alice Smith arrived in Paris.','dr. alice smith arrived in paris.'],
+  heuristic: ['Wire receiver','Typescript','Low Bell relay','Dr. Oren Quill arrived at Saltglass Reach.','dr. oren quill arrived at saltglass reach.'],
   patterns: ['Mail shutter','Incoming wire','Public copy','Send the May 12, 2026 sounding to iona@example.org.'],
   vessels: ['West berth slip','Register out','Register in',dispatch]
 };
 // What each outfit without a working bench yet will check, in one plain sentence.
 const benchChecks = {
   officer:'Checks which name each “she” or “he” points back to, and marks the ones it cannot settle.',
-  etcher:'Adds a hull you name to the vessel register, so the next slip reads her as a vessel.',
+  etcher:'Adds a hull you name to the Vessel Register, so the next slip reads her as a vessel.',
   namesake:'Checks whether two mentions of one name are the same person, place or ship.',
   plotter:'Draws the relations between the names on a slip: who sails for whom, and to which port.',
   tideclock:'Picks out every date and hour on a slip.',
@@ -117,7 +117,7 @@ const benchChecks = {
   mast:'Matches a name on one port’s wire to the same person on the other’s.',
   mailhold:'Reads a whole bag of slips in one pass.',
   ballast:'Shows how sure the reader is of each name, and where to set the cutoff.',
-  spares:'Keeps the survey cartridge in your own stores, so it loads without another download.',
+  spares:'Keeps the survey cartridge in your own stores, so it loads without another trip to Lantern Shoal.',
   plating:'Lays two editions of a notice side by side and lists the names that came and went.'
 };
 let benchSide=0, useNotice=false;
@@ -157,7 +157,7 @@ let experiment = 'mentions';
 let surveyCutoff=0.5;
 let surveyLabels='person, vessel, location, organization';
 const notices = {
-  posted: {number:'41', text:'14 May 2026 · Tide office forecast for 15 May. Mail road passable until noon. Hold the Shearwater at Saltglass Reach for the Low Bell carts.'},
+  posted: {number:'41', text:'14 May 2026 · Soundings Office forecast for 15 May. Mail road passable until noon. Hold the Shearwater at Saltglass Reach for the Low Bell carts.'},
   amended: {number:'42', text:'15 May 2026 · 11:00. 🌙 Iona Vale sounded the west berth. She found two feet of water over the mail road. Load the bags here and send the Shearwater to Low Bell by the west channel.'}
 };
 const experiments = {
@@ -166,27 +166,35 @@ const experiments = {
   mentions:['Mentions', log],
   compare:['Compare readers', '🌙 Iona Vale reached Low Bell. Contact iona@example.org on May 12, 2026.'],
   links:['Linked mentions', 'Iona Vale sailed to Low Bell. Iona Vale returned to Saltglass Reach.'],
-  relations:['Relation candidates', 'Iona Vale founded Brackwater Packet Company.'],
+  relations:['Relation candidates', 'Iona Vale works for the Brackwater Packet Company. The company keeps its office in Low Bell.'],
   brat:['Standoff manifest (.ann)', '🌙 Iona Vale reached Low Bell.'],
   conll:['Token manifest (BIO)', 'Iona Vale reached Low Bell.'],
-  redact:['Redact contacts', 'Reach the fictional harbor clerk at iona@example.org.']
+  redact:['Redact contacts', 'Wire the Soundings Office clerk, Mara Fox, at mara@soundings.example, or Captain Vale at iona@brackwater.example.']
 };
 // Outfits counted in state.gear: everything but the reader slot, the socket and the tide bench.
 function stocked(id){return !['vessels','tide',...readers].includes(id);}
 // Filing notice 42 and landing the mail at Low Bell each pay once and grant a license. Checked on
 // every save, so whichever code moves the mission along, the purse follows.
 function settle(){
+  const paid=[];
   if(state.filing?.notice==='42'){
     state.licenses.warrant=true;
-    if(!state.paid.notice){state.paid.notice=true;state.credits+=PAYOUTS.notice;}
+    if(!state.paid.notice){state.paid.notice=true;state.credits+=PAYOUTS.notice;paid.push('Notice 42 filed · +'+credits(PAYOUTS.notice)+' · Registry Warrant');}
   }
   if(state.mission==='delivered'){
     state.licenses.survey=true;
-    if(!state.paid.mail){state.paid.mail=true;state.credits+=PAYOUTS.mail;}
+    if(!state.paid.mail){state.paid.mail=true;state.credits+=PAYOUTS.mail;paid.push('Mail landed at Low Bell · +'+credits(PAYOUTS.mail)+' · Survey License');}
   }
+  return paid;
+}
+// One dated ledger line for assistive technology whenever the purse or the licenses change.
+function ledgerNews(line){
+  const news=document.getElementById('purse-news');
+  if(news)news.textContent='15 May · '+line+'. Credits: '+credits(state.credits)+'.';
 }
 function save() {
-  settle();
+  const paid=settle();
+  if(paid.length)ledgerNews(paid.join('. '));
   const {sample,...progress}=state;
   try { localStorage.setItem(key,JSON.stringify(progress)); } catch {}
 }
@@ -411,7 +419,7 @@ function registerLines(text, fitted, current){
   const lines=el('dl',undefined,'label-lines');
   lines.id='register-comparison';
   const hull=current.find(row=>category(row.label)==='vessel');
-  labelLine(lines,'Hull register:',hull?hull.text+', registered vessel':(arrivalCopy===dispatch?'Shearwater, no hull entry':'No hull entry'));
+  labelLine(lines,'Vessel Register:',hull?hull.text+', registered vessel':(arrivalCopy===dispatch?'Shearwater, not on the register':'Not on the register'));
   for(const installed of [false,true]){
     const reading=installed===fitted?current:read(text,'pilot',installed);
     const vessels=reading.filter(row=>category(row.label)==='vessel');
@@ -484,17 +492,18 @@ function draw(rerun=false) {
   $('#target-contact').hidden=!underway;
   contact.setAttribute('aria-label',docked?'No Target, open the west berth ledger':'No Target');
   // One line: the reader, then the register when it is aboard.
-  $('#ship-reader').textContent=catalog[state.reader][0]+(state.vessels?' - Register':'');
-  const circuits=[['#reader-line',ready,'Reader online','Reader offline'],['#register-line',state.vessels,'Hull roll fitted','Hull roll out']];
+  $('#ship-reader').textContent=catalog[state.reader][0]+(state.vessels?' · Register':'');
+  const circuits=[['#reader-line',ready,'Reader online','Reader offline'],['#register-line',state.vessels,'Register fitted','Register out']];
   for(const [id,active,on,off] of circuits){
     const line=$(id);line.dataset.active=String(active);line.textContent=active?on:off;line.title=line.textContent;
   }
   $('#port-fix').textContent={
     saltglass:'West berth',approach:'Saltglass approach',choose:'Bound for Low Bell',
-    crossing:routes[state.route]?.name,'low-bell':'Low Bell quay',returning:'Bound for Saltglass'
+    crossing:routes[state.route]?.name,'low-bell':'Low Bell Quay',returning:'Bound for Saltglass'
   }[state.position];
   $('#ship-cargo').textContent=state.mission==='loaded'?'Low Bell mail':'Empty';
   $('#ship-free').textContent=tons(freeSpace());
+  $('#ship-credits').textContent=credits(state.credits).replace(/ cr$/,'');
   const held=Object.keys(licenseNames).filter(id=>state.licenses[id]);
   $('#license-line').hidden=!held.length;
   // Terse like the rest of the rail: the full name alone, the short names together.
@@ -541,7 +550,7 @@ function draw(rerun=false) {
     content.append(arrivalSlip(entities));
     if(!amending){
       if(ready)content.append(registerLines(arrivalCopy,state.vessels,entities),watchLedger());
-      else content.append(el('p','Hull register: '+(readerFailed?'reader unavailable.':'reader starting.'),'small'));
+      else content.append(el('p','Vessel Register: '+(readerFailed?'reader unavailable.':'reader starting.'),'small'));
       const amend=command('Amend Slip',()=>{amending=true;slipDraft=arrivalCopy;draw();$('#arrival-copy').focus();});
       amend.id='amend-slip';amend.disabled=!ready;
       const compare=command('Compare',()=>{
@@ -719,7 +728,7 @@ function drawFlight(){
       $('#quay-reply').showModal();
     };
     const touch=matchMedia('(pointer: coarse)').matches;
-    const departure=returning?'Low Bell quay':'the west berth';
+    const departure=returning?'Low Bell Quay':'the west berth';
     const keys=touch?'':approach?' Press B to berth, C for the chart, H for the helm keys.':' Press C for the chart, H for the helm keys.';
     const launchCall='Launching from '+departure+'.'+keys;
     const launched=state.flight?0:performance.now();
@@ -788,7 +797,7 @@ function renderChart(){
   const entry=routes[route];
   const track=entry?.track ?? (route==='return'?'Low Bell → West buoy → Saltglass Reach':'West berth · Saltglass Reach');
   $('#chart-track').textContent=track;
-  $('#chart-destination').textContent=route==='home' || route==='return'?'West berth, Saltglass':'Low Bell quay';
+  $('#chart-destination').textContent=route==='home' || route==='return'?'West berth, Saltglass':'Low Bell Quay';
   $('#chart-route').textContent=plotting?'':entry?.name ?? (route==='return'?'West channel, inbound':'West berth approach');
   $('#chart-sounding').textContent=entry?.sounding ?? (route==='return'?'Return by the marked west buoy.':'Brake between the blue markers to land.');
   $('#chart-choices').hidden=!plotting;
@@ -924,7 +933,8 @@ function drawBoard(content){
   const focusRow=()=>document.querySelector('.bbs-list [aria-pressed=true]')?.focus();
   if(state.mission!=='accepted')list.append(el('p',mission,'row selected'));
   if(state.mission==='open'){
-    desc.append(el('p','Take the outward mail to Low Bell. Check the latest berth sounding before the bags go aboard: the clerk needs a named witness and the ship on the notice.'));
+    desc.append(el('p','Captain Vale needs a pilot who can read a notice. Take the outward mail to Low Bell; the packet office pays '+credits(PAYOUTS.mail).replace(/ cr$/,' credits')+' at the quay. Before the bags go aboard, the clerk needs the latest sounding with a named witness and the ship on it.'),
+      el('p','Payment is '+credits(PAYOUTS.notice).replace(/ cr$/,' credits')+' for a clean filing and '+credits(PAYOUTS.mail).replace(/ cr$/,' credits')+' on delivery.'));
     command('Accept',()=>{state.mission='accepted';save();draw();focusRow();},'Accept dispatch');
     return;
   }
@@ -940,6 +950,10 @@ function drawBoard(content){
     labelLine(receipt,'Vessel:','Shearwater to Low Bell');
     if(state.route)labelLine(receipt,'Route:',routes[state.route].name+'. '+routes[state.route].arrival);
     else labelLine(receipt,'Signed:','Mail transferred at the west berth. Signed for by Iona Vale.');
+    const paid=[state.paid.notice && credits(PAYOUTS.notice)+' for notice 42',state.paid.mail && credits(PAYOUTS.mail)+' at the Low Bell quay'].filter(Boolean);
+    if(paid.length)labelLine(receipt,'Paid:',paid.join('; '));
+    const held=Object.keys(licenseNames).filter(id=>state.licenses[id]).map(id=>licenseNames[id]);
+    if(held.length)labelLine(receipt,'Licenses:',held.join(', '));
     desc.append(receipt);
     if(state.receipt)desc.append(el('p',state.filing?'The clerk verified Iona Vale as the departure witness.':'The original fitted reading was not saved.','small'));
     else command('Replay',()=>{
@@ -974,7 +988,7 @@ function drawBoard(content){
   const send=command('File Notice '+notice.number,()=>{
     if(state.notice==='posted'){feedback.textContent='The clerk taps the date. “They printed this yesterday. Who actually went down to the water?”';return;}
     if(!state.amendment){feedback.textContent='The clerk needs a named witness. Check the signature and the following pronoun.';return;}
-    if(!spans.some(e=>category(e.label)==='vessel')){feedback.textContent=state.vessels?'Ship unverified. Fit Harbor Pilot or Port Gazetteer to read the hull register.':'Ship unverified. Fit the Vessel Register in the Outfitter to read the addressee.';return;}
+    if(!spans.some(e=>category(e.label)==='vessel')){feedback.textContent=state.vessels?'Ship unverified. Fit Harbor Pilot or Port Gazetteer to read the Vessel Register.':'Ship unverified. Fit the Vessel Register in the Outfitter to read the ship on the notice.';return;}
     state.filing={notice:notice.number,text:notice.text,reader:state.reader,vessel_register:state.vessels,entities:spans,amendment:clerkRecord(),evidence_status:'filed'};
     state.mission='loaded';save();
     screen='log';draw();$('#mail-reply').showModal();
@@ -1029,6 +1043,7 @@ function shop(){
   if(!listed(selected))selected=Object.keys(catalog).find(listed);
   // The label stays "Done" so the store buttons never move; from the ledger it returns there.
   $('#done').title=(screen==='ledger' || (screen==='log' && selected==='vessels' && state.vessels))?'Return to the port ledger':'';
+  $('#out-title').textContent=shopPort()==='low-bell'?'Low Bell Outfitter':'Saltglass Reach Outfitter';
   $('#bay-reader').textContent=catalog[state.reader][0];
   $('#bay-roll').textContent=state.vessels?'Vessel Register':'Empty';
   $('#bay-free').textContent=tons(freeSpace());
@@ -1062,7 +1077,7 @@ function shop(){
   const inBay=readers.includes(selected);
   const requires=({
     vessels:'the auxiliary socket.',neural:'Survey License.',
-    tide:'941 KiB of trained CRF and HMM tables from the Anno release.',etcher:'Vessel Register, Registry Warrant.',spares:'Survey License.'})[selected] ?? (inBay?'the reader bay.':'');
+    tide:'two tide tapes from the Anno archive (941 KiB).',etcher:'Vessel Register, Registry Warrant.',spares:'Survey License.'})[selected] ?? (inBay?'the reader bay.':'');
   $('#requires').textContent=requires?'Requires: '+requires:'';
   $('#requires').hidden=!requires;
   sprite($('#large-icon'),index,PREVIEWS);
@@ -1141,7 +1156,7 @@ function shop(){
   else preview.append(annotated(text,rows,selected==='vessels'));
   if(selected==='vessels'){
     const hull=rows.find(row=>category(row.label)==='vessel');
-    specs([['Ship socket',state.vessels?'Register fitted':'Empty'],['Bench roll',benchSide?'Inserted':'Withdrawn'],['Hull return',hull?hull.text+', vessel':'No match']]);
+    specs([['Ship socket',state.vessels?'Register fitted':'Empty'],['Register',benchSide?'Inserted':'Withdrawn'],['Hull return',hull?hull.text+', vessel':'No match']]);
     return;
   }
   const count=shutter?'Public copy':rows.length+' '+(rows.length===1?'mention':'mentions');
@@ -1168,6 +1183,7 @@ function trade(sign){
   const n=owned(selected)+sign;
   if(n)state.gear[selected]=n;else delete state.gear[selected];
   state.credits-=sign*o.price;
+  ledgerNews((sign>0?'Bought ':'Sold ')+catalog[selected][0]+(o.price?' · '+(sign>0?'−':'+')+credits(o.price):''));
   save();shop();draw();
   const button=sign>0?$('#fit'):$('#remove');
   (button.disabled?$('#tile-'+selected) ?? $('#done'):button).focus();

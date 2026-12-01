@@ -15,7 +15,7 @@
 <section id="low-bell-port" aria-labelledby="lowbell-heading" hidden>
   <img class="vista" id="lowbell-vista" width="612" height="285" alt="A stone quay in teal water under a copper evening sky, a squat lamp tower with an amber dome and two thin relay masts.">
   <div class="console metal">
-    <h1 class="port-title" id="lowbell-heading" tabindex="-1">Low Bell quay</h1>
+    <h1 class="port-title" id="lowbell-heading" tabindex="-1">Low Bell Quay</h1>
     <nav class="bank" aria-label="Quay services"><button id="quay-receipt">Quay Receipt</button></nav>
     <nav class="bank" aria-label="Ship services"><button id="quay-shop">Outfitter</button><button id="quay-export">Export Receipt</button><button id="quay-leave" class="last-slot" aria-label="Leave for Saltglass">Leave</button></nav>
     <article>
@@ -45,7 +45,7 @@
 </section>
 <aside id="ship-rail" aria-label="Ship instruments" class="metal">
 <div class="scope" aria-hidden="true"><canvas id="radar"></canvas></div>
-<div class="rail-lines" aria-label="Ship circuits"><span id="reader-line">Reader</span><span id="register-line">Hull roll</span><span id="velocity-line">Speed</span></div>
+<div class="rail-lines" aria-label="Ship circuits"><span id="reader-line">Reader</span><span id="register-line">Vessel Register</span><span id="velocity-line">Speed</span></div>
 <dl>
   <div><dt>Harbor Navigation</dt><dd id="port-fix">West berth</dd></div>
   <div><dt id="contact-label" class="visually-hidden">Target</dt><dd>
@@ -53,14 +53,15 @@
     <div id="target-contact" hidden><span id="target-name"></span><span id="target-class"></span><canvas class="target-glass" id="target-hologram" aria-hidden="true"></canvas><span class="target-foot"><span><span class="target-key">Range:</span> <span id="target-range"></span></span><span id="target-owner"></span></span></div>
   </dd></div>
   <div class="one-line"><dt class="visually-hidden">Fitted reader</dt><dd id="ship-reader"></dd></div>
-  <div class="cargo"><dt>Cargo:</dt><dd id="ship-cargo">Empty</dd><dd class="rail-pair"><span class="rail-key">Free:</span> <span id="ship-free">12 tons</span></dd><dd class="rail-pair" id="license-line" hidden><span class="rail-key">Licenses:</span> <span id="ship-licenses"></span></dd></div>
+  <div class="cargo"><dt>Cargo:</dt><dd id="ship-cargo">Empty</dd><dd class="rail-pair"><span class="rail-key">Free:</span> <span id="ship-free">12 tons</span></dd><dd class="rail-pair" id="license-line" hidden><span class="rail-key">Licenses:</span> <span id="ship-licenses"></span></dd><dd class="rail-pair"><span class="rail-key">Credits:</span> <span id="ship-credits"></span></dd></div>
 </dl>
 <div class="housing"><a class="maker-plate" href="https://github.com/arclabs561/anno" title="The Anno recognition library that reads every passage here">Readers by<b>Anno</b></a></div>
 </aside>
 <p id="signal" class="visually-hidden" role="status">Starting Anno reader…</p>
+<p id="purse-news" class="visually-hidden" role="status" aria-live="polite"></p>
 </main>
 <dialog id="service" class="metal window" aria-labelledby="service-title">
-  <div class="window-strip"><h2 id="service-title" tabindex="-1">Port Ledger</h2><span class="strip-date">May 15th, 2026</span></div>
+  <div class="window-strip"><h2 id="service-title" tabindex="-1">Port Ledger</h2><span class="strip-date">15 May 2026</span></div>
   <div id="content" class="well"></div>
   <div class="actions"><button id="service-shop">Outfitter</button><span id="service-commands"></span><button id="export">Export Log</button><button id="landing-tab">Done</button></div>
 </dialog>
@@ -125,12 +126,13 @@
   <div class="bench-well"><div id="preview"></div><div id="equipment"></div></div>
   <div class="actions"><button id="bench-done">Done</button></div>
 </dialog>
-<dialog id="mail-reply" class="metal" aria-label="Reply from the west berth"><div class="reply-copy"><p>You find Captain Vale on the step of the mail shed, wringing the water out of a signal flag. She takes the sounding and reads it twice.</p><p>“Two feet over the road at eleven? The cart horse is going to want a boat of his own. All right, give us the bags.”</p><p>She folds the slip into her tide book. By the time you reach the Shearwater, the mail bags are lashed down for Low Bell.</p></div><form method="dialog" class="actions"><button>Okay</button></form></dialog>
+<dialog id="mail-reply" class="metal" aria-label="Reply from the west berth"><div class="reply-copy"><p>You find Captain Vale on the step of the mail shed, wringing the water out of a signal flag. She reads the clerk’s copy twice, checking that her name is spelled right this time.</p><p>“Two feet over the road, and the new tables still swear it’s dry till noon. The cart horse is going to want a boat of his own. Give us the bags.”</p><p>The clerk counts out 1,200 credits for a clean filing and slides a red-sealed card across the counter: a Registry Warrant, in your name. By the time you reach the Shearwater, the mail bags are lashed down for Low Bell.</p></div><form method="dialog" class="actions"><button>Okay</button></form></dialog>
 <dialog id="quay-reply" class="metal" aria-labelledby="quay-title">
   <div class="reply-copy">
     <h2 id="quay-title" class="visually-hidden">The Low Bell mail desk</h2>
     <p id="quay-dialog-copy"></p>
     <p id="quay-dialog-line"></p>
+    <p>“Here’s 2,500 credits for the packet office’s trouble. And this came for you from the Glinnery: a survey card. They only sell to pilots the mail desk will vouch for.”</p>
   </div>
   <form method="dialog" class="actions"><button>Okay</button></form>
 </dialog>
