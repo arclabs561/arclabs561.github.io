@@ -66,7 +66,7 @@ const benchCards = {
   registry: ['Alias index','Full signature','Surname only','Iona Vale reached Low Bell.','Vale reached Low Bell.'],
   heuristic: ['Wire receiver','Typescript','Carbon copy','Dr. Alice Smith arrived in Paris.','dr. alice smith arrived in paris.'],
   patterns: ['Mail shutter','Incoming wire','Public copy','Send the May 12, 2026 sounding to iona@example.org.'],
-  vessels: ['West berth · Harbor pilot','Register out','Register in',dispatch]
+  vessels: ['West berth slip','Register out','Register in',dispatch]
 };
 let benchSide=0, useNotice=false;
 let readerFailed=false;
@@ -927,47 +927,47 @@ function shop(){
     }
     inv.append(tile);
   }
+  // Nova's grid always shows its 4×5 cells; the unused ones stay empty.
+  for(let i=Object.keys(catalog).length;i<20;i++){const cell=el('span',undefined,'tile vacant');cell.setAttribute('aria-hidden','true');inv.append(cell);}
   const [name,index,desc]=catalog[selected];$('#item-name').textContent=name;$('#description').textContent=desc;
+  // Nova's description well is prose, then a requirement line after a blank line.
+  $('#requires').textContent='Requires: '+({
+    vessels:'the auxiliary socket.',neural:'a 183 MB cartridge download (GLiNER-small-v2, int8) and the local processor.',
+    tide:'941 KiB of trained CRF and HMM tables from the Anno release.'})[selected] ?? 'the reader bay.';
   sprite($('#large-icon'),index,PREVIEWS);
   priceBlock();
-  $('#equipment').textContent=isFitted(selected)?'Fitted':'Available';
   $('#fit').disabled=!ready||isFitted(selected);$('#remove').disabled=!ready||selected!=='vessels'||!state.vessels;
-  $('#fit').textContent=['neural','tide'].includes(selected)?'Open bench':'Fit';
+  $('#fit').textContent=['neural','tide'].includes(selected)?'Open Lab':'Fit';
+  $('#bench-title').textContent='Bench: '+name;
   const status=$('#outfit-status');
   status.textContent=!ready?(readerFailed?'Reader offline.':'Reader starting.')
     : isFitted(selected)?'Already fitted.'
-    : selected==='vessels'?'Socket empty. Fit the register to read registered hulls.':'';
+    : selected==='vessels'?'Socket empty.':'';
   status.hidden=!status.textContent;
-  if(selected==='tide'){
-    $('#preview').replaceChildren(el('strong','West berth · dispatch carbon','bench-label'),el('p','Fox Cut is a channel. Mara Fox signed the receipt. Pull both tapes to see how the heads mark the two names.'));
-    const plate=el('dl',undefined,'spec-plate');
-    for(const [name,value] of [['Left head','CRF'],['Right head','HMM'],['Reels','941 KiB'],['Training','WikiANN · English']])
-      plate.append(el('dt',name),el('dd',value));
+  const specs=rows=>{
+    const plate=el('dl',undefined,'label-lines');
+    for(const [label,value] of rows)labelLine(plate,label+':',value);
     $('#equipment').replaceChildren(plate);
+  };
+  const preview=$('#preview');
+  if(selected==='tide'){
+    preview.replaceChildren(el('p','Dispatch carbon, west berth:','label'),el('p','Fox Cut is a channel. Mara Fox signed the receipt. Open the lab and pull both tapes to see how the heads mark the two names.'));
+    specs([['Left head','CRF'],['Right head','HMM'],['Reels','941 KiB'],['Training','WikiANN, English']]);
     return;
   }
   if(selected==='neural'){
-    $('#preview').replaceChildren(el('strong','Variable-label survey','bench-label'),el('p','Set the dial to vessel and try the tide sounding without the ship roll.'));
-    const plate=el('dl',undefined,'spec-plate');
-    for(const [name,value] of [['Cartridge','GLiNER-small-v2'],['Weights','183 MB · int8'],['Label channels','1–8'],['Processor','Local CPU']]){
-      plate.append(el('dt',name),el('dd',value));
-    }
-    $('#equipment').replaceChildren(plate);
+    preview.replaceChildren(el('p','Variable-label survey:','label'),el('p','Open the lab, set the dial to vessel and try the tide sounding without the ship roll.'));
+    specs([['Cartridge','GLiNER-small-v2'],['Weights','183 MB, int8'],['Channels','1 to 8 labels'],['Processor','Local CPU']]);
     $('#fit').disabled=!ready;
     return;
   }
   const [test,first,second,front,back]=benchCards[selected];
   const atDesk=screen==='board' && state.mission==='accepted';
-  const preview=$('#preview');preview.replaceChildren();
+  preview.replaceChildren();
   if(!ready){
     preview.append(el('p',readerFailed?'The reader is offline. Reload to try the bench again.':'Warming the reader…','small'));
+    $('#equipment').replaceChildren();
     return;
-  }
-  if(atDesk){
-    const source=action(useNotice?'Try bench card':'Read notice '+notices[state.notice].number,()=>{
-      useNotice=!useNotice;shop();$('#preview .paper-source').focus();
-    });
-    source.className='paper-source';preview.append(source);
   }
   const onNotice=atDesk && useNotice;
   const fromLedger=screen==='ledger' && selected==='vessels';
@@ -978,43 +978,37 @@ function shop(){
   const withRoll=selected==='vessels'?Boolean(benchSide):state.vessels;
   const shutter=selected==='patterns' && !onNotice && benchSide;
   const rows=read(text,reader,withRoll);
-  preview.append(el('strong',onNotice?'Notice '+notices[state.notice].number:test,'bench-label'));
+  // The two bench positions (and, at the mission desk, the notice) are list rows.
+  const positions=el('div',undefined,'bench-rows');
+  const row=(label,pressed,fn)=>{
+    const button=action(label,fn);button.className='row';button.setAttribute('aria-pressed',String(pressed));
+    positions.append(button);
+  };
   if(!onNotice || selected==='vessels'){
-    const switches=el('div',undefined,'bench-switches');
-    [first,second].forEach((label,i)=>{
-      const button=action(label,()=>{benchSide=i;shop();$('#preview [aria-pressed=true]').focus();});
-      button.setAttribute('aria-pressed',String(benchSide===i));switches.append(button);
-    });
-    preview.append(switches);
+    [first,second].forEach((label,i)=>row(label,benchSide===i && !onNotice,()=>{
+      benchSide=i;useNotice=false;shop();$('#preview [aria-pressed=true]').focus();
+    }));
   }
+  if(atDesk)row('Notice '+notices[state.notice].number,onNotice,()=>{useNotice=!useNotice;shop();$('#preview [aria-pressed=true]')?.focus();});
+  preview.append(el('p',(onNotice?'Notice '+notices[state.notice].number:test)+':','label'),positions);
   if(shutter)preview.append(el('p',inspect(text,reader,withRoll,'redact'),'bench-copy'));
   else preview.append(annotated(text,rows,selected==='vessels'));
   if(selected==='vessels'){
     const hull=rows.find(row=>category(row.label)==='vessel');
-    const plate=el('dl',undefined,'spec-plate');
-    for(const [name,value] of [
-      ['Ship socket',state.vessels?'Register fitted':'Empty'],
-      ['Bench roll',benchSide?'Inserted':'Withdrawn'],
-      ['Hull return',hull?hull.text+' · vessel':'No match']
-    ]) plate.append(el('dt',name),el('dd',value));
-    $('#equipment').replaceChildren(plate);
+    specs([['Ship socket',state.vessels?'Register fitted':'Empty'],['Bench roll',benchSide?'Inserted':'Withdrawn'],['Hull return',hull?hull.text+', vessel':'No match']]);
     return;
   }
   const count=shutter?'Public copy':rows.length+' '+(rows.length===1?'mention':'mentions');
   const mechanisms={pilot:'Hybrid reader',crf:'Hand-tuned CRF',registry:'Gazetteer',heuristic:'Case heuristics',patterns:'Pattern matching'};
-  const plate=el('dl',undefined,'spec-plate');
-  for(const [label,value] of [['Mechanism',mechanisms[selected]],['Reader bay',isFitted(selected)?'Fitted':'Available'],['Bench return',count]]){
-    plate.append(el('dt',label),el('dd',value));
-  }
-  $('#equipment').replaceChildren(plate);
-
+  specs([['Mechanism',mechanisms[selected]],['Reader bay',isFitted(selected)?'Fitted':'Available'],['Bench return',count]]);
 }
 // Nova's price block, filled from what the port actually has: fittings cost nothing and there is
-// no purse, so those lines say so instead of inventing an economy.
+// no purse, so those lines say so instead of inventing an economy. Colon labels, values in a
+// column, a blank line between the two groups.
 function priceBlock(){
   const bench=['neural','tide'].includes(selected);
-  const slot=selected==='vessels'?'Auxiliary socket':bench?'Bench only':'Reader bay';
-  const rows=[['Item price','No charge'],['You have','—'],['Item fits',slot],['Available',isFitted(selected)?'Fitted':bench?'On the bench':'In stock']];
+  const size=selected==='vessels'?'1 socket':bench?'Bench only':'1 bay';
+  const rows=[['Item Price:','0 cr'],['You Have:',isFitted(selected)?'1 fitted':'None'],['Item Size:',size],['Available:',isFitted(selected)?'0 units':bench?'On the bench':'1 unit']];
   const plate=$('#price');plate.replaceChildren();
   rows.forEach(([name,value],i)=>{
     const dt=el('dt',name),dd=el('dd',value);
@@ -1036,11 +1030,18 @@ $('#remove').onclick=()=>{state.vessels=false;benchSide=0;updateFit();};
 let shopEntry;
 function openShop(item){
   shopEntry=document.activeElement;
-  $('#bench-drawer').open=screen!=='log';
   selected=item;benchSide=Number(item==='vessels' && state.vessels);
   useNotice=screen==='board' && state.mission==='accepted';
   shop();$('#outfitter').showModal();$('#tile-'+item).focus();
+  // At the mission desk the bench opens over the store with the notice on it.
+  if(useNotice)openBench();
 }
+// The bench is its own small window stacked over the Outfitter, as Nova stacks ship info.
+const bench=$('#bench');
+function openBench(){if(!bench.open){bench.showModal();$('#bench-title').focus();}}
+$('#test').onclick=openBench;
+$('#bench-done').onclick=()=>bench.close();
+bench.addEventListener('close',()=>{if($('#outfitter').open)$('#test').focus();});
 $('#shop').onclick=()=>openShop(screen==='log'?'vessels':state.reader);
 // The service window covers the port's banks, so it carries its own way to the Outfitter.
 $('#service-shop').onclick=()=>openShop(screen==='ledger'?'vessels':state.reader);
@@ -1051,6 +1052,7 @@ $('#done').onclick=()=>{
   $('#outfitter').close();
 };
 $('#outfitter').addEventListener('close',()=>{
+  if(bench.open)bench.close();
   if(screen==='lab' && ['neural','tide'].includes(selected))return;
   const origin=shopEntry?.id?document.getElementById(shopEntry.id):null;
   (origin || $('#shop')).focus();

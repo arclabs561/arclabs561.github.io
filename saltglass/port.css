@@ -21,7 +21,7 @@
   --rule:#424242;--ink:#FFF;--ink-header:#C6C6C6;--ink-dim:#8F8F8F;--rim:#141414;--lip:#8A8A84;
   --cap-label:#F6E4E4;--cap-off-label:#4A4A4A;
   --bar-shield:#BF0307;--bar-armor:#A7A3A7;--bar-fuel:#4F5F6F;--bar-trough:#1F1F1F;
-  --fs:10px;--lh:13px;--fs-store:10px;--lh-store:12px;
+  --fs:10px;--lh:13px;--fs-store:10px;--lh-store:13px;
   --rail:192px;
   /* Port window origin. Overridden per layout below; dialogs are placed relative to it. */
   --px:0px;--py:0px;
@@ -242,15 +242,15 @@ details{margin:0 0 7px}
 summary{cursor:pointer;color:#FFF}
 summary:focus-visible{outline-offset:1px}
 /* List rows: white text, the dark red bar when selected or open. */
-#content .row,#service summary,#outfitter summary{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;gap:8px;width:100%;min-height:13px;padding:0 4px;
+#content .row,#preview .row,#service summary,#outfitter summary{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;gap:8px;width:100%;min-height:13px;padding:0 4px;
   cursor:pointer;color:#FFF;font:400 var(--fs)/var(--lh) var(--sans);text-align:left}
 #service summary::-webkit-details-marker,#outfitter summary::-webkit-details-marker{display:none}
-#content .row::before{content:none}
+#content .row::before,#preview .row::before{content:none}
 #content p.row{cursor:default}
-#content .row:is([aria-pressed=true],.selected),#service details[open]>summary{background:var(--list-hi)}
+#content .row:is([aria-pressed=true],.selected),#preview .row[aria-pressed=true],#service details[open]>summary{background:var(--list-hi)}
 #content .row small{color:var(--ink-dim);font-size:inherit}
 #content .row[aria-pressed=true] small{color:#D8B0B0}
-#content .row:focus-visible,#service summary:focus-visible{outline:1px dotted #FFF;outline-offset:-1px}
+#content .row:focus-visible,#preview .row:focus-visible,#service summary:focus-visible{outline:1px dotted #FFF;outline-offset:-1px}
 @media (hover:hover){#content .row:not(.selected,[aria-pressed=true]):hover,#service summary:hover{background:#2A0000}}
 #service details[open]>summary{margin-bottom:4px}
 label{display:block}
@@ -296,6 +296,7 @@ select,input{height:19px;padding:0 3px}
 #inventory .tile{all:unset;box-sizing:border-box;position:relative;display:block;width:84px;height:55px;cursor:pointer;
   border:1px solid var(--grid);background:#000;color:#FFF;font:400 10px/11px var(--sans)}
 #inventory .tile::before{content:none}
+#inventory .vacant{cursor:default}
 #inventory .tile[aria-pressed=true]{border-color:var(--select);z-index:1}
 #inventory .tile:focus-visible{outline:1px dotted #FFF;outline-offset:-4px}
 .tile .sprite{--box-w:40px;--box-h:32px;position:absolute;top:3px;left:0;right:0;margin:auto;height:auto}
@@ -307,36 +308,43 @@ select,input{height:19px;padding:0 3px}
 .bay-card dd{margin:0;text-align:right}
 #outfitter .details{position:absolute;left:347px;top:4px;width:205px;height:276px;padding:6px 6px 6px 7px;overflow:auto;
   scrollbar-width:thin;scrollbar-color:#5A5A5A #000;font:var(--fs-store)/var(--lh-store) var(--sans)}
-#item-name{font:700 10px/12px var(--sans);margin:0 0 12px}
-#description{margin:0 0 6px}
-/* The bench replaces the description while it is open, so the column never overflows. */
-#outfitter .details:has(#bench-drawer[open]) #description{display:none}
-#bench-drawer{margin:0}
-#bench-drawer>summary{color:var(--ink-header);margin-bottom:4px}
-#preview{border-top:1px solid var(--rule);padding-top:4px}
-#preview p{margin:0 0 4px}
-#preview .bench-label{display:block;color:var(--ink-header);margin-bottom:3px}
-.bench-switches{display:flex;gap:2px;margin:0 0 4px}
-.bench-switches button,#preview .paper-source{min-width:0;padding:0 9px}
-#preview .paper-source{display:block;margin:0 0 4px}
+#description,#requires{margin:0}
+#requires{margin-top:13px}
 #outfitter .stats{position:absolute;left:554px;top:4px;width:205px;height:312px;display:flex;flex-direction:column;gap:4px}
 #item-cradle{flex:none;width:205px;height:205px;display:grid;place-items:center;overflow:hidden}
 #large-icon{--box-w:200px;--box-h:200px}
-#equipment,#outfit-status{font:var(--fs-store)/var(--lh-store) var(--sans)}
+#outfit-status{font:var(--fs-store)/var(--lh-store) var(--sans)}
 /* Like Nova's price block, the plate clears the Done button: it starts at x 604. */
-#outfitter .plate{flex:1;min-height:0;margin-left:50px;padding:4px 6px 3px 7px;overflow:auto;scrollbar-width:thin;scrollbar-color:#5A5A5A #000}
-.spec-plate{display:grid;grid-template-columns:auto auto;justify-content:space-between;column-gap:8px;margin:0}
+#outfitter .plate{flex:1;min-height:0;margin-left:50px;padding:6px 6px 3px 7px;overflow:auto;scrollbar-width:thin;scrollbar-color:#5A5A5A #000;letter-spacing:.25px}
+/* Colon labels, values left-aligned in a column 70 px from the label's start. */
+.spec-plate{display:grid;grid-template-columns:70px minmax(0,1fr);column-gap:0;margin:0}
 .spec-plate dt{color:#FFF}
-.spec-plate dd{margin:0;text-align:right}
-#outfit-status{margin:6px 0 0}
-.spec-plate .group-start{margin-top:6px}
-#equipment{margin-top:6px;padding-top:5px;border-top:1px solid var(--rule)}
-#equipment .spec-plate dt{color:var(--ink-dim)}
-#outfitter .actions .page{width:25px;min-width:0;padding:0;font-size:9px;line-height:25px}
+.spec-plate dd{margin:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spec-plate .group-start{margin-top:var(--lh-store)}
+#outfit-status{margin:var(--lh-store) 0 0}
+/* Page arrows as glossy domes: an inert black sphere, or a red one with a white chevron. */
+#outfitter .actions .page{width:25px;min-width:0;padding:0;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,#0000 0 9px,#2A2A2A 9.5px 10.5px,#8A8A84 11px,#3A3A3A 12.5px);box-shadow:none}
+#outfitter .actions .page::before{inset:3px;border-radius:50%;background:radial-gradient(circle at 40% 32%,#5A5A5A,#141414 45%,#000 75%)}
+#outfitter .actions .page:enabled::before{background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 19'%3E%3Cpath d='M5.5 11.5l4-4 4 4' fill='none' stroke='%23FFF' stroke-width='2'/%3E%3C/svg%3E") center/100% no-repeat,
+  radial-gradient(circle at 40% 32%,#FF8A8A,#B01010 40%,#5A0606 80%)}
+#page-down:enabled::before{transform:scaleY(-1)}
 #page-up{left:148px}#page-down{left:178px}
 #outfitter .actions{position:absolute;left:0;top:288px;width:600px;height:25px;display:block}
-#outfitter .actions button{position:absolute;top:0;width:99px;min-width:0;padding:0}
-#fit{left:288px}#remove{left:394px}#done{left:500px}
+#outfitter .actions button{position:absolute;top:0;width:90px;min-width:0;padding:0}
+#test{left:212px}#fit{left:308px}#remove{left:404px}#done{left:500px}
+/* Bench: a small window stacked over the Outfitter's description and preview. */
+#bench{width:330px;max-height:300px;padding:6px;display:flex;flex-direction:column;gap:4px;font:var(--fs-store)/var(--lh-store) var(--sans)}
+#bench-title{font:inherit;color:#D6D6D6}
+#bench-title:focus{outline:none}
+.bench-well{flex:0 1 auto;min-height:80px;overflow:auto;padding:6px 7px;background:#000;border-style:solid;border-width:4px 1px 1px 4px;border-color:var(--rim) var(--lip) var(--lip) var(--rim);
+  box-shadow:0 0 0 1px #2A2A2A;letter-spacing:.25px;-webkit-font-smoothing:antialiased;scrollbar-width:thin;scrollbar-color:#5A5A5A #000}
+#preview p{margin:0 0 6px}
+.bench-rows{margin:0 0 6px}
+#equipment:not(:empty){margin-top:6px;padding-top:5px;border-top:1px solid var(--rule)}
+#equipment .label-lines{margin:0}
+#bench .actions{height:36px;justify-content:center}
 
 /* Mail and quay replies: 442 wide, text well, one centered capsule on a metal bar. */
 #mail-reply,#quay-reply{width:442px;padding:6px 6px 0}
@@ -422,6 +430,7 @@ select,input{height:19px;padding:0 3px}
 }
 @media (min-width:780px){
   #outfitter{left:max(0px,min(var(--px) - 74px,100vw - 766px));top:calc(var(--py) + 98px)}
+  #bench{left:calc(max(0px,min(var(--px) - 74px,100vw - 766px)) + 300px);top:calc(var(--py) + 150px)}
 }
 
 /* ---------- Middle widths: window at native size, rail as a strip below ---------- */
@@ -460,9 +469,12 @@ select,input{height:19px;padding:0 3px}
   #outfitter .actions{order:4;position:sticky;bottom:-4px;display:flex;justify-content:space-between;gap:4px;padding:6px 0 4px}
   #outfitter .actions button{position:relative;left:auto;flex:1;width:auto}
   #outfitter .actions .page{display:none}
+  #inventory .vacant{display:none}
+  .spec-plate{grid-template-columns:max-content minmax(0,1fr);column-gap:8px}
+  #bench{left:8px;top:round(down,10vh,1px);width:calc(100vw - 16px);max-height:calc(100dvh - 16px);--fs-store:14px;--lh-store:19px}
+  #bench .actions button{font-size:14px}
   #inventory{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:auto;padding:0}
   #inventory .tile{width:auto;height:66px;margin:0 -1px -1px 0;font-size:11px;line-height:12px}
-  .bay-card{position:static;border-top:1px solid var(--rule)}
   #item-cradle{width:136px;height:136px}
   #large-icon{--box-w:128px;--box-h:128px}
   #outfitter .plate{--fs-store:12px;--lh-store:15px;margin-left:0}
@@ -492,7 +504,7 @@ select,input{height:19px;padding:0 3px}
   .bbs-list{min-height:0}
   .bbs-title{font-size:20px;line-height:26px}
   .bbs-desc{max-height:none}
-  #content .row,#service summary,#outfitter summary{min-height:44px;align-items:center;padding:4px 6px}
+  #content .row,#preview .row,#service summary,#outfitter summary{min-height:44px;align-items:center;padding:4px 6px}
   #service .actions{height:auto;padding:4px 0 0}
   #service .actions{flex-wrap:wrap;gap:4px}
   #service .actions button{flex:1 1 auto;min-width:0;padding:0 10px}
@@ -516,7 +528,6 @@ select,input{height:19px;padding:0 3px}
   #item-cradle{width:128px;height:128px}
   #large-icon{--box-w:120px;--box-h:120px}
   #outfitter .actions button{font-size:14px}
-  .bench-switches button,#preview .paper-source{padding:0 10px}
   .helm-controls button[data-helm]{flex:1 1 40%}
 }
 @media (max-width:359px){

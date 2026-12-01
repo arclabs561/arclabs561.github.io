@@ -103,22 +103,26 @@
   <div class="shop-body">
     <div class="stock-cabinet">
       <div id="inventory" aria-label="Outfits"></div>
-      <dl class="bay-card"><dt>Reader aboard</dt><dd id="bay-reader"></dd><dt>Auxiliary socket</dt><dd id="bay-roll"></dd></dl>
+      <dl class="bay-card visually-hidden"><dt>Reader aboard</dt><dd id="bay-reader"></dd><dt>Auxiliary socket</dt><dd id="bay-roll"></dd></dl>
     </div>
     <div class="details">
-      <h3 id="item-name"></h3><p id="description"></p>
-      <details id="bench-drawer"><summary>Test on bench</summary><div id="preview"></div></details>
-      <div id="equipment"></div>
+      <h3 id="item-name" class="visually-hidden"></h3><p id="description"></p><p id="requires"></p>
     </div>
     <div class="stats"><div id="item-cradle" aria-hidden="true"><div id="large-icon" class="sprite"></div></div><div class="plate"><dl id="price" class="spec-plate" aria-label="Price"></dl><p id="outfit-status"></p></div></div>
     <div class="actions">
-      <button class="page" id="page-up" aria-label="Previous page of outfits" disabled>▲</button>
-      <button class="page" id="page-down" aria-label="Next page of outfits" disabled>▼</button>
+      <button class="page" id="page-up" aria-label="Previous page of outfits" disabled></button>
+      <button class="page" id="page-down" aria-label="Next page of outfits" disabled></button>
+      <button id="test" aria-haspopup="dialog">Test</button>
       <button id="fit" aria-describedby="outfit-status">Fit</button>
       <button id="remove" aria-describedby="outfit-status">Remove</button>
       <button id="done">Done</button>
     </div>
   </div>
+</dialog>
+<dialog id="bench" class="metal" aria-labelledby="bench-title">
+  <div class="window-strip"><h2 id="bench-title" tabindex="-1">Bench</h2></div>
+  <div class="bench-well"><div id="preview"></div><div id="equipment"></div></div>
+  <div class="actions"><button id="bench-done">Done</button></div>
 </dialog>
 <dialog id="mail-reply" class="metal" aria-label="Reply from the west berth"><div class="reply-copy"><p>You find Captain Vale on the step of the mail shed, wringing the water out of a signal flag. She takes the sounding and reads it twice.</p><p>“Two feet over the road at eleven? The cart horse is going to want a boat of his own. All right, give us the bags.”</p><p>She folds the slip into her tide book. By the time you reach the Kestrel, the mail bags are lashed down for Low Bell.</p></div><form method="dialog" class="actions"><button>Okay</button></form></dialog>
 <dialog id="quay-reply" class="metal" aria-labelledby="quay-title">
