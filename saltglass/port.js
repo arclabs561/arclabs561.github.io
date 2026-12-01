@@ -35,14 +35,14 @@ const flightPositions=['approach','crossing','returning'];
 // path is in the Anno repository and is linked from the outfit's bench window.
 function anno(name,doc){return {name,doc:'https://github.com/arclabs561/anno/'+(doc.endsWith('/')?'tree':'blob')+'/main/'+doc.replace(/\/$/,'')};}
 const catalog = {
-  vessels: ['Vessel register', 0, 'A stack of etched salt-glass discs on a steel axle, one disc for every hull licensed at Low Bell. Seat it in the reader and the clerk can enter the Kestrel as a vessel on an incoming slip. A visiting ship waits until someone etches a disc for her.', anno('LexiconNER','docs/BACKENDS.md')],
-  neural: ['Survey receiver', 1, 'A salt-glass dish ground for survey crews working ports that never filed a register. The operator sets the kinds of names to listen for; nobody tells the dish which names to expect. The first sounding brings the GLiNER-small-v2 cartridge aboard. Crews call it expensive. They are right.', anno('GLiNER-small via GLiNER.js','docs/BACKENDS.md')],
-  tide: ['Tide comparator', 2, 'Two reels run the same wire past one read head. Where the readings part company the deck splits the tape, leaving the clerk two entries to settle by hand. Both reels can agree on a bad reading.', anno('Reader agreement (EnsembleNER)','docs/BACKENDS.md')],
-  pilot: ['Harbor pilot', 3, 'A sighting arm over a salt-glass arc, standard on the Low Bell packets. The pilot checks the port index before taking a reading from the context drum. It settles a familiar signature even when the rest of the wire is garbled.', anno('StackedNER','docs/BACKENDS.md')],
-  crf: ['Context drum', 4, 'An early context lens of ribbed salt-glass rings, ground to a set of hand-cut rules. A word on either side of a signature can change the reading, which is why clerks keep the whole sentence on file.', anno('CrfNER','docs/BACKENDS.md')],
-  registry: ['Port gazetteer', 5, 'A fan of salt-glass plates, one for every name on the port list. Captain Vale was issued a second plate under her surname after the packet office tired of sending her mail back unsigned.', anno('LexiconNER registry','docs/BACKENDS.md')],
-  heuristic: ['Wire sorter', 6, 'Three glass terminals and a fistful of cable. This cheap mail-room set takes its bearings from capitals and nearby words, and gives a fair account of a typed wire. The relay at Low Bell sends everything in lower case.', anno('HeuristicNER','docs/BACKENDS.md')],
-  patterns: ['Mail shutter', 7, 'An iris of smoked salt glass in an armored housing. The mail office uses it to pick dates and addresses out of incoming wires, and closes the blades over them when the clerk copies a wire for the public board.', anno('RegexNER + PII redaction','crates/anno/src/pii.rs')],
+  vessels: ['Vessel Register', 0, 'A stack of etched salt-glass discs on a steel axle, one disc for every hull licensed at Low Bell. Seat it in the reader and the clerk can enter the Kestrel as a vessel on an incoming slip. A visiting ship waits until someone etches a disc for her.', anno('LexiconNER','docs/BACKENDS.md')],
+  neural: ['Survey Receiver', 1, 'A salt-glass dish ground for survey crews working ports that never filed a register. The operator sets the kinds of names to listen for; nobody tells the dish which names to expect. The first sounding brings the GLiNER-small-v2 cartridge aboard. Crews call it expensive. They are right.', anno('GLiNER-small via GLiNER.js','docs/BACKENDS.md')],
+  tide: ['Tide Comparator', 2, 'Two reels run the same wire past one read head. Where the readings part company the deck splits the tape, leaving the clerk two entries to settle by hand. Both reels can agree on a bad reading.', anno('Reader agreement (EnsembleNER)','docs/BACKENDS.md')],
+  pilot: ['Harbor Pilot', 3, 'A sighting arm over a salt-glass arc, standard on the Low Bell packets. The pilot checks the port index before taking a reading from the context drum. It settles a familiar signature even when the rest of the wire is garbled.', anno('StackedNER','docs/BACKENDS.md')],
+  crf: ['Context Drum', 4, 'An early context lens of ribbed salt-glass rings, ground to a set of hand-cut rules. A word on either side of a signature can change the reading, which is why clerks keep the whole sentence on file.', anno('CrfNER','docs/BACKENDS.md')],
+  registry: ['Port Gazetteer', 5, 'A fan of salt-glass plates, one for every name on the port list. Captain Vale was issued a second plate under her surname after the packet office tired of sending her mail back unsigned.', anno('LexiconNER registry','docs/BACKENDS.md')],
+  heuristic: ['Wire Sorter', 6, 'Three glass terminals and a fistful of cable. This cheap mail-room set takes its bearings from capitals and nearby words, and gives a fair account of a typed wire. The relay at Low Bell sends everything in lower case.', anno('HeuristicNER','docs/BACKENDS.md')],
+  patterns: ['Mail Shutter', 7, 'An iris of smoked salt glass in an armored housing. The mail office uses it to pick dates and addresses out of incoming wires, and closes the blades over them when the clerk copies a wire for the public board.', anno('RegexNER + PII redaction','crates/anno/src/pii.rs')],
   officer: ['Watch Officer', 8, 'A glass stylus on a hinged arm that draws a pencil line from “she” back to the name it means, working from the page alone. It is right more often than a tired clerk and wrong more often than a careful one.', anno('MentionRankingCoref + uncertain reference','crates/anno/src/discourse/uncertain_reference.rs')],
   etcher: ['Etching Pen', 9, 'Cuts a new disc for the vessel register from a name you have seen with your own eyes. The register then reads that hull on every slip that follows. Etch carefully; the glass does not forgive.', anno('Lexicon insert','docs/BACKENDS.md')],
   namesake: ['Namesake Desk', 10, 'A card index for people who share a name with a place, a ship or each other. The desk keeps Fox Cut the channel apart from Mara Fox the signer, which saves the mail office a great deal of apology.', anno('Coalescing and entity linking','crates/anno/src/coalesce/')],
@@ -67,7 +67,7 @@ const makers = {
 const licenseNames = {warrant:'Registry Warrant', survey:'Survey License'};
 const term=(maker,price=0,mass=0,max=1,more={})=>({maker,price,mass,max,...more});
 const outfits = {
-  vessels:term('works'), neural:term('glinnery',0,0,1,{license:'survey'}), tide:term('soundings'),
+  vessels:term('works'), neural:term('glinnery',4800,1,1,{license:'survey'}), tide:term('soundings'),
   pilot:term('yards'), crf:term('soundings'), registry:term('works'), heuristic:term('yards'), patterns:term('works'),
   officer:term('yards',900,1), etcher:term('soundings',450,0,1,{license:'warrant',register:true}), namesake:term('soundings',1400,2),
   plotter:term('works',600,1), tideclock:term('works',250,0), foglamp:term('yards',300,1,2), sounding:term('yards',150,1),
@@ -222,7 +222,7 @@ function annotated(text,entities,compact=false,showEntry=false) {
       detail.textContent=compact?e.text+': '+type:e.text+': '+type+', characters ['+e.start+', '+e.end+')'+(Number.isFinite(e.score)?', model score '+e.score.toFixed(2):'');
       if(showEntry && e.source){
         const book=e.rule==='lexicon:Saltglass port registry'
-          ? (type==='vessel'?'Vessel register':'Port gazetteer')
+          ? (type==='vessel'?'Vessel Register':'Port Gazetteer')
           : e.source;
         detail.append(el('small','Filed by '+book));
       }
@@ -418,7 +418,7 @@ function registerLines(text, fitted, current){
     }
     labelLine(lines,installed?'Register in:':'Register out:',result);
   }
-  labelLine(lines,'Reader:','Harbor pilot, register '+(fitted?'fitted':'out'));
+  labelLine(lines,'Reader:','Harbor Pilot, register '+(fitted?'fitted':'out'));
   return lines;
 }
 
@@ -549,7 +549,7 @@ function draw(rerun=false) {
   }
   if(screen==='lab') {
     const input=el('textarea');input.id='sample';input.rows=5;input.maxLength=6000;input.value=state.sample;
-    const readerName=state.reader==='pilot'?'Harbor pilot (registry, patterns, hand-tuned CRF)':catalog[state.reader][0];
+    const readerName=state.reader==='pilot'?'Harbor Pilot (registry, patterns, hand-tuned CRF)':catalog[state.reader][0];
     const caption=el('label','Passage:');caption.htmlFor=input.id;
     const result=el('div',undefined,'lab-result');result.setAttribute('aria-live','polite');
     const exporter=$('#export');
@@ -969,7 +969,7 @@ function drawBoard(content){
   const send=command('File Notice '+notice.number,()=>{
     if(state.notice==='posted'){feedback.textContent='The clerk taps the date. “They printed this yesterday. Who actually went down to the water?”';return;}
     if(!state.amendment){feedback.textContent='The clerk needs a named witness. Check the signature and the following pronoun.';return;}
-    if(!spans.some(e=>category(e.label)==='vessel')){feedback.textContent=state.vessels?'Ship unverified. Fit Harbor pilot or Port gazetteer to read the hull register.':'Ship unverified. Fit the vessel register in the Outfitter to read the addressee.';return;}
+    if(!spans.some(e=>category(e.label)==='vessel')){feedback.textContent=state.vessels?'Ship unverified. Fit Harbor Pilot or Port Gazetteer to read the hull register.':'Ship unverified. Fit the Vessel Register in the Outfitter to read the addressee.';return;}
     state.filing={notice:notice.number,text:notice.text,reader:state.reader,vessel_register:state.vessels,entities:spans,amendment:clerkRecord(),evidence_status:'filed'};
     state.mission='loaded';save();
     screen='log';draw();$('#mail-reply').showModal();
@@ -1016,7 +1016,7 @@ function shop(){
   // The label stays "Done" so the store buttons never move; from the ledger it returns there.
   $('#done').title=(screen==='ledger' || (screen==='log' && selected==='vessels' && state.vessels))?'Return to the port ledger':'';
   $('#bay-reader').textContent=catalog[state.reader][0];
-  $('#bay-roll').textContent=state.vessels?'Vessel register':'Empty';
+  $('#bay-roll').textContent=state.vessels?'Vessel Register':'Empty';
   $('#bay-free').textContent=tons(freeSpace());
   const inv=$('#inventory');inv.replaceChildren();
   const shown=Object.keys(catalog).filter(listed);
@@ -1041,7 +1041,7 @@ function shop(){
   // Nova's description well is prose, then a requirement line after a blank line.
   const inBay=readers.includes(selected);
   const requires=({
-    vessels:'the auxiliary socket.',neural:'Survey License; a 183 MB cartridge download (GLiNER-small-v2, int8) and the local processor.',
+    vessels:'the auxiliary socket.',neural:'Survey License.',
     tide:'941 KiB of trained CRF and HMM tables from the Anno release.',etcher:'Vessel Register, Registry Warrant.',spares:'Survey License.'})[selected] ?? (inBay?'the reader bay.':'');
   $('#requires').textContent=requires?'Requires: '+requires:'';
   $('#requires').hidden=!requires;
