@@ -58,7 +58,7 @@ const catalog = {
   warrant: ['Registry Warrant', 20, 'A laminated card from the Soundings Office under a red seal. It lets the bearer etch new hulls into a vessel register. The clerk issues one to any pilot whose filings hold up, and takes it back from any pilot whose do not.', anno('Lexicon insert (LexiconNER)','docs/BACKENDS.md')],
   survey: ['Survey License', 21, 'A card of frosted crystal from the Glinnery, issued on the Low Bell quay. It admits the bearer to the lens works\u2019 catalog. The Glinnery does not sell lenses to strangers; it sells them to licensed strangers.', anno('GLiNER zero-shot readers','docs/BACKENDS.md')]
 };
-// Trade terms. Each maker sells its line at one port, as each Nova world's Outfitter carries only
+// Trade terms. Each maker sells its line at one port, so each port's Outfitter carries only
 // its own; an outfit already aboard is listed everywhere so it can be sold. Prices in credits, mass
 // in tons, max is how many one hull can carry. The reader slot and the auxiliary socket keep their
 // own rules (one fitted, no charge); everything else is counted in state.gear.
@@ -372,7 +372,7 @@ function showReaderComparison(result,text,readings){
   }
   result.append(tape,el('p','Each row compares the same character range. Unmarked means that reader left the range unmarked.','small'));
 }
-// Window footers carry every action, as Nova's metal footers do; the black wells hold only text,
+// Window footers carry every action, on the metal; the black wells hold only text,
 // fields and list rows.
 function command(name,fn,label){
   const node=action(name,fn);
@@ -483,7 +483,7 @@ function draw(rerun=false) {
   contact.hidden=underway;
   $('#target-contact').hidden=!underway;
   contact.setAttribute('aria-label',docked?'No Target, open the west berth ledger':'No Target');
-  // One line, like Nova's secondary weapon well: the reader, then the register when it is aboard.
+  // One line: the reader, then the register when it is aboard.
   $('#ship-reader').textContent=catalog[state.reader][0]+(state.vessels?' - Register':'');
   const circuits=[['#reader-line',ready,'Reader online','Reader offline'],['#register-line',state.vessels,'Hull roll fitted','Hull roll out']];
   for(const [id,active,on,off] of circuits){
@@ -911,7 +911,7 @@ function clerkRecord(){
     entity:{...span('Iona Vale'),label:'PER'},coreference:{mention:span('She'),antecedent:span('Iona Vale')}};
 }
 
-// Nova's mission computer: a list well on the left with the red selection bar, the dispatch title
+// Dispatch board: a list well on the left with the red selection bar, the dispatch title
 // in a serif well and its text below on the right, and every action in the metal footer.
 function drawBoard(content){
   const list=el('div',undefined,'bbs-list');
@@ -994,11 +994,11 @@ function listed(id){if(outfits[id].issued)return owned(id)>0;return makers[outfi
 function shipSpace(){return SHIP_SPACE+Object.entries(state.gear).reduce((sum,[id,n])=>sum+(outfits[id].space ?? 0)*n,0);}
 function freeSpace(){return shipSpace()-Object.entries(state.gear).reduce((sum,[id,n])=>sum+outfits[id].mass*n,0);}
 function tons(n){return n+(n===1?' ton':' tons');}
-// Nova's purse: commas below a million, then millions to two places.
+// Purse: commas below a million, then millions to two places.
 function credits(n){return n>=1e6?(Math.floor(n/1e4)/100).toFixed(2)+'M cr':n.toLocaleString('en-US')+' cr';}
 // The Survey receiver opens the lab once it is aboard and the Kestrel is at Saltglass, where the lab is.
 function opensLab(id){return id==='tide' || id==='neural' && owned('neural')>0 && shopPort()==='saltglass';}
-// Why Buy is closed for a counted outfit, in the order Nova checks: the limit, the license, the
+// Why Buy is closed for a counted outfit, in this order: the limit, the license, the
 // money, the hold. Null when the purchase can go through.
 function buyBlock(id){
   const o=outfits[id];
@@ -1033,7 +1033,7 @@ function shop(){
   $('#bay-free').textContent=tons(freeSpace());
   const inv=$('#inventory');inv.replaceChildren();
   const all=Object.keys(catalog).filter(listed);
-  // Nova pages the grid twenty cells at a time; the domes turn red when there is another page.
+  // The grid pages twenty cells at a time; the domes turn red when there is another page.
   const pages=Math.max(1,Math.ceil(all.length/20));
   if(all.includes(selected))shopPage=Math.floor(all.indexOf(selected)/20);
   shopPage=Math.min(Math.max(0,shopPage),pages-1);
@@ -1054,10 +1054,10 @@ function shop(){
     }
     inv.append(tile);
   }
-  // Nova's grid always shows its 4×5 cells; the unused ones stay empty.
+  // The grid always shows its 4×5 cells; the unused ones stay empty.
   for(let i=shown.length;i<20;i++){const cell=el('span',undefined,'tile vacant');cell.setAttribute('aria-hidden','true');inv.append(cell);}
   const [name,index,desc]=catalog[selected];$('#item-name').textContent=name;$('#description').textContent=desc;
-  // Nova's description well is prose, then a requirement line after a blank line.
+  // The description well is prose, then a requirement line after a blank line.
   const inBay=readers.includes(selected);
   const requires=({
     vessels:'the auxiliary socket.',neural:'Survey License.',
@@ -1147,7 +1147,7 @@ function shop(){
   const mechanisms={pilot:'Hybrid reader',crf:'Hand-tuned CRF',registry:'Gazetteer',heuristic:'Case heuristics',patterns:'Pattern matching'};
   specs([['Mechanism',mechanisms[selected]],['Reader bay',isFitted(selected)?'Fitted':'Available'],['Bench return',count]]);
 }
-// Nova's price block: price and purse, a blank line, then mass and what is left to buy.
+// Price plate: price and purse, a blank line, then mass and what is left to buy.
 function priceBlock(){
   const o=outfits[selected], n=owned(selected);
   const available=selected==='tide'?'On the bench'
@@ -1192,7 +1192,7 @@ function openShop(item){
   // At the mission desk the bench opens over the store with the notice on it.
   if(useNotice)openBench();
 }
-// The bench is its own small window stacked over the Outfitter, as Nova stacks ship info.
+// The bench is its own small window stacked over the Outfitter.
 const bench=$('#bench');
 function openBench(){if(!bench.open){bench.showModal();$('#bench-title').focus();}}
 $('#test').onclick=openBench;

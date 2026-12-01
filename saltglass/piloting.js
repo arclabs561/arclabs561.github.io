@@ -423,7 +423,7 @@ function flightPainter(canvas) {
 
 // ---------- Radar ----------
 
-// Nova-style radar: black, centered on the Kestrel, hollow circles for the Reach and the two
+// Radar: black, centered on the Kestrel, hollow circles for the Reach and the two
 // landing places, 1-2 px dots for buoys and traffic. No rings or crosshair.
 export function paintRadar(canvas, ship, tender) {
   const {w, h, ratio} = fit(canvas);

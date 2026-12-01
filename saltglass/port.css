@@ -120,7 +120,7 @@ button:focus-visible{outline:1px dotted #FFF;outline-offset:-7px}
 .port-prose:last-child,.quay-copy{margin:0}
 
 /* ---------- Ship rail ---------- */
-/* Nova's status plate: cast metal, mottled with grime, 7 px of metal between black wells. */
+/* Status plate: cast metal, mottled with grime, 7 px of metal between black wells. */
 #ship-rail{display:flex;flex-direction:column;gap:7px;padding:6px 6px 0 7px;overflow:hidden;font:12px/17px var(--sans);text-align:center;letter-spacing:.25px;
   background:
     radial-gradient(60% 9% at 30% 34%,#0000002e,#0000),
@@ -158,7 +158,7 @@ button:focus-visible{outline:1px dotted #FFF;outline-offset:-7px}
 #ship-rail dd{margin:0;color:#FFF}
 #ship-rail .one-line{padding:1px 4px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #ship-rail .one-line dd{overflow:hidden;text-overflow:ellipsis}
-/* Nova's "Free:" line: a grey label and a white value on one line under the cargo. */
+/* "Free:" line: a grey label and a white value on one line under the cargo. */
 #ship-rail .rail-key{color:var(--ink-dim)}
 /* Target well. Docked: a grey "No Target" (the well still opens the west berth ledger).
    Underway: name, class, a red scan-line hologram, range at bottom left, owner at bottom right. */
@@ -207,7 +207,7 @@ dialog .actions{display:flex;justify-content:flex-end;align-items:center;gap:6px
 dialog .actions button{font-weight:700}
 
 /* Service window: Port Ledger, Reader Lab, Mission BBS. No serif title: a small black header
-   strip with the date in dim grey at the right, as on Nova's mission computer. The window sizes to
+   strip with the date in dim grey at the right. The window sizes to
    its content up to 566×421. */
 #service{width:566px;max-height:421px;padding:6px;display:flex;flex-direction:column;gap:4px}
 .window-strip{flex:none;display:flex;justify-content:space-between;align-items:center;gap:8px;height:18px;padding:0 6px;background:#000;
@@ -290,7 +290,7 @@ select,input{height:19px;padding:0 3px}
 .bbs-desc .status:empty{display:none}
 .pencil .label{display:inline}
 
-/* ---------- Outfitter: 766×322, Nova's interior rectangles ---------- */
+/* ---------- Outfitter: 766×322 interior rectangles ---------- */
 #outfitter{width:766px;height:322px}
 #outfitter .shop-body{position:absolute;inset:0}
 .stock-cabinet{position:absolute;left:6px;top:4px;width:338px;height:276px;overflow:hidden}
@@ -316,7 +316,7 @@ select,input{height:19px;padding:0 3px}
 #item-cradle{flex:none;width:205px;height:205px;display:grid;place-items:center;overflow:hidden}
 #large-icon{--box-w:200px;--box-h:200px}
 #outfit-status{font:var(--fs-store)/var(--lh-store) var(--sans)}
-/* Like Nova's price block, the plate clears the Done button: it starts at x 604. */
+/* The price plate clears the Done button: it starts at x 604. */
 #outfitter .plate{flex:1;min-height:0;margin-left:50px;padding:4px 6px 2px 7px;overflow:auto;scrollbar-width:thin;scrollbar-color:#5A5A5A #000;letter-spacing:.25px}
 /* Colon labels, values left-aligned in a column 70 px from the label's start. */
 .spec-plate{display:grid;grid-template-columns:70px minmax(0,1fr);column-gap:0;margin:0}
