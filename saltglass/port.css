@@ -51,7 +51,7 @@ a{color:#C6C6C6}
 
 /* Recessed black well: dark rim top and left, bright lip bottom and right. */
 .well,.console article,.port-title,.window-title,#inventory-well,.stock-cabinet,#outfitter .details,#item-cradle,#outfitter .plate,
-.reply-copy,.scope,.chart-body figure,.chart-notes,.flight-radio{
+.reply-copy,.scope,.chart-map,.chart-notes,.chart-strip,.flight-radio{
   background:var(--well);
   border-style:solid;border-width:4px 1px 1px 4px;border-color:var(--rim) var(--lip) var(--lip) var(--rim);
   box-shadow:0 0 0 1px #2A2A2A;
@@ -132,17 +132,9 @@ button:focus-visible{outline:1px dotted #FFF;outline-offset:-7px}
     radial-gradient(120% 90% at 50% 40%,#0000 60%,#00000040),
     url(chrome/metal.webp) 0 0/256px 256px,
     var(--metal)}
+/* Radar: an empty black square centered on the Kestrel, painted by piloting.js; blank when docked. */
 .scope{position:relative;flex:none;aspect-ratio:1;background:#000;overflow:hidden}
-.scope::before{content:"";position:absolute;inset:0;background:
-  linear-gradient(90deg,#0000 calc(50% - .5px),#51716655 calc(50% - .5px) calc(50% + .5px),#0000 0),
-  linear-gradient(0deg,#0000 calc(50% - .5px),#51716655 calc(50% - .5px) calc(50% + .5px),#0000 0),
-  repeating-radial-gradient(circle at center,#0000 0 15px,#55857544 16px,#0000 17px)}
-.scope i,.scope b,.scope em{position:absolute;display:block;width:5px;height:5px;background:#c8bc86;top:var(--target-y,50%);left:var(--target-x,44%)}
-.scope b{background:#9acead;top:var(--ship-y,50%);left:var(--ship-x,12%)}
-.scope em{width:3px;height:3px;background:#c5a1d0;top:var(--traffic-y,31%);left:var(--traffic-x,72%)}
-#ship-rail:not([data-outbound=true]) .scope em{display:none}
-/* Docked: the radar is blank, as Nova forces it while landed. */
-#ship-rail[data-docked=true] .scope::before,#ship-rail[data-docked=true] .scope>*,#ship-rail:not([data-outbound=true]) .scope>*{display:none}
+.scope canvas{display:block;width:100%;height:100%}
 /* Three status bars, each a round red glyph dome and a long groove with a flat fill. The
    circuit names stay in the text for assistive technology but are not drawn. */
 .rail-lines{display:grid;gap:3px;padding:0;margin:-1px 0;background:none;border:0;box-shadow:none}
@@ -166,21 +158,20 @@ button:focus-visible{outline:1px dotted #FFF;outline-offset:-7px}
 #ship-rail dd{margin:0;color:#FFF}
 #ship-rail .one-line{padding:1px 4px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #ship-rail .one-line dd{overflow:hidden;text-overflow:ellipsis}
-#berth-contact{display:block;width:100%;height:auto;min-width:0;padding:0;color:inherit;font:inherit;background:none;box-shadow:none;border-radius:0}
+/* Target well. Docked: a grey "No Target" (the well still opens the west berth ledger).
+   Underway: name, class, a red scan-line hologram, range at bottom left, owner at bottom right. */
+#berth-contact{display:grid;place-items:center;width:100%;height:110px;min-width:0;padding:0;color:var(--ink-dim);font:inherit;background:none;box-shadow:none;border-radius:0;text-shadow:none}
 #berth-contact::before{content:none}
-#berth-contact:enabled .berth-name{text-decoration:underline dotted;text-underline-offset:3px}
-#berth-contact:disabled{color:inherit}
-@media (hover:hover){#berth-contact:hover:enabled{color:#FFF}}
+#berth-contact:disabled{color:var(--ink-dim);cursor:default}
+@media (hover:hover){#berth-contact:hover:enabled{color:#B8B8B8}}
 #berth-contact:focus-visible{outline:1px dotted #FFF;outline-offset:-1px}
-.berth-glass{display:grid;place-items:center;width:116px;height:80px;margin:2px auto 0;overflow:hidden}
-.berth-glass img{display:block;width:96px;height:96px}
-#target-contact{--target-ink:#c9b583}
-#target-contact[data-clearance=true]{--target-ink:#9ed1ba}
-#target-range{display:block;color:var(--target-ink)}
-.target-glass{display:block;position:relative;width:110px;height:66px;margin:3px auto}
-.target-glass::before,.target-glass::after{content:"";position:absolute;inset:50% auto auto 50%;translate:-50% -50%}
-.target-glass::before{width:34px;height:34px;border:1px dashed var(--target-ink);border-radius:50%}
-.target-glass::after{width:8px;height:8px;border:1px solid var(--target-ink);rotate:45deg}
+#target-contact{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;height:110px;overflow:hidden}
+#target-name{display:block;color:#FFF;font:12px/15px var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#target-class{display:block;color:#FFF;font:9px/11px var(--sans)}
+.target-glass{display:block;width:124px;height:58px;margin:2px auto 0;align-self:center}
+.target-foot{display:flex;justify-content:space-between;gap:4px;padding:0 3px;font:11px/14px var(--sans)}
+.target-key,#target-owner{color:var(--ink-dim)}
+#target-range{color:#FFF}
 /* Bottom housing: machinery that runs to the rail's edges, with no well around it. The maker's
    plate riveted to it is the way out to the Anno library. */
 .housing{position:relative;flex:1 1 0;min-height:0;margin:0 -6px 0 -7px}
@@ -211,28 +202,57 @@ dialog{position:fixed;inset:auto;margin:0;padding:0;border:0;max-width:none;max-
 dialog::backdrop{background:transparent}
 dialog:not([open]){display:none!important}
 dialog .actions{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin:0;padding:0}
+dialog .actions button{font-weight:700}
 
-/* Service window: Port ledger, Reader lab, Mission BBS. */
-#service{width:566px;height:421px;padding:6px;display:grid;grid-template-rows:30px minmax(0,1fr) 36px;row-gap:4px}
-#service #content{overflow:auto;padding:6px 7px 6px 6px;scrollbar-width:thin;scrollbar-color:#5A5A5A #000}
-#service .actions{padding:0 2px}
+/* Service window: Port Ledger, Reader Lab, Mission BBS. No serif title: a small black header
+   strip with the date in dim grey at the right, as on Nova's mission computer. The window sizes to
+   its content up to 566×421. */
+#service{width:566px;max-height:421px;padding:6px;display:flex;flex-direction:column;gap:4px}
+.window-strip{flex:none;display:flex;justify-content:space-between;align-items:center;gap:8px;height:18px;padding:0 6px;background:#000;
+  border:1px solid;border-color:#141414 #8A8A84 #8A8A84 #141414;box-shadow:0 0 0 1px #2A2A2A;font:10px/13px var(--sans);letter-spacing:.25px}
+#service-title{font:inherit;color:#D6D6D6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#service-title:focus{outline:none}
+.strip-date{flex:none;color:#5C5C5C}
+#service #content{flex:0 1 auto;min-height:150px;overflow:auto;padding:6px 7px 6px 6px;scrollbar-width:thin;scrollbar-color:#5A5A5A #000}
+#service .actions{flex:none;height:36px;padding:0 2px}
+#service .actions button{min-width:90px;padding:0 9px}
+#service-commands{display:contents}
 #service-shop{margin-right:auto!important}
 
-/* Content inside wells. */
+/* Content inside wells: prose, grey "Label:" headers, list rows. No capsules, underlines or
+   disclosure triangles inside a black well. */
 #content p,#content label{margin:0 0 7px}
 #content>*:last-child{margin-bottom:0}
-#content button{margin:0 4px 6px 0;vertical-align:top}
-.small,.key{color:var(--ink-header)}
-mark{color:var(--mark,#FFF);background:transparent;border-bottom:1px solid currentColor}
+.small,.key,.label,#content label{color:var(--ink-header)}
+.label{display:block}
+.label-lines{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 8px;margin:0 0 7px}
+.label-lines dt{color:var(--ink-header)}
+.label-lines dd{margin:0}
+.label-lines dd strong{font-weight:400;color:#E8D598}
+mark{color:var(--mark,#FFF);background:transparent}
 mark[role=button]{cursor:pointer}
 mark[aria-pressed=true]{background:#2A2A2A;outline:1px solid currentColor}
 .person{--mark:#B4DABD;--ink2:#B4DABD}.place{--mark:#C9B7D6;--ink2:#C9B7D6}.vessel{--mark:#E8D598;--ink2:#E8D598}.organization{--mark:#A9D8D5;--ink2:#A9D8D5}
 .key{display:inline-block;margin-right:10px;color:var(--ink2,var(--ink-header))}
 .span-detail{display:block;margin:4px 0;color:#FFF}
 .span-detail small{display:block;color:var(--ink-header)}
+#content a,#outfitter a{color:#C6C6C6;text-decoration:none}
+@media (hover:hover){#content a:hover,#outfitter a:hover{color:#FFF}}
 details{margin:0 0 7px}
 summary{cursor:pointer;color:#FFF}
 summary:focus-visible{outline-offset:1px}
+/* List rows: white text, the dark red bar when selected or open. */
+#content .row,#service summary,#outfitter summary{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;gap:8px;width:100%;min-height:13px;padding:0 4px;
+  cursor:pointer;color:#FFF;font:400 var(--fs)/var(--lh) var(--sans);text-align:left}
+#service summary::-webkit-details-marker,#outfitter summary::-webkit-details-marker{display:none}
+#content .row::before{content:none}
+#content p.row{cursor:default}
+#content .row:is([aria-pressed=true],.selected),#service details[open]>summary{background:var(--list-hi)}
+#content .row small{color:var(--ink-dim);font-size:inherit}
+#content .row[aria-pressed=true] small{color:#D8B0B0}
+#content .row:focus-visible,#service summary:focus-visible{outline:1px dotted #FFF;outline-offset:-1px}
+@media (hover:hover){#content .row:not(.selected,[aria-pressed=true]):hover,#service summary:hover{background:#2A0000}}
+#service details[open]>summary{margin-bottom:4px}
 label{display:block}
 textarea,input,select{font:inherit;color:#FFF;background:#000;border:1px solid #5A5A5A;border-radius:0}
 textarea{display:block;width:100%;padding:4px;resize:vertical;margin:2px 0 6px}
@@ -249,38 +269,24 @@ select,input{height:19px;padding:0 3px}
 .reader-tape thead th,.tide-tape thead th{color:var(--ink-header);border-bottom:1px solid var(--rule)}
 .reader-tape th[scope=row]{width:34%}
 .tide-tape td{color:var(--ink2,#FFF)}
-.reader-tape small,.tide-tape small,#register-comparison dd small{display:block;color:var(--ink-header);font:10px/13px var(--mono);white-space:nowrap}
+.reader-tape small,.tide-tape small{display:block;color:var(--ink-header);font:10px/13px var(--mono);white-space:nowrap}
 .split-reading th{box-shadow:inset 2px 0 var(--list-hi);padding-left:5px!important}
 .comparison-reading strong{display:block;font-weight:400;color:var(--ink2,#FFF)}
 .comparison-reading span{color:var(--ink-header)}
-/* Ledger, notices and receipts are framed sheets within the well. */
-.ledger-sheet,.notice-paper,.receipt{margin:0 0 7px;padding:0 0 5px;border-bottom:1px solid var(--rule)}
-.ledger-sheet .bench-label,.notice-paper>strong,.receipt>strong{display:block;font-weight:400;color:var(--ink-header)}
-.notice-paper>strong,.receipt>strong{border-bottom:1px solid var(--rule);padding-bottom:2px;margin-bottom:4px}
-.receipt p{margin:0}
-.slip-head{display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:1px solid var(--rule);margin-bottom:4px}
-#content .slip-head button{margin:0 0 2px}
-.slip-edit label{color:var(--ink-header)}
-.hull-entry{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}
-#content .hull-entry button{margin:0}
-#register-comparison dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;margin:4px 0 0}
-#register-comparison dt{color:var(--ink-header)}
-#register-comparison dd{margin:0}
-#register-comparison dd strong{font-weight:400;color:#E8D598}
+.ledger-sheet{margin:0 0 7px}
 .watch-ledger ol{margin:4px 0 0;padding-left:20px}
-.pencil{font-style:italic}
 @keyframes hull-stamp{from{background:#840000;color:#FFF}to{background:transparent}}
 @media (prefers-reduced-motion:no-preference){.stamp{animation:hull-stamp 1.6s ease-out}}
-/* Mission BBS: list rows with the red selection bar, description below. */
-.dispatch-heading{font:400 18px/24px var(--serif);margin:0 0 4px}
-.dispatch-row{margin:0 0 6px!important;padding:0 4px;background:var(--list-hi)}
-.slip-tabs{display:grid;grid-template-columns:1fr 1fr;margin:0 0 6px;border:1px solid var(--rule)}
-#content .slip-tabs button{all:unset;display:block;padding:1px 4px;cursor:pointer;color:#FFF;font:400 10px/13px var(--sans);text-align:left}
-#content .slip-tabs button::before{content:none}
-.slip-tabs button small{display:block;color:var(--ink-header);font-size:10px}
-#content .slip-tabs button[aria-pressed=true]{background:var(--list-hi)}
-#content .slip-tabs button:focus-visible{outline:1px dotted #FFF;outline-offset:-2px}
-.dispatch-actions{display:flex;justify-content:flex-end}
+/* Mission BBS: list well left, serif title well and text well right. */
+#service[data-screen=board] #content{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px;min-height:0;padding:0;overflow:visible;background:none;border:0;box-shadow:none}
+.bbs-list,.bbs-title,.bbs-desc{background:#000;border-style:solid;border-width:4px 1px 1px 4px;border-color:var(--rim) var(--lip) var(--lip) var(--rim);box-shadow:0 0 0 1px #2A2A2A}
+.bbs-list{min-height:200px;padding:2px;overflow:auto}
+#content .bbs-list>*{margin:0}
+.bbs-detail{display:flex;flex-direction:column;gap:4px;min-width:0}
+.bbs-title{flex:none;margin:0;padding:1px 6px 2px;font:400 18px/24px var(--serif);color:#FFF}
+.bbs-desc{flex:1;min-height:150px;max-height:300px;padding:5px 6px;overflow:auto;scrollbar-width:thin;scrollbar-color:#5A5A5A #000;-webkit-font-smoothing:antialiased;letter-spacing:.25px}
+.bbs-desc .status:empty{display:none}
+.pencil .label{display:inline}
 
 /* ---------- Outfitter: 766×322, Nova's interior rectangles ---------- */
 #outfitter{width:766px;height:322px}
@@ -337,27 +343,29 @@ select,input{height:19px;padding:0 3px}
 .reply-copy{padding:6px 7px}
 .reply-copy p{margin:0 0 13px}
 .reply-copy p:last-child{margin:0}
-#quay-title{font:400 18px/24px var(--serif);margin:0 0 6px}
 #mail-reply .actions,#quay-reply .actions{height:36px;justify-content:center}
 
-/* Course chart (in flight). */
-#course-chart{width:680px;padding:6px}
-#chart-title{font:400 18px/24px var(--serif);text-align:center;margin:0 0 4px}
-.chart-body{display:grid;grid-template-columns:minmax(0,5fr) minmax(150px,2fr);gap:4px}
-.chart-body figure{min-width:0}
-#chart-field{display:block;width:100%;height:auto}
-#chart-track{padding:3px 5px;color:var(--ink-header)}
-.chart-notes{min-width:0;padding:6px}
-.chart-notes fieldset{margin:0;padding:0;border:0}
-.chart-notes legend,.chart-notes dt{color:var(--ink-header)}
-.chart-notes label{display:flex;align-items:center;gap:4px;margin:3px 0}
-.chart-notes input{accent-color:#B0B0B0;height:auto}
-.chart-notes dl{margin:8px 0}
-.chart-notes dd{margin:0 0 6px}
-.chart-notes details{border-top:1px solid var(--rule);padding-top:6px}
-#chart-reading{overflow-wrap:anywhere}
+/* Course chart: a navigation map. Black map well, info column at right, a strip below, footer. */
+#course-chart{width:600px;padding:6px 6px 0}
+.chart-body{display:grid;grid-template-columns:420px minmax(0,1fr);grid-template-rows:400px auto;gap:4px}
+.chart-map{min-width:0;padding:0;overflow:hidden}
+#chart-field{display:block;width:100%;height:100%;cursor:default}
+.chart-notes{min-width:0;padding:5px 4px 4px 5px;overflow:auto;font:10px/12px var(--sans);-webkit-font-smoothing:antialiased}
+.chart-notes dl{margin:0}
+.chart-notes dt,.chart-key{margin:0;color:var(--ink-header)}
+.chart-notes dd{margin:0 0 12px 6px}
+#chart-route:empty{display:none}
+#chart-choices{display:block;margin:1px 0 0 -6px}
+.chart-choice{display:block;width:100%;height:13px;min-width:0;margin:0;padding:0 0 0 6px;border-radius:0;background:none;box-shadow:none;
+  color:#FFF;font:10px/13px var(--sans);text-align:left;text-shadow:none}
+.chart-choice::before{content:none}
+.chart-choice[aria-pressed=true]{background:var(--list-hi)}
+.chart-choice:focus-visible{outline:1px dotted #FFF;outline-offset:-1px}
+#chart-source .chart-key{margin-bottom:1px}
+#chart-reading{margin-left:6px;overflow-wrap:anywhere}
+#chart-reading p{margin:0 0 6px}
+.chart-strip{grid-column:1/-1;margin:0;padding:3px 5px 3px 6px;font:10px/12px var(--sans);color:#FFF}
 #course-chart .actions{height:36px}
-body:has(#course-chart[open]) #orbit .flight-radio{visibility:hidden}
 
 /* ---------- Flight ---------- */
 #orbit{isolation:isolate;position:relative;display:grid;align-items:end;min-height:min(78svh,700px);padding:12px;background:#000;overflow:hidden;text-align:center}
@@ -367,16 +375,29 @@ body:has(#course-chart[open]) #orbit .flight-radio{visibility:hidden}
 .harbor-strip{display:flex;justify-content:space-between;gap:8px;padding:0 6px 2px;border-bottom:1px solid var(--rule);color:var(--ink-header)}
 #orbit-message{margin:6px 0;padding:0 8px;text-align:left;font:12px/15px var(--sans)}
 #flight-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:0 5px}
-#orbit[data-underway=true]{grid-template-rows:minmax(0,1fr) auto;gap:12px}
-#flight-field{display:block;width:min(100%,920px);height:auto;align-self:center;justify-self:center}
-#orbit[data-underway=true] .flight-radio{width:min(100%,470px)}
-#flight-readout{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:3px 8px;text-align:left}
-#flight-course{grid-column:1/-1;color:var(--ink-header)}
-.helm-keys{margin:4px;color:var(--ink-header)}
-#helm-assist summary{padding:2px 4px}
-.helm-controls{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;margin:4px}
-.helm-controls button[data-helm]{flex:1;min-width:0;padding-inline:3px;touch-action:none;user-select:none}
-@media (pointer:coarse){.helm-keys{display:none}}
+/* Underway the play area is all space: the camera rides with the Kestrel, the only text is the
+   message line at the bottom left, and status lives in the rail. */
+#orbit[data-underway=true]{--field-h:min(68svh,600px);display:block;min-height:0;padding:0;background:#000}
+#flight-field{display:block;width:100%;height:var(--field-h)}
+#orbit[data-underway=true] .flight-radio{position:absolute;left:24px;top:var(--field-h);translate:0 calc(-100% - 30px);width:calc(100% - 48px);max-width:680px;
+  margin:0;padding:0;background:none;border:0;box-shadow:none;text-align:left;pointer-events:none}
+#orbit[data-underway=true] .harbor-strip{display:none}
+#orbit[data-underway=true] #orbit-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;border:0}
+#orbit[data-underway=true] #orbit-message{margin:0;padding:0;color:#FFF;font:12px/15px var(--sans)}
+/* On-screen helm for touch screens only; keyboards use the arrows, L, M and H. */
+#helm .helm-controls{display:none}
+@media (pointer:coarse){
+  #helm .helm-controls{display:flex;flex-wrap:wrap;gap:4px;margin:0}
+  #helm{display:grid;gap:4px;padding:4px}
+  .helm-controls button{flex:1 1 0;min-width:0;padding-inline:3px}
+  .helm-controls button[data-helm]{touch-action:none;user-select:none;-webkit-user-select:none}
+}
+#helm-help{width:330px;padding:6px 6px 0}
+#helm-help h2{font:400 18px/24px var(--serif);margin:0 0 6px}
+.key-list{display:grid;grid-template-columns:78px 1fr;gap:0 4px;margin:0}
+.key-list dt{color:var(--ink-dim)}
+.key-list dd{margin:0}
+#helm-help .actions{height:36px;justify-content:center}
 
 /* ---------- Desktop: window centered beside the 192 px rail ---------- */
 @media (min-width:820px){
@@ -385,18 +406,14 @@ body:has(#course-chart[open]) #orbit .flight-radio{visibility:hidden}
   #port,#low-bell-port{position:absolute;left:var(--px);top:var(--py)}
   #ship-rail{position:fixed;top:0;right:0;bottom:0;width:var(--rail)}
   #orbit{position:absolute;left:0;top:0;right:var(--rail);min-height:100vh;padding:20px 16px 38px}
-  #orbit[data-underway=true]{grid-template-rows:minmax(0,1fr);padding:0;background:#020406}
-  #flight-field{width:100%;height:100vh;object-fit:contain}
-  #orbit[data-underway=true] .flight-radio{position:absolute;bottom:14px;left:16px;width:min(370px,96%);background:transparent;border:0;box-shadow:none;text-align:left;padding:0}
-  #orbit[data-underway=true] .flight-radio>.harbor-strip{display:none}
-  #orbit[data-underway=true] #orbit-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;border:0}
-  #orbit[data-underway=true] #orbit-message{margin:0 0 4px;padding:0;text-shadow:0 1px 2px #000,0 0 4px #000}
-  #flight-readout{display:flex;flex-wrap:wrap;justify-content:space-between;background:#000000d9}
-  #helm-assist[open]{background:#000000ee}
-  #helm .helm-controls{justify-content:flex-start;margin:4px 0 0}
+  #orbit[data-underway=true]{--field-h:100vh;height:100vh;min-height:540px}
+  #orbit[data-underway=true] #flight-field{height:100%}
+  #orbit[data-underway=true] .flight-radio{top:auto;bottom:30px;translate:none}
+  @media (pointer:coarse){#helm{position:absolute;right:12px;bottom:12px;width:300px}}
+  #helm-help{left:round(down,50vw - var(--rail) / 2 - 165px,1px);top:round(down,50vh - 110px,1px)}
   #approach-vista{top:34%;translate:0 -50%;mask-image:radial-gradient(ellipse closest-side,#000 75%,transparent 142%),linear-gradient(0deg,transparent,#000 10%,#000 90%,transparent);mask-composite:intersect}
   .flight-radio{margin-left:0}
-  #course-chart{left:round(down,max(0px,50vw - var(--rail) / 2 - 340px),1px);top:round(down,max(0px,50vh - 250px),1px)}
+  #course-chart{left:round(down,max(0px,50vw - var(--rail) / 2 - 300px),1px);top:round(down,max(0px,50vh - 238px),1px)}
 }
 /* Windows are placed from the port origin so every edge lands on a whole pixel. */
 @media (min-width:640px){
@@ -412,7 +429,9 @@ body:has(#course-chart[open]) #orbit .flight-radio{visibility:hidden}
   :root{--px:round(down,50vw - 309px,1px);--py:8px}
   main{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0}
   #ship-rail{width:618px}
-  #course-chart{left:round(down,max(0px,50vw - 340px),1px);top:8px;width:min(680px,100vw)}
+  #course-chart{left:round(down,max(0px,50vw - 300px),1px);top:8px}
+  #orbit[data-underway=true]{width:100%}
+  #helm-help{left:round(down,50vw - 165px,1px);top:60px}
 }
 
 /* ---------- Compact rail (strip under the window) ---------- */
@@ -466,31 +485,38 @@ body:has(#course-chart[open]) #orbit .flight-radio{visibility:hidden}
   #ship-rail{grid-template-columns:1fr}
   #ship-rail dl{grid-template-columns:repeat(2,minmax(0,1fr))}
   /* Service window as a full-height sheet with the buttons pinned to the bottom. */
-  #service{inset:0;width:100vw;height:100dvh;padding:4px;grid-template-rows:36px minmax(0,1fr) auto}
-  #service .window-title{height:36px;font-size:20px;line-height:30px}
-  #service .actions{padding:4px 0 0}
+  #service{inset:0;width:100vw;height:100dvh;max-height:none;padding:4px}
+  #service #content{flex:1 1 auto}
+  .window-strip{height:26px;font-size:13px;line-height:17px}
+  #service[data-screen=board] #content{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);overflow:auto}
+  .bbs-list{min-height:0}
+  .bbs-title{font-size:20px;line-height:26px}
+  .bbs-desc{max-height:none}
+  #content .row,#service summary,#outfitter summary{min-height:44px;align-items:center;padding:4px 6px}
+  #service .actions{height:auto;padding:4px 0 0}
   #service .actions{flex-wrap:wrap;gap:4px}
   #service .actions button{flex:1 1 auto;min-width:0;padding:0 10px}
   #service-shop{margin-right:0!important}
-  #content button{margin-bottom:6px}
-  #content .slip-tabs button{min-height:44px;padding:4px 6px;font-size:14px;line-height:19px}
-  .slip-tabs button small{font-size:12px}
   select,input{height:32px;font-size:16px}
   textarea{font-size:16px;line-height:21px}
-  .reader-tape small,.tide-tape small,#register-comparison dd small{font-size:12px;line-height:16px}
-  .dispatch-heading{font-size:20px;line-height:26px}
+  .reader-tape small,.tide-tape small{font-size:12px;line-height:16px}
   #mail-reply,#quay-reply{width:calc(100vw - 16px);left:8px;top:round(down,10vh,1px);max-height:calc(100dvh - 16px);overflow:auto}
   #mail-reply .actions,#quay-reply .actions{height:56px}
   #course-chart{inset:0;width:100vw;height:100dvh;overflow:auto;padding:4px}
-  .chart-body{grid-template-columns:1fr}
+  .chart-body{grid-template-columns:1fr;grid-template-rows:auto}
+  .chart-map{aspect-ratio:1}
+  .chart-notes,.chart-strip{font-size:13px;line-height:17px;overflow:visible}
+  .chart-choice{height:auto;min-height:40px;font-size:14px;line-height:40px}
   #course-chart .actions{position:sticky;bottom:-4px;height:auto;padding:6px 0 4px;background:var(--metal)}
+  #course-chart .actions button{flex:1 1 auto;min-width:0}
+  #helm-help{width:calc(100vw - 16px);left:8px;top:round(down,10vh,1px)}
+  .key-list{grid-template-columns:110px 1fr}
   #outfitter{--fs-store:12px;--lh-store:15px}
   #inventory .tile{height:62px}
   #item-cradle{width:128px;height:128px}
   #large-icon{--box-w:120px;--box-h:120px}
   #outfitter .actions button{font-size:14px}
   .bench-switches button,#preview .paper-source{padding:0 10px}
-  #orbit[data-underway=true]{min-height:0}
   .helm-controls button[data-helm]{flex:1 1 40%}
 }
 @media (max-width:359px){

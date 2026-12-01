@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><link rel="icon" href="data:,"><title>Saltglass Reach · Anno</title>
 <link rel="preload" as="font" type="font/woff2" href="fonts/arimo-latin-400-normal.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/arimo-latin-700-normal.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/tinos-latin-400-normal.woff2" crossorigin>
-<link rel="stylesheet" href="port.css?v=look1"></head>
+<link rel="stylesheet" href="port.css?v=flight2"></head>
 <body><main>
 <section id="port" aria-label="Docked at Saltglass Reach">
 <img class="vista" src="assets/saltglass.webp?v=art4" width="612" height="285" alt="Salt pans of rose and wine brine under a slate dusk, with a lighthouse at the end of a long pier and two pale moons.">
@@ -33,28 +33,24 @@
   <h1 id="orbit-title" tabindex="-1">Saltglass Reach approach</h1>
   <div class="harbor-strip"><span>Harbor radio</span><span>Landing frequency</span></div>
   <p id="orbit-message" role="status"></p>
-  <div id="helm" hidden>
-    <div id="flight-readout"><span id="flight-target"></span><span id="flight-speed"></span><span id="flight-course"></span></div>
-    <p class="helm-keys">↑ thrust · ↓ brake · ← → steer · L land · M chart</p>
-    <details id="helm-assist">
-      <summary>Helm controls</summary>
-      <div class="helm-controls" aria-label="Hold to pilot the Kestrel">
-        <button data-helm="left">Turn port</button><button data-helm="thrust">Thrust</button><button data-helm="brake">Brake</button><button data-helm="right">Turn starboard</button>
-      </div>
-    </details>
-    <div class="helm-controls"><button id="land-ship" disabled>Request landing</button><button id="show-chart">Chart</button><button id="abort-crossing">Abort crossing</button></div>
-  </div>
   <div id="flight-actions"></div>
+</div>
+<div id="helm" hidden>
+  <div id="flight-readout" class="visually-hidden"><span id="flight-target"></span> <span id="flight-speed"></span> <span id="flight-course"></span></div>
+  <div class="helm-controls helm-pad" aria-label="Hold to pilot the Kestrel">
+    <button data-helm="left">Turn Port</button><button data-helm="thrust">Thrust</button><button data-helm="brake">Brake</button><button data-helm="right">Turn Starboard</button>
+  </div>
+  <div class="helm-controls helm-orders"><button id="land-ship" disabled>Land</button><button id="show-chart">Chart</button><button id="abort-crossing">Abort</button></div>
 </div>
 </section>
 <aside id="ship-rail" aria-label="Ship instruments" class="metal">
-<div class="scope" aria-hidden="true"><i></i><b></b><em></em></div>
+<div class="scope" aria-hidden="true"><canvas id="radar"></canvas></div>
 <div class="rail-lines" aria-label="Ship circuits"><span id="reader-line">Reader</span><span id="register-line">Hull roll</span><span id="velocity-line">Speed</span></div>
 <dl>
   <div><dt>Harbor Navigation</dt><dd id="port-fix">West berth</dd></div>
-  <div><dt id="contact-label">Berth contact</dt><dd>
-    <button id="berth-contact" aria-label="Kestrel, open west berth ledger"><span class="berth-name">Kestrel</span><span class="berth-glass" aria-hidden="true"><img src="assets/kestrel.webp?v=art3" alt=""></span></button>
-    <div id="target-contact" hidden><span id="target-name"></span><span class="target-glass" aria-hidden="true"></span><span id="target-range"></span></div>
+  <div><dt id="contact-label" class="visually-hidden">Target</dt><dd>
+    <button id="berth-contact" aria-label="No Target, open the west berth ledger"><span class="berth-name">No Target</span></button>
+    <div id="target-contact" hidden><span id="target-name"></span><span id="target-class"></span><canvas class="target-glass" id="target-hologram" aria-hidden="true"></canvas><span class="target-foot"><span><span class="target-key">Range:</span> <span id="target-range"></span></span><span id="target-owner"></span></span></div>
   </dd></div>
   <div class="one-line"><dt class="visually-hidden">Fitted reader</dt><dd id="ship-reader"></dd></div>
   <div class="cargo"><dt>Cargo:</dt><dd id="ship-cargo">Empty</dd></div>
@@ -64,34 +60,43 @@
 <p id="signal" class="visually-hidden" role="status">Starting Anno reader…</p>
 </main>
 <dialog id="service" class="metal window" aria-labelledby="service-title">
-  <h2 class="window-title" id="service-title" tabindex="-1">Port ledger</h2>
+  <div class="window-strip"><h2 id="service-title" tabindex="-1">Port Ledger</h2><span class="strip-date">May 15th, 2026</span></div>
   <div id="content" class="well"></div>
-  <div class="actions"><button id="service-shop">Outfitter</button><button id="export">Export log</button><button id="landing-tab">Done</button></div>
+  <div class="actions"><button id="service-shop">Outfitter</button><span id="service-commands"></span><button id="export">Export Log</button><button id="landing-tab">Done</button></div>
 </dialog>
 <dialog id="course-chart" class="metal" aria-labelledby="chart-title">
-  <h2 id="chart-title">Saltglass pilot chart</h2>
+  <h2 id="chart-title" class="visually-hidden">Saltglass pilot chart</h2>
   <div class="chart-body">
-    <figure>
-      <canvas id="chart-field" aria-hidden="true"></canvas>
-      <figcaption id="chart-track"></figcaption>
-    </figure>
+    <div class="chart-map"><canvas id="chart-field" aria-hidden="true"></canvas></div>
     <div class="chart-notes">
-      <fieldset id="chart-choices">
-        <legend>Course to Low Bell</legend>
-        <label><input type="radio" name="course" value="west" checked> West channel</label>
-        <label><input type="radio" name="course" value="cut"> Old cut</label>
-      </fieldset>
-      <dl><dt>Route</dt><dd id="chart-route"></dd><dt>Sounding</dt><dd id="chart-sounding"></dd></dl>
-      <details id="chart-source">
-        <summary>Notice 42 · 11:00 sounding</summary>
-        <div id="chart-reading"></div>
-      </details>
+      <dl>
+        <dt>Destination:</dt><dd id="chart-destination"></dd>
+        <dt id="chart-route-label">Route:</dt><dd><span id="chart-route"></span><span id="chart-choices" role="group" aria-labelledby="chart-route-label"><button type="button" class="chart-choice" data-course="west" aria-pressed="true">West channel</button><button type="button" class="chart-choice" data-course="cut" aria-pressed="false">Old cut</button></span></dd>
+        <dt>Sounding:</dt><dd id="chart-sounding"></dd>
+      </dl>
+      <div id="chart-source"><p class="chart-key">Notice 42, 11:00:</p><div id="chart-reading"></div></div>
     </div>
+    <p class="chart-strip"><span class="chart-key">Track:</span> <span id="chart-track"></span></p>
   </div>
   <form method="dialog" class="actions">
-    <button id="chart-plot" type="button">Plot course</button>
-    <button>Close chart</button>
+    <button id="chart-plot" type="button">Plot Course</button>
+    <button id="chart-abort" type="button">Abort Crossing</button>
+    <button id="chart-done">Done</button>
   </form>
+</dialog>
+<dialog id="helm-help" class="metal" aria-labelledby="helm-help-title">
+  <div class="reply-copy">
+    <h2 id="helm-help-title">Helm Keys</h2>
+    <dl class="key-list">
+      <dt>Up arrow:</dt><dd>Thrust</dd>
+      <dt>Down arrow:</dt><dd>Brake</dd>
+      <dt>Left, Right:</dt><dd>Turn</dd>
+      <dt>L:</dt><dd>Land inside the blue markers, at dock speed</dd>
+      <dt>M:</dt><dd>Pilot chart; abort a crossing from there</dd>
+      <dt>H:</dt><dd>These keys</dd>
+    </dl>
+  </div>
+  <form method="dialog" class="actions"><button>Okay</button></form>
 </dialog>
 <dialog id="outfitter" class="metal window" aria-labelledby="out-title">
   <h2 id="out-title" class="visually-hidden">Saltglass Reach Outfitter</h2>
@@ -118,10 +123,10 @@
 <dialog id="mail-reply" class="metal" aria-label="Reply from the west berth"><div class="reply-copy"><p>You find Captain Vale on the step of the mail shed, wringing the water out of a signal flag. She takes the sounding and reads it twice.</p><p>“Two feet over the road at eleven? The cart horse is going to want a boat of his own. All right, give us the bags.”</p><p>She folds the slip into her tide book. By the time you reach the Kestrel, the mail bags are lashed down for Low Bell.</p></div><form method="dialog" class="actions"><button>Okay</button></form></dialog>
 <dialog id="quay-reply" class="metal" aria-labelledby="quay-title">
   <div class="reply-copy">
-    <h2 id="quay-title">The Low Bell mail desk</h2>
+    <h2 id="quay-title" class="visually-hidden">The Low Bell mail desk</h2>
     <p id="quay-dialog-copy"></p>
     <p id="quay-dialog-line"></p>
   </div>
-  <form method="dialog" class="actions"><button>Close receipt</button></form>
+  <form method="dialog" class="actions"><button>Okay</button></form>
 </dialog>
-<noscript>The port reader requires JavaScript and WebAssembly.</noscript><script type="module" src="port.js?v=look1"></script></body></html>
+<noscript>The port reader requires JavaScript and WebAssembly.</noscript><script type="module" src="port.js?v=flight2"></script></body></html>
