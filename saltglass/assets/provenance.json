@@ -4,7 +4,7 @@
   "google_gemini_api_additional_terms": "https://ai.google.dev/gemini-api/terms",
   "note": "Generated through OpenRouter with Google Gemini 3 Pro Image. Google states it does not claim ownership of generated content; images carry an invisible SynthID watermark. No third-party image was used as an input, reference or style guide."
  },
- "processing": "Python/Pillow: center crop to 612:285 and Lanczos resize to 1224x570 for landscapes; outfit renders cropped to the object bounds with 6% padding and resized into 384 px atlas cells (order: register, receiver, tide, pilot, drum, gazetteer, sorter, shutter); the register cell's dark backdrop was mapped to black (black point 42); ship sprites keyed from black to alpha; housing resized to 384 px. WebP via Pillow.",
+ "processing": "Python/Pillow: center crop to 612:285 and Lanczos resize to 1224x570 for landscapes; outfit renders cropped to the object bounds with 6% padding and resized into 384 px atlas cells (order: register, receiver, tide, pilot, drum, gazetteer, sorter, shutter); the register cell's dark backdrop was mapped to black (black point 42); ship sprites keyed from black to alpha; housing resized to 384 px. WebP via Pillow. Close-up previews (previews.webp, 400 px cells, same order as catalog.webp) were generated from each outfit's own render passed back as a reference image; the Kestrel overhead was generated from the Kestrel render the same way. style_references name only this project's own generated images.",
  "assets": {
   "catalog.webp": {
    "register": {
@@ -108,17 +108,25 @@
    "model": "google/gemini-3-pro-image",
    "response_model": "google/gemini-3-pro-image",
    "provider": "Google",
-   "date": "2026-12-01T02:17:29.028580+00:00",
+   "date": "2026-12-01T02:21:06.324728+00:00",
    "aspect_ratio": "1:1",
-   "prompt": "A single small mail packet starship shown as a late-1990s raytraced 3D render on a pure black background, three-quarter view from 30 degrees above and front left, the whole ship visible and centered, filling 85 percent of the frame. Design: a long slim hull of salt-white ceramic panels over gunmetal framing, a pointed prow, a single tall swept dorsal fin carrying a thin mail mast, a narrow smoked-glass cockpit band, two compact engine nacelles at the stern with a faint amber glow, a small hatched mail hold along the belly. Clean, elegant, slightly worn working vessel. Crisp specular highlights, hard shadows, cool rim light from behind right. Neutral palette; the amber engine glow is the only saturated color. No blue, no stripes, no chevrons, no boxy cargo pod, no text, no logo, no floor, no reflections."
+   "image_size": "2K",
+   "style_references": [
+    "register.png"
+   ],
+   "prompt": "Use the attached render only as a reference for material quality, lighting and render style (machined gunmetal, salt-white glass, crisp late-1990s raytraced CG). Design a new, original small mail-packet starship and render it in that style: a compact, chunky, workmanlike hull, wider and heavier than a fighter, built from layered gunmetal and salt-white ceramic hull plates with visible panel seams, small vents and greebles, a raised bridge block with a smoked-glass window band, a stubby dorsal mail mast with a small dish, two short engine pods at the stern with a hot amber glow, a ribbed cargo spine. One muted rose-red painted panel stripe on the flanks is the only paint color. Three-quarter view from 30 degrees above and front left, whole ship visible, centered, filling 85 percent of the frame, pure black background, no floor, no reflections. It must not look like a space shuttle or an airplane; no wings, no blue, no chevrons, no text, no logo."
   },
   "kestrel-overhead.webp": {
    "model": "google/gemini-3-pro-image",
    "response_model": "google/gemini-3-pro-image",
    "provider": "Google",
-   "date": "2026-12-01T02:17:28.484125+00:00",
+   "date": "2026-12-01T02:21:54.415541+00:00",
    "aspect_ratio": "21:9",
-   "prompt": "The same kind of small mail packet starship seen exactly from directly above, top-down orthographic view, nose pointing right, on a pure black background, the whole ship visible, centered, filling 90 percent of the frame width. A long slim hull of salt-white ceramic panels over gunmetal framing, pointed prow at right, a single swept dorsal fin with a thin mail mast along the centerline, a narrow smoked-glass cockpit band near the prow, two compact engine nacelles at the left stern with a faint amber glow. Late-1990s raytraced 3D render, crisp specular highlights, hard light from the upper left. The amber engine glow is the only saturated color. No blue, no stripes, no chevrons, no text, no logo, no shadow, no floor."
+   "image_size": "2K",
+   "style_references": [
+    "kestrel2b.png"
+   ],
+   "prompt": "The attached image is our own render of a starship. Render this exact same ship, identical design, hull plates, rose-red flank stripe, mail mast with dish and amber engine glow, seen exactly from directly above as a top-down orthographic view, nose pointing right, stern and engines at left. Light it evenly from directly overhead with soft ambient fill so no side of the hull is in shadow and highlights sit on the centerline. Late-1990s raytraced 3D render, crisp. The whole ship visible, centered, filling 90 percent of the frame width. Pure black background, no shadow, no floor, no text."
   },
   "housing.webp": {
    "model": "google/gemini-3-pro-image",
@@ -127,6 +135,116 @@
    "date": "2026-12-01T02:17:29.723846+00:00",
    "aspect_ratio": "1:1",
    "prompt": "A square close-up texture of original late-1990s raytraced 3D machinery: a flat dark gunmetal console panel, finely brushed horizontally, with a few large simple recessed plates and seams, and a single vertical sight-glass tube of milky salt glass on the left side containing a faint amber level line. A thin crust of white salt crystals along the lower seams. Soft overhead light, hard edges, neutral grey palette, mostly dark. Fills the whole frame edge to edge, no perspective, front-on. No rivets, no bolts, no ribbed pipes, no cables, no text, no logo, no border."
+  },
+  "previews.webp": {
+   "register": {
+    "model": "google/gemini-3-pro-image",
+    "response_model": "google/gemini-3-pro-image",
+    "provider": "Google",
+    "date": "2026-12-01T02:21:01.937231+00:00",
+    "aspect_ratio": "1:1",
+    "image_size": "2K",
+    "style_references": [
+     "register.png"
+    ],
+    "prompt": "The attached image is our own render of an instrument. Re-render this exact same object, with identical design, materials and accent light, as a dramatic tight close-up product shot: camera closer and slightly lower, three-quarter view, the object large in frame and cut off by the right and bottom edges of the image so that only about 70 percent of it is visible, the most distinctive feature (its salt-glass working element and its single colored accent) in the upper-left two-thirds of the frame. Late-1990s raytraced 3D render, crisp specular highlights, hard shadows, key light from upper left, cool rim light from behind right. Pure black background, no floor, no reflections, no text."
+   },
+   "receiver": {
+    "model": "google/gemini-3-pro-image",
+    "response_model": "google/gemini-3-pro-image",
+    "provider": "Google",
+    "date": "2026-12-01T02:21:04.030093+00:00",
+    "aspect_ratio": "1:1",
+    "image_size": "2K",
+    "style_references": [
+     "receiver.png"
+    ],
+    "prompt": "The attached image is our own render of an instrument. Re-render this exact same object, with identical design, materials and accent light, as a dramatic tight close-up product shot: camera closer and slightly lower, three-quarter view, the object large in frame and cut off by the right and bottom edges of the image so that only about 70 percent of it is visible, the most distinctive feature (its salt-glass working element and its single colored accent) in the upper-left two-thirds of the frame. Late-1990s raytraced 3D render, crisp specular highlights, hard shadows, key light from upper left, cool rim light from behind right. Pure black background, no floor, no reflections, no text."
+   },
+   "tide": {
+    "model": "google/gemini-3-pro-image",
+    "response_model": "google/gemini-3-pro-image",
+    "provider": "Google",
+    "date": "2026-12-01T02:21:52.656957+00:00",
+    "aspect_ratio": "1:1",
+    "image_size": "2K",
+    "style_references": [
+     "tide.png"
+    ],
+    "prompt": "The attached image is our own render of an instrument. Re-render this exact same object, with identical design, materials and accent light, as a dramatic tight close-up product shot: camera closer and slightly lower, three-quarter view, the object large in frame and very large in frame and clearly cut off by the right and bottom edges of the image so that only about 60 percent of it is visible, seen from close and low, the most distinctive feature (its salt-glass working element and its single colored accent) in the upper-left two-thirds of the frame. Late-1990s raytraced 3D render, crisp specular highlights, hard shadows, key light from upper left, cool rim light from behind right. Pure black background, no floor, no reflections, no text."
+   },
+   "pilot": {
+    "model": "google/gemini-3-pro-image",
+    "response_model": "google/gemini-3-pro-image",
+    "provider": "Google",
+    "date": "2026-12-01T02:21:07.684828+00:00",
+    "aspect_ratio": "1:1",
+    "image_size": "2K",
+    "style_references": [
+     "pilot.png"
+    ],
+    "prompt": "The attached image is our own render of an instrument. Re-render this exact same object, with identical design, materials and accent light, as a dramatic tight close-up product shot: camera closer and slightly lower, three-quarter view, the object large in frame and cut off by the right and bottom edges of the image so that only about 70 percent of it is visible, the most distinctive feature (its salt-glass working element and its single colored accent) in the upper-left two-thirds of the frame. Late-1990s raytraced 3D render, crisp specular highlights, hard shadows, key light from upper left, cool rim light from behind right. Pure black background, no floor, no reflections, no text."
+   },
+   "drum": {
+    "model": "google/gemini-3-pro-image",
+    "response_model": "google/gemini-3-pro-image",
+    "provider": "Google",
+    "date": "2026-12-01T02:21:04.325454+00:00",
+    "aspect_ratio": "1:1",
+    "image_size": "2K",
+    "style_references": [
+     "drum.png"
+    ],
+    "prompt": "The attached image is our own render of an instrument. Re-render this exact same object, with identical design, materials and accent light, as a dramatic tight close-up product shot: camera closer and slightly lower, three-quarter view, the object large in frame and cut off by the right and bottom edges of the image so that only about 70 percent of it is visible, the most distinctive feature (its salt-glass working element and its single colored accent) in the upper-left two-thirds of the frame. Late-1990s raytraced 3D render, crisp specular highlights, hard shadows, key light from upper left, cool rim light from behind right. Pure black background, no floor, no reflections, no text."
+   },
+   "gazetteer": {
+    "model": "google/gemini-3-pro-image",
+    "response_model": "google/gemini-3-pro-image",
+    "provider": "Google",
+    "date": "2026-12-01T02:21:03.402170+00:00",
+    "aspect_ratio": "1:1",
+    "image_size": "2K",
+    "style_references": [
+     "gazetteer.png"
+    ],
+    "prompt": "The attached image is our own render of an instrument. Re-render this exact same object, with identical design, materials and accent light, as a dramatic tight close-up product shot: camera closer and slightly lower, three-quarter view, the object large in frame and cut off by the right and bottom edges of the image so that only about 70 percent of it is visible, the most distinctive feature (its salt-glass working element and its single colored accent) in the upper-left two-thirds of the frame. Late-1990s raytraced 3D render, crisp specular highlights, hard shadows, key light from upper left, cool rim light from behind right. Pure black background, no floor, no reflections, no text."
+   },
+   "sorter": {
+    "model": "google/gemini-3-pro-image",
+    "response_model": "google/gemini-3-pro-image",
+    "provider": "Google",
+    "date": "2026-12-01T02:21:02.792494+00:00",
+    "aspect_ratio": "1:1",
+    "image_size": "2K",
+    "style_references": [
+     "sorter.png"
+    ],
+    "prompt": "The attached image is our own render of an instrument. Re-render this exact same object, with identical design, materials and accent light, as a dramatic tight close-up product shot: camera closer and slightly lower, three-quarter view, the object large in frame and cut off by the right and bottom edges of the image so that only about 70 percent of it is visible, the most distinctive feature (its salt-glass working element and its single colored accent) in the upper-left two-thirds of the frame. Late-1990s raytraced 3D render, crisp specular highlights, hard shadows, key light from upper left, cool rim light from behind right. Pure black background, no floor, no reflections, no text."
+   },
+   "shutter": {
+    "model": "google/gemini-3-pro-image",
+    "response_model": "google/gemini-3-pro-image",
+    "provider": "Google",
+    "date": "2026-12-01T02:21:03.155550+00:00",
+    "aspect_ratio": "1:1",
+    "image_size": "2K",
+    "style_references": [
+     "shutter.png"
+    ],
+    "prompt": "The attached image is our own render of an instrument. Re-render this exact same object, with identical design, materials and accent light, as a dramatic tight close-up product shot: camera closer and slightly lower, three-quarter view, the object large in frame and cut off by the right and bottom edges of the image so that only about 70 percent of it is visible, the most distinctive feature (its salt-glass working element and its single colored accent) in the upper-left two-thirds of the frame. Late-1990s raytraced 3D render, crisp specular highlights, hard shadows, key light from upper left, cool rim light from behind right. Pure black background, no floor, no reflections, no text."
+   }
+  },
+  "watch-officer-preview.webp": {
+   "model": "google/gemini-3-pro-image",
+   "response_model": "google/gemini-3-pro-image",
+   "provider": "Google",
+   "date": "2026-12-01T02:21:06.550084+00:00",
+   "aspect_ratio": "1:1",
+   "image_size": "2K",
+   "style_references": [
+    "officer.png"
+   ],
+   "prompt": "The attached image is our own render of an instrument. Re-render this exact same object, with identical design, materials and accent light, as a dramatic tight close-up product shot: camera closer and slightly lower, three-quarter view, the object large in frame and cut off by the right and bottom edges of the image so that only about 70 percent of it is visible, the most distinctive feature (its salt-glass working element and its single colored accent) in the upper-left two-thirds of the frame. Late-1990s raytraced 3D render, crisp specular highlights, hard shadows, key light from upper left, cool rim light from behind right. Pure black background, no floor, no reflections, no text."
   }
  }
 }
