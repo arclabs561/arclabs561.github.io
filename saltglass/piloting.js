@@ -594,9 +594,11 @@ export function paintCourseChart(canvas, route, ship) {
     context.strokeStyle = '#000';
     context.lineWidth = 3;
     context.lineJoin = 'round';
-    context.strokeText(node.label, x + 8, y + 4);
+    // Labels on the straight west channel sit just below it, so the plotted course never strikes through them.
+    const ly = node === chartNodes[1] || node === chartNodes[2] ? y + 15 : y + 4;
+    context.strokeText(node.label, x + 6, ly);
     context.fillStyle = '#ffffff';
-    context.fillText(node.label, x + 8, y + 4);
+    context.fillText(node.label, x + 6, ly);
   }
 
   const [dx, dy] = at(to);

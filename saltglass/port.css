@@ -69,7 +69,7 @@ a{color:#C6C6C6}
 /* One capsule button family: chrome socket ring, red core. Hover shows the pressed art. */
 button{
   --h:25px;position:relative;isolation:isolate;height:var(--h);min-width:99px;margin:0;padding:0 12px;border:0;border-radius:999px;
-  cursor:pointer;color:var(--cap-label);font:400 12px/var(--h) var(--sans);text-align:center;white-space:nowrap;text-shadow:0 1px #1A0000;
+  cursor:pointer;color:var(--cap-label);font:700 12px/var(--h) var(--sans);text-align:center;white-space:nowrap;text-shadow:0 1px #1A0000;
   background:linear-gradient(#4A4A4A 0 1px,#313131 1px 4px,#4A3131 4px 5px,#000 5px calc(100% - 5px),#393131 calc(100% - 5px) calc(100% - 4px),
     #8C8C8C calc(100% - 4px) calc(100% - 3px),#736B6B calc(100% - 3px) calc(100% - 2px),#848C8C calc(100% - 2px) calc(100% - 1px),#525252 calc(100% - 1px));
   box-shadow:inset 1px 0 #737373,inset -1px 0 #5A5A5A;
@@ -218,7 +218,8 @@ dialog .actions button{font-weight:700}
 .strip-date{flex:none;color:#5C5C5C}
 #service #content{flex:0 1 auto;min-height:150px;overflow:auto;padding:6px 7px 6px 6px;scrollbar-width:thin;scrollbar-color:#5A5A5A #000}
 #service .actions{flex:none;height:36px;padding:0 2px}
-#service .actions button{min-width:90px;padding:0 9px}
+/* Footer capsules share one width (labels are short) and clear the highlight at the left. */
+#service .actions button{min-width:104px;padding:0 10px 0 16px}
 #service-commands{display:contents}
 #service-shop{margin-right:auto!important}
 
@@ -344,10 +345,11 @@ select,input{height:19px;padding:0 3px}
 #bench{width:330px;max-height:300px;padding:6px;display:flex;flex-direction:column;gap:4px;font:var(--fs-store)/var(--lh-store) var(--sans)}
 #bench-title{font:inherit;color:#D6D6D6}
 #bench-title:focus{outline:none}
-/* One small grey line under the title: the Anno capability this outfit stands for. */
-.bench-anno{margin:-2px 0 0;padding:0 6px;font-size:calc(var(--fs-store) - 1px);line-height:var(--lh-store);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bench-anno a{color:#C4C4C4;text-shadow:0 1px #000;text-decoration:none}
-.bench-anno a:is(:hover,:focus-visible){color:#FFF;text-decoration:underline}
+/* The last line in the bench well: a grey "Anno:" label and, in white, the capability this outfit stands for. */
+.bench-anno{margin:6px 0 0;padding-top:5px;border-top:1px solid var(--rule);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bench-anno .label-key{color:var(--ink-header)}
+#outfitter .bench-anno a,.bench-anno a{color:#FFF;text-decoration:none}
+.bench-anno a:is(:hover,:focus-visible){text-decoration:underline}
 .bench-well{flex:0 1 auto;min-height:80px;overflow:auto;padding:6px 7px;background:#000;border-style:solid;border-width:4px 1px 1px 4px;border-color:var(--rim) var(--lip) var(--lip) var(--rim);
   box-shadow:0 0 0 1px #2A2A2A;letter-spacing:.25px;-webkit-font-smoothing:antialiased;scrollbar-width:thin;scrollbar-color:#5A5A5A #000}
 #preview p{margin:0 0 6px}
@@ -442,6 +444,16 @@ select,input{height:19px;padding:0 3px}
 @media (min-width:640px){
   #service{left:calc(var(--px) + 26px);top:calc(var(--py) + 48px)}
   #mail-reply,#quay-reply{left:calc(var(--px) + 88px);top:calc(var(--py) + 112px)}
+  /* Window bottoms land in the bare metal between the port's rows, never across a title or a
+     capsule: the ledger and board end under the port title, the lab between the bank's third and
+     fourth rows, and the replies at the foot of the vista. Longer text scrolls inside the well. */
+  #service{height:274px}
+  #service[data-screen=lab]{height:405px}
+  #service #content{flex:1 1 auto}
+  #service[data-screen=board] #content{grid-template-rows:minmax(0,1fr);overflow:hidden}
+  .bbs-list{min-height:0}
+  #mail-reply,#quay-reply{top:calc(var(--py) + 40px);height:245px;display:flex;flex-direction:column}
+  #mail-reply .reply-copy,#quay-reply .reply-copy{flex:1 1 auto;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#5A5A5A #000}
 }
 @media (min-width:780px){
   #outfitter{left:max(0px,min(var(--px) - 74px,100vw - 766px));top:calc(var(--py) + 98px)}
@@ -523,7 +535,8 @@ select,input{height:19px;padding:0 3px}
   #content .row,#preview .row,#service summary,#outfitter summary{min-height:44px;align-items:center;padding:4px 6px}
   #service .actions{height:auto;padding:4px 0 0}
   #service .actions{flex-wrap:wrap;gap:4px}
-  #service .actions button{flex:1 1 auto;min-width:0;padding:0 10px}
+  #service .actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  #service .actions button{min-width:0;padding:0 8px 0 12px}
   #service-shop{margin-right:0!important}
   select,input{height:32px;font-size:16px}
   textarea{font-size:16px;line-height:21px}

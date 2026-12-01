@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><link rel="icon" href="data:,"><title>Saltglass Reach · Anno</title>
 <link rel="preload" as="font" type="font/woff2" href="fonts/arimo-latin-400-normal.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/arimo-latin-700-normal.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/tinos-latin-400-normal.woff2" crossorigin>
-<link rel="stylesheet" href="port.css?v=stage1"><script>/* Scale the 1024x768 screen to the window on desktop; phones keep the reflowed layout. */(()=>{const r=document.documentElement;function stage(){const w=innerWidth,h=innerHeight;if(w<820||h<560){r.classList.remove('staged');r.style.zoom='';window.stageZoom=1;return}const z=Math.min(w/1024,h/768);r.style.zoom=z;r.classList.add('staged');window.stageZoom=z;const W=w/z,H=h/z;r.style.setProperty('--sx',Math.max(0,Math.floor((W-1024)/2))+'px');r.style.setProperty('--sy',Math.max(0,Math.floor((H-768)/2))+'px');r.style.setProperty('--H',Math.floor(H)+'px')}stage();addEventListener('resize',stage)})()</script></head>
+<link rel="stylesheet" href="port.css?v=fix2"><script>/* Scale the 1024x768 screen to the window on desktop; phones keep the reflowed layout. */(()=>{const r=document.documentElement;function stage(){const w=innerWidth,h=innerHeight;if(w<820||h<560){r.classList.remove('staged');r.style.zoom='';window.stageZoom=1;return}const z=Math.min(w/1024,h/768);r.style.zoom=z;r.classList.add('staged');window.stageZoom=z;const W=w/z,H=h/z;r.style.setProperty('--sx',Math.max(0,Math.floor((W-1024)/2))+'px');r.style.setProperty('--sy',Math.max(0,Math.floor((H-768)/2))+'px');r.style.setProperty('--H',Math.floor(H)+'px')}stage();addEventListener('resize',stage)})()</script></head>
 <body><main>
 <section id="port" aria-label="Docked at Saltglass Reach">
 <img class="vista" src="assets/saltglass.webp?v=art5" width="612" height="285" alt="Rose salt pans under a violet dusk, a long pier of plain piles and a row of slender lighthouse towers with glowing lamps, and a large pale moon.">
@@ -121,8 +121,7 @@
 </dialog>
 <dialog id="bench" class="metal" aria-labelledby="bench-title">
   <div class="window-strip"><h2 id="bench-title" tabindex="-1">Bench</h2></div>
-  <p class="bench-anno"><a id="bench-anno" target="_blank" rel="noopener"></a></p>
-  <div class="bench-well"><div id="preview"></div><div id="equipment"></div></div>
+  <div class="bench-well"><div id="preview"></div><div id="equipment"></div><p class="bench-anno"><span class="label-key">Anno:</span> <a id="bench-anno" target="_blank" rel="noopener"></a></p></div>
   <div class="actions"><button id="bench-done">Done</button></div>
 </dialog>
 <dialog id="mail-reply" class="metal" aria-label="Reply from the west berth"><div class="reply-copy"><p>You find Captain Vale on the step of the mail shed, wringing the water out of a signal flag. She reads the clerk’s copy twice, checking that her name is spelled right this time.</p><p>“Two feet over the road, and the new tables still swear it’s dry till noon. The cart horse is going to want a boat of his own. Give us the bags.”</p><p>The clerk counts out 1,200 credits for a clean filing and slides a red-sealed card across the counter: a Registry Warrant, in your name. By the time you reach the Shearwater, the mail bags are lashed down for Low Bell.</p></div><form method="dialog" class="actions"><button>Okay</button></form></dialog>
@@ -142,4 +141,4 @@ note.textContent='The port board is dark. Part of its works did not arrive from 
 document.getElementById('signal').textContent='Port offline. Reload to retry.';for(const b of document.querySelectorAll('#port nav button'))b.disabled=true;}
 addEventListener('error',e=>{if(!window.saltglassStarted&&e.filename&&new URL(e.filename,location.href).pathname.startsWith(new URL('.',location.href).pathname))portDown()});
 setTimeout(portDown,15000);</script>
-<script type="module" src="port.js?v=flight3" onerror="portDown()"></script></body></html>
+<script type="module" src="port.js?v=fix2" onerror="portDown()"></script></body></html>

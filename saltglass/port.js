@@ -1,5 +1,5 @@
 import init, {extract, inspect} from './engine/pkg/saltglass_reader.js?v=contact1';
-import {paintCourseChart,chartRouteAt,runCrossing} from './piloting.js?v=flight3';
+import {paintCourseChart,chartRouteAt,runCrossing} from './piloting.js?v=fix2';
 
 const $ = selector => document.querySelector(selector);
 const log = "From the landing field at Saltglass Reach you can usually see two moons. For the third, stand on the mail shed step and look through the gap in the cliffs. Iona Vale chalked the spot for visitors. She renews the mark whenever it rains.\n\nVale captains the Shearwater for the Brackwater Packet Company. This morning she brought the company’s new tide tables over from Low Bell, along with one passenger. The tables say the mail road stays dry until noon. The passenger walked in at eleven with his boots full of water.";
@@ -559,7 +559,9 @@ function draw(rerun=false) {
   const dispatchAvailable=['accepted','loaded'].includes(state.mission) || state.receipt;
   $('#export').disabled=!ready || (screen==='board' && !dispatchAvailable);
   const formatLabel = {brat:'Save .ann',conll:'Save BIO'};
-  $('#export').textContent=screen==='board'?(state.receipt?'Export Receipt':'Export Dispatch'):(screen==='lab' && formatLabel[experiment])||'Export Log';
+  // Footer labels stay short so the capsules keep one width; the accessible name says what is saved.
+  $('#export').textContent=(screen==='lab' && formatLabel[experiment])||'Export';
+  $('#export').setAttribute('aria-label',screen==='board'?(state.receipt?'Export receipt':'Export dispatch'):(screen==='lab' && formatLabel[experiment])||'Export log');
   $('#landing-tab').textContent=screen==='board'?'Leave':'Done';
   if(screen==='log'){
     landing.append(el('p',portHistory,'port-prose'),el('p',berthNews[state.mission],'port-prose'));
@@ -570,7 +572,7 @@ function draw(rerun=false) {
     if(!amending){
       if(ready)content.append(registerLines(arrivalCopy,state.vessels,entities),watchLedger());
       else content.append(el('p','Vessel Register: '+(readerFailed?'reader unavailable.':'reader starting.'),'small'));
-      const amend=command('Amend Slip',()=>{amending=true;slipDraft=arrivalCopy;draw();$('#arrival-copy').focus();});
+      const amend=command('Amend',()=>{amending=true;slipDraft=arrivalCopy;draw();$('#arrival-copy').focus();},'Amend slip');
       amend.id='amend-slip';amend.disabled=!ready;
       const compare=command('Compare',()=>{
         state.sample=arrivalCopy;experiment='compare';labResult=null;screen='lab';
@@ -1149,7 +1151,7 @@ function shop(){
   status.hidden=!status.textContent;
   $('#bench-title').textContent='Bench: '+name;
   const link=$('#bench-anno'), capability=catalog[selected][3];
-  link.textContent='Anno: '+capability.name;link.href=capability.doc;
+  link.textContent=capability.name;link.href=capability.doc;
   const specs=rows=>{
     const plate=el('dl',undefined,'label-lines');
     for(const [label,value] of rows)labelLine(plate,label+':',value);
