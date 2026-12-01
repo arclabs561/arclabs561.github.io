@@ -254,6 +254,19 @@
     "kestrel2b.png"
    ],
    "prompt": "The first attached image is our own render of an instrument; the second is our own render of the small starship it is fitted to. Show this exact instrument (identical design, salt-glass element and colored accent light) installed in its place aboard that ship: clamped to the edge of the ship's watch desk over a dark chart surface. Close, dramatic three-quarter view from slightly below, the instrument large in frame and cut off by the right or bottom edge. Everything except the instrument (the surrounding hull plates, bay walls, brackets, cables and panels) is rendered dim, dark and almost monochrome in desaturated gunmetal grey, catching only faint cool rim light. The instrument itself is the only fully lit, full-color, crisp element, as if a spotlight falls on it alone. Late-1990s raytraced 3D render, crisp specular highlights, hard shadows. No people, no text, no labels, no interface, no border."
+  },
+  "kestrel-info.webp": {
+   "model": "google/gemini-3-pro-image",
+   "response_model": "google/gemini-3-pro-image",
+   "provider": "Google",
+   "date": "2026-12-01T02:29:16.085248+00:00",
+   "aspect_ratio": "3:2",
+   "image_size": "2K",
+   "style_references": [
+    "kestrel2b.png",
+    "approach.png"
+   ],
+   "prompt": "The first attached image is our own render of a small starship; the second is our own render of the planet it serves. Make a dramatic cinematic late-1990s raytraced 3D scene: this exact ship (identical hull plates, rose-red flank stripe, mail mast with dish, amber engine glow) flying large in the foreground, three-quarter view from front left and slightly above, its engines blazing with hot amber plumes, cut off slightly by the left edge. Behind it, the attached salt planet hangs large, partly in shadow, with its two pale moons, against black space with sparse sharp stars and one faint thin grey haze band. Hard light from the right, crisp specular highlights, no lens flare, no bloom, no text, no border."
   }
  }
 }
