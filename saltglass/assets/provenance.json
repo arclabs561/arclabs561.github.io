@@ -327,6 +327,38 @@
    "aspect_ratio": "1:1",
    "style_references": [],
    "prompt": "A view from space rendered as late-1990s raytraced CG for a space trading computer game: one planet as a hard-edged disc against pure black space with sparse sharp small stars, lit from the upper left with the terminator on the lower right falling to true black. A fictional salt world (not Earth: invented irregular fractal coastlines, no recognisable continents) in bold saturated colour, smooth raytraced sphere shading, not low-poly, not pixel art: bright bone-white salt continents, vivid rose-red and deep wine seas, thin bright pale-blue atmospheric rim, a few crisp cloud streaks. The planet is centred and fills about 80 percent of the frame height. No moons, no nebula, no glow, no lens flare, no text."
+  },
+  "portrait-vale.webp": {
+   "model": "google/gemini-3-pro-image",
+   "response_model": "google/gemini-3-pro-image",
+   "provider": "Google",
+   "date": "2026-12-01T13:45:50.060988+00:00",
+   "aspect_ratio": "1:1",
+   "prompt": "A character portrait for a late-1990s computer game communication screen: bust, head and shoulders, three-quarter view, painted in a bold pulpy airbrushed comic style with strong rim light and saturated shading, slightly dramatic, on a flat solid single-colour background field. No text, no letters, no logos, no border. Original character, not resembling any real or famous person. Character: Captain Iona Vale, a weathered woman in her fifties who skippers a mail packet starship: short iron-grey hair under a battered peaked cap, salt-crusted dark naval coat with a high collar, a signal flag tucked in her pocket, sharp amused eyes, a faint scar on her chin. Background: flat deep teal."
+  },
+  "portrait-clerk.webp": {
+   "model": "google/gemini-3-pro-image",
+   "response_model": "google/gemini-3-pro-image",
+   "provider": "Google",
+   "date": "2026-12-01T13:45:50.505323+00:00",
+   "aspect_ratio": "1:1",
+   "prompt": "A character portrait for a late-1990s computer game communication screen: bust, head and shoulders, three-quarter view, painted in a bold pulpy airbrushed comic style with strong rim light and saturated shading, slightly dramatic, on a flat solid single-colour background field. No text, no letters, no logos, no border. Original character, not resembling any real or famous person. Character: the harbour clerk of the Soundings Office, a thin precise man with round wire spectacles, a stiff high-collared black uniform with a small red enamel seal pin, a pencil behind his ear, unimpressed expression. Background: flat warm ivory."
+  },
+  "portrait-quay.webp": {
+   "model": "google/gemini-3-pro-image",
+   "response_model": "google/gemini-3-pro-image",
+   "provider": "Google",
+   "date": "2026-12-01T13:45:50.435463+00:00",
+   "aspect_ratio": "1:1",
+   "prompt": "A character portrait for a late-1990s computer game communication screen: bust, head and shoulders, three-quarter view, painted in a bold pulpy airbrushed comic style with strong rim light and saturated shading, slightly dramatic, on a flat solid single-colour background field. No text, no letters, no logos, no border. Original character, not resembling any real or famous person. Character: the Low Bell quay master, a broad bearded man with a rope-burned wool sweater, teal oilskin jacket and a relay headset around his neck, cheerful, holding a mug. Background: flat burnt orange."
+  },
+  "portrait-glinnery.webp": {
+   "model": "google/gemini-3-pro-image",
+   "response_model": "google/gemini-3-pro-image",
+   "provider": "Google",
+   "date": "2026-12-01T13:45:49.225616+00:00",
+   "aspect_ratio": "1:1",
+   "prompt": "A character portrait for a late-1990s computer game communication screen: bust, head and shoulders, three-quarter view, painted in a bold pulpy airbrushed comic style with strong rim light and saturated shading, slightly dramatic, on a flat solid single-colour background field. No text, no letters, no logos, no border. Original character, not resembling any real or famous person. Character: a proving officer of a weapons-grade lens works, a tall composed woman with sleek black hair pulled back, a chrome-trimmed gunmetal uniform with a small faceted violet lens badge ringed in crimson at the collar, a calm salesman's half-smile that does not reach her eyes. Background: flat hot magenta-violet."
   }
  },
  "makers": {
