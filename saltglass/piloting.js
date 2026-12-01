@@ -212,7 +212,7 @@ function flightPainter(canvas, route) {
   const kestrel = new Image();
   paintSector(sectorContext, planet);
   planet.addEventListener('load', () => paintSector(sectorContext, planet), {once: true});
-  planet.src = new URL('./assets/approach.webp?v=art2', import.meta.url).href;
+  planet.src = new URL('./assets/approach.webp?v=art4', import.meta.url).href;
   kestrel.src = new URL('./assets/kestrel-overhead.webp?v=art3', import.meta.url).href;
 
   function marker(point, active, range, color) {

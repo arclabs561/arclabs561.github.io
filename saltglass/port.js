@@ -48,7 +48,7 @@ const readers = ['pilot','crf','registry','heuristic','patterns'];
 // 2 rows of 384x384 cells; a Nova-sized sheet of 40x32 icons (160x64 for these eight) needs only
 // its record changed: {src:'assets/catalog.webp?v=…', columns:4, rows:2, cell:[40,32]}. The
 // stylesheet fits each sprite to its slot at the cell's aspect ratio (40x32 in a grid cell).
-const ATLAS = {src:'assets/catalog.webp?v=art2', columns:4, rows:2, cell:[384,384]};
+const ATLAS = {src:'assets/catalog.webp?v=art4', columns:4, rows:2, cell:[160,128]};
 const PREVIEWS = {src:'assets/previews.webp?v=art3', columns:4, rows:2, cell:[400,400]};
 for(const [prefix,atlas] of [['atlas',ATLAS],['preview',PREVIEWS]]){
   const style=document.documentElement.style;
@@ -410,7 +410,7 @@ function draw(rerun=false) {
   if(!docked)showService(false);
   if(atLowBell){
     const vista=$('#lowbell-vista');
-    if(!vista.hasAttribute('src'))vista.src='assets/low-bell.webp?v=art2';
+    if(!vista.hasAttribute('src'))vista.src='assets/low-bell.webp?v=art4';
     const result=routes[state.route];
     $('#lowbell-call').textContent='Mail received · '+result.name;
     $('#quay-outcome').textContent=result.arrival;
@@ -611,7 +611,7 @@ function drawFlight(){
   const vista=$('#approach-vista');
   vista.hidden=position!=='choose';
   if(position==='choose'){
-    if(!vista.hasAttribute('src'))vista.src='assets/approach.webp?v=art2';
+    if(!vista.hasAttribute('src'))vista.src='assets/approach.webp?v=art4';
     title.textContent='Set course for Low Bell';
     message.textContent='The mail is aboard. Plot a course before clearing the berth.';
     controls.append(action('Open course chart',openChart));

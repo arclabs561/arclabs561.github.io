@@ -4,81 +4,108 @@
   "google_gemini_api_additional_terms": "https://ai.google.dev/gemini-api/terms",
   "note": "Generated through OpenRouter with Google Gemini 3 Pro Image. Google states it does not claim ownership of generated content; images carry an invisible SynthID watermark. No third-party image was used as an input, reference or style guide."
  },
- "processing": "Python/Pillow: center crop to 612:285 and Lanczos resize to 1224x570 for landscapes; outfit renders cropped to the object bounds with 6% padding and resized into 384 px atlas cells (order: register, receiver, tide, pilot, drum, gazetteer, sorter, shutter); the register cell's dark backdrop was mapped to black (black point 42); ship sprites keyed from black to alpha; housing resized to 384 px. WebP via Pillow. Outfitter previews (previews.webp: each instrument shown installed aboard the Kestrel, lit over a dim monochrome interior, 400 px cells, same order as catalog.webp) were generated from each outfit's own render passed back as a reference image; the Kestrel overhead was generated from the Kestrel render the same way. style_references name only this project's own generated images.",
+ "processing": "Python/Pillow: center crop to 612:285 and Lanczos resize to 1224x570 for landscapes; outfit renders cropped to the object bounds with 6% padding and resized into 384 px atlas cells (order: register, receiver, tide, pilot, drum, gazetteer, sorter, shutter); the register cell's dark backdrop was mapped to black (black point 42); ship sprites keyed from black to alpha; housing resized to 384 px. WebP via Pillow. Outfitter previews (previews.webp: each instrument shown installed aboard the Kestrel, lit over a dim monochrome interior, 400 px cells, same order as catalog.webp) were generated from each outfit's own render passed back as a reference image; the Kestrel overhead was generated from the Kestrel render the same way. style_references name only this project's own generated images. Grid tiles (catalog.webp: 4x2 cells of 160x128, i.e. 4x the 40x32 Nova icon) were generated from each outfit's in-situ preview as a reference, fitted to 5:4 and given a 0.82 gamma lift for legibility. Landscapes have black letterbox rows trimmed before cropping.",
  "assets": {
   "catalog.webp": {
    "register": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T02:14:00.037090+00:00",
-    "aspect_ratio": "1:1",
-    "prompt": "A single vessel register: a short stack of thin etched salt-glass discs threaded on a steel axle, held in a low gunmetal cradle with a small side crank, shown as a late-1990s raytraced 3D product render. Machined gunmetal steel and brushed aluminum with black rubber and smoked glass parts, crisp specular highlights, hard shadows. Its working element is made of salt glass: pale, milky, slightly translucent crystalline glass with faceted salt-crystal growth on its edges, faintly lit from inside. Key light from upper left, strong cool rim light from behind right. One small signal-red index lamp on the cradle is the only saturated color. Pure black background, no floor, no environment reflections. Three-quarter view from 30 degrees above. The whole object is visible, centered, filling 90 percent of the frame, with a bold, simple, instantly readable silhouette. Neutral desaturated palette. No brass, no copper, no wood, no rust, no painted wear, no rivets, no outlines, no text, no logo, no interface."
+    "date": "2026-12-01T02:30:15.556528+00:00",
+    "aspect_ratio": "5:4",
+    "style_references": [
+     "register.png"
+    ],
+    "prompt": "The attached image is our own render of an instrument installed aboard a small starship. Render the same scene again as a small catalog thumbnail: the camera pulled back so the whole instrument is visible, centered, and filling about 75 percent of the frame, with a bold, simple, instantly readable silhouette. Keep the same dim, dark, almost monochrome gunmetal surroundings close around it, darker toward the frame edges, and keep the instrument as the only fully lit, full-color, crisp element. Late-1990s raytraced 3D render. No people, no text, no interface, no border."
    },
    "receiver": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T02:14:01.259843+00:00",
-    "aspect_ratio": "1:1",
-    "prompt": "A single compact survey receiver: a small dish on a two-axis gunmetal gimbal, the dish face of milky salt glass with a thin steel feed horn at its center, shown as a late-1990s raytraced 3D product render. Machined gunmetal steel and brushed aluminum with black rubber and smoked glass parts, crisp specular highlights, hard shadows. Its working element is made of salt glass: pale, milky, slightly translucent crystalline glass with faceted salt-crystal growth on its edges, faintly lit from inside. Key light from upper left, strong cool rim light from behind right. One small cyan status lamp on the gimbal base is the only saturated color. Pure black background, no floor, no environment reflections. Three-quarter view from 30 degrees above. The whole object is visible, centered, filling 90 percent of the frame, with a bold, simple, instantly readable silhouette. Neutral desaturated palette. No brass, no copper, no wood, no rust, no painted wear, no rivets, no outlines, no text, no logo, no interface."
+    "date": "2026-12-01T02:30:15.631384+00:00",
+    "aspect_ratio": "5:4",
+    "style_references": [
+     "receiver.png"
+    ],
+    "prompt": "The attached image is our own render of an instrument installed aboard a small starship. Render the same scene again as a small catalog thumbnail: the camera pulled back so the whole instrument is visible, centered, and filling about 75 percent of the frame, with a bold, simple, instantly readable silhouette. Keep the same dim, dark, almost monochrome gunmetal surroundings close around it, darker toward the frame edges, and keep the instrument as the only fully lit, full-color, crisp element. Late-1990s raytraced 3D render. No people, no text, no interface, no border."
    },
    "tide": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T02:15:41.442553+00:00",
-    "aspect_ratio": "1:1",
-    "prompt": "A single tide comparator: a low dark steel deck carrying two large open tape reels side by side, the tape a thin band of salt glass running between them over a small steel read head, shown as a late-1990s raytraced 3D product render. Machined gunmetal steel and brushed aluminum with black rubber and smoked glass parts, crisp specular highlights, hard shadows. Its working element is made of salt glass: pale, milky, slightly translucent crystalline glass with faceted salt-crystal growth on its edges, faintly lit from inside. Key light from upper left, strong cool rim light from behind right. One small amber level lamp on the deck front is the only saturated color. Pure black background, no floor, no reflections, no shadow on the ground. Three-quarter view from 30 degrees above. The whole object is visible, centered, filling 90 percent of the frame, with a bold, simple, compact, instantly readable silhouette. Neutral desaturated palette. No brass, no copper, no wood, no rust, no painted wear, no rivets, no outlines, no text, no logo, no interface."
+    "date": "2026-12-01T02:30:15.488797+00:00",
+    "aspect_ratio": "5:4",
+    "style_references": [
+     "tide.png"
+    ],
+    "prompt": "The attached image is our own render of an instrument installed aboard a small starship. Render the same scene again as a small catalog thumbnail: the camera pulled back so the whole instrument is visible, centered, and filling about 75 percent of the frame, with a bold, simple, instantly readable silhouette. Keep the same dim, dark, almost monochrome gunmetal surroundings close around it, darker toward the frame edges, and keep the instrument as the only fully lit, full-color, crisp element. Late-1990s raytraced 3D render. No people, no text, no interface, no border."
    },
    "pilot": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T02:15:40.211942+00:00",
-    "aspect_ratio": "1:1",
-    "prompt": "A single harbor pilot's instrument: a chunky steel sighting module with a short pivoting sighting arm over a curved arc scale, the arc a band of salt glass, on a squat block body, shown as a late-1990s raytraced 3D product render. Machined gunmetal steel and brushed aluminum with black rubber and smoked glass parts, crisp specular highlights, hard shadows. Its working element is made of salt glass: pale, milky, slightly translucent crystalline glass with faceted salt-crystal growth on its edges, faintly lit from inside. Key light from upper left, strong cool rim light from behind right. One small cyan screen on the block face is the only saturated color. Pure black background, no floor, no reflections, no shadow on the ground. Three-quarter view from 30 degrees above. The whole object is visible, centered, filling 90 percent of the frame, with a bold, simple, compact, instantly readable silhouette. Neutral desaturated palette. No brass, no copper, no wood, no rust, no painted wear, no rivets, no outlines, no text, no logo, no interface."
+    "date": "2026-12-01T02:30:15.945133+00:00",
+    "aspect_ratio": "5:4",
+    "style_references": [
+     "pilot.png"
+    ],
+    "prompt": "The attached image is our own render of an instrument installed aboard a small starship. Render the same scene again as a small catalog thumbnail: the camera pulled back so the whole instrument is visible, centered, and filling about 75 percent of the frame, with a bold, simple, instantly readable silhouette. Keep the same dim, dark, almost monochrome gunmetal surroundings close around it, darker toward the frame edges, and keep the instrument as the only fully lit, full-color, crisp element. Late-1990s raytraced 3D render. No people, no text, no interface, no border."
    },
    "drum": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T02:16:21.642613+00:00",
-    "aspect_ratio": "1:1",
-    "prompt": "A single context drum: a tall upright barrel-shaped lighthouse lens of stacked ribbed salt-glass rings, standing on a squat round steel turntable base with a small gear at its foot, taller than it is wide, shown as a late-1990s raytraced 3D product render. Machined gunmetal steel and brushed aluminum with black rubber and smoked glass parts, crisp specular highlights, hard shadows. Its working element is made of salt glass: pale, milky, slightly translucent crystalline glass with faceted salt-crystal growth on its edges, faintly lit from inside. Key light from upper left, strong cool rim light from behind right. One thin signal-red stripe around the drum is the only saturated color. Pure black background, no floor, no reflections, no shadow on the ground. Three-quarter view from 30 degrees above. The whole object is visible, centered, filling 90 percent of the frame, with a bold, simple, compact, instantly readable silhouette. Neutral desaturated palette. No brass, no copper, no wood, no rust, no painted wear, no rivets, no outlines, no text, no logo, no interface."
+    "date": "2026-12-01T02:30:17.487646+00:00",
+    "aspect_ratio": "5:4",
+    "style_references": [
+     "drum.png"
+    ],
+    "prompt": "The attached image is our own render of an instrument installed aboard a small starship. Render the same scene again as a small catalog thumbnail: the camera pulled back so the whole instrument is visible, centered, and filling about 75 percent of the frame, with a bold, simple, instantly readable silhouette. Keep the same dim, dark, almost monochrome gunmetal surroundings close around it, darker toward the frame edges, and keep the instrument as the only fully lit, full-color, crisp element. Late-1990s raytraced 3D render. No people, no text, no interface, no border."
    },
    "gazetteer": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T02:15:41.808921+00:00",
-    "aspect_ratio": "1:1",
-    "prompt": "A single port gazetteer: a fan of thick salt-glass index plates spread on a steel pivot, mounted on a heavy steel foot, the fan open in a half circle, shown as a late-1990s raytraced 3D product render. Machined gunmetal steel and brushed aluminum with black rubber and smoked glass parts, crisp specular highlights, hard shadows. Its working element is made of salt glass: pale, milky, slightly translucent crystalline glass with faceted salt-crystal growth on its edges, faintly lit from inside. Key light from upper left, strong cool rim light from behind right. A white-hot glow along the plate edges is the only saturated color. Pure black background, no floor, no reflections, no shadow on the ground. Three-quarter view from 30 degrees above. The whole object is visible, centered, filling 90 percent of the frame, with a bold, simple, compact, instantly readable silhouette. Neutral desaturated palette. No brass, no copper, no wood, no rust, no painted wear, no rivets, no outlines, no text, no logo, no interface."
+    "date": "2026-12-01T02:30:16.675072+00:00",
+    "aspect_ratio": "5:4",
+    "style_references": [
+     "gazetteer.png"
+    ],
+    "prompt": "The attached image is our own render of an instrument installed aboard a small starship. Render the same scene again as a small catalog thumbnail: the camera pulled back so the whole instrument is visible, centered, and filling about 75 percent of the frame, with a bold, simple, instantly readable silhouette. Keep the same dim, dark, almost monochrome gunmetal surroundings close around it, darker toward the frame edges, and keep the instrument as the only fully lit, full-color, crisp element. Late-1990s raytraced 3D render. No people, no text, no interface, no border."
    },
    "sorter": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T02:15:41.480916+00:00",
-    "aspect_ratio": "1:1",
-    "prompt": "A single wire sorter: a squat dark steel block with three tall salt-glass ceramic-like insulator terminals in a row on top, short black cables looping between them, shown as a late-1990s raytraced 3D product render. Machined gunmetal steel and brushed aluminum with black rubber and smoked glass parts, crisp specular highlights, hard shadows. Its working element is made of salt glass: pale, milky, slightly translucent crystalline glass with faceted salt-crystal growth on its edges, faintly lit from inside. Key light from upper left, strong cool rim light from behind right. One small amber lamp on the block side is the only saturated color. Pure black background, no floor, no reflections, no shadow on the ground. Three-quarter view from 30 degrees above. The whole object is visible, centered, filling 90 percent of the frame, with a bold, simple, compact, instantly readable silhouette. Neutral desaturated palette. No brass, no copper, no wood, no rust, no painted wear, no rivets, no outlines, no text, no logo, no interface."
+    "date": "2026-12-01T02:30:16.880504+00:00",
+    "aspect_ratio": "5:4",
+    "style_references": [
+     "sorter.png"
+    ],
+    "prompt": "The attached image is our own render of an instrument installed aboard a small starship. Render the same scene again as a small catalog thumbnail: the camera pulled back so the whole instrument is visible, centered, and filling about 75 percent of the frame, with a bold, simple, instantly readable silhouette. Keep the same dim, dark, almost monochrome gunmetal surroundings close around it, darker toward the frame edges, and keep the instrument as the only fully lit, full-color, crisp element. Late-1990s raytraced 3D render. No people, no text, no interface, no border."
    },
    "shutter": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T02:15:41.152810+00:00",
-    "aspect_ratio": "1:1",
-    "prompt": "A single mail shutter: a square armored steel housing with a large circular iris shutter in its face, the iris blades of smoked salt glass, partly open, shown as a late-1990s raytraced 3D product render. Machined gunmetal steel and brushed aluminum with black rubber and smoked glass parts, crisp specular highlights, hard shadows. Its working element is made of salt glass: pale, milky, slightly translucent crystalline glass with faceted salt-crystal growth on its edges, faintly lit from inside. Key light from upper left, strong cool rim light from behind right. A white-hot glow behind the iris blades is the only saturated color. Pure black background, no floor, no reflections, no shadow on the ground. Three-quarter view from 30 degrees above. The whole object is visible, centered, filling 90 percent of the frame, with a bold, simple, compact, instantly readable silhouette. Neutral desaturated palette. No brass, no copper, no wood, no rust, no painted wear, no rivets, no outlines, no text, no logo, no interface."
+    "date": "2026-12-01T02:30:15.788876+00:00",
+    "aspect_ratio": "5:4",
+    "style_references": [
+     "shutter.png"
+    ],
+    "prompt": "The attached image is our own render of an instrument installed aboard a small starship. Render the same scene again as a small catalog thumbnail: the camera pulled back so the whole instrument is visible, centered, and filling about 75 percent of the frame, with a bold, simple, instantly readable silhouette. Keep the same dim, dark, almost monochrome gunmetal surroundings close around it, darker toward the frame edges, and keep the instrument as the only fully lit, full-color, crisp element. Late-1990s raytraced 3D render. No people, no text, no interface, no border."
    }
   },
   "watch-officer.webp": {
    "model": "google/gemini-3-pro-image",
    "response_model": "google/gemini-3-pro-image",
    "provider": "Google",
-   "date": "2026-12-01T02:14:52.677227+00:00",
-   "aspect_ratio": "1:1",
-   "prompt": "A single watch-officer's tracing instrument: a squat heavy round gunmetal base with a short, thick, hinged steel arm that holds a large faceted salt-glass stylus pointing down at an angle, like a bold oversized pen, compact and chunky in silhouette, shown as a late-1990s raytraced 3D product render. Machined gunmetal steel and brushed aluminum with black rubber and smoked glass parts, crisp specular highlights, hard shadows. Its working element is made of salt glass: pale, milky, slightly translucent crystalline glass with faceted salt-crystal growth on its edges, faintly lit from inside. Key light from upper left, strong cool rim light from behind right. A faint amber glow inside the glass stylus tip is the only saturated color. Pure black background, no floor, no environment reflections. Three-quarter view from 30 degrees above. The whole object is visible, centered, filling 90 percent of the frame, with a bold, simple, instantly readable silhouette. Neutral desaturated palette. No brass, no copper, no wood, no rust, no painted wear, no rivets, no outlines, no text, no logo, no interface."
+   "date": "2026-12-01T02:30:15.303397+00:00",
+   "aspect_ratio": "5:4",
+   "style_references": [
+    "officer.png"
+   ],
+   "prompt": "The attached image is our own render of an instrument installed aboard a small starship. Render the same scene again as a small catalog thumbnail: the camera pulled back so the whole instrument is visible, centered, and filling about 75 percent of the frame, with a bold, simple, instantly readable silhouette. Keep the same dim, dark, almost monochrome gunmetal surroundings close around it, darker toward the frame edges, and keep the instrument as the only fully lit, full-color, crisp element. Late-1990s raytraced 3D render. No people, no text, no interface, no border."
   },
   "saltglass.webp": {
    "model": "google/gemini-3-pro-image",
