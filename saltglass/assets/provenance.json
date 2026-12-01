@@ -41,25 +41,21 @@
    "model": "google/gemini-3-pro-image",
    "response_model": "google/gemini-3-pro-image",
    "provider": "Google",
-   "date": "2026-12-01T02:21:06.324728+00:00",
+   "date": "2026-12-01T12:32:13.931868+00:00",
    "aspect_ratio": "1:1",
-   "image_size": "2K",
-   "style_references": [
-    "register.png"
-   ],
-   "prompt": "Use the attached render only as a reference for material quality, lighting and render style (machined gunmetal, salt-white glass, crisp late-1990s raytraced CG). Design a new, original small mail-packet starship and render it in that style: a compact, chunky, workmanlike hull, wider and heavier than a fighter, built from layered gunmetal and salt-white ceramic hull plates with visible panel seams, small vents and greebles, a raised bridge block with a smoked-glass window band, a stubby dorsal mail mast with a small dish, two short engine pods at the stern with a hot amber glow, a ribbed cargo spine. One muted rose-red painted panel stripe on the flanks is the only paint color. Three-quarter view from 30 degrees above and front left, whole ship visible, centered, filling 85 percent of the frame, pure black background, no floor, no reflections. It must not look like a space shuttle or an airplane; no wings, no blue, no chevrons, no text, no logo."
+   "style_references": [],
+   "prompt": "A single small starship rendered as late-1990s raytraced CG for a space trading computer game, three-quarter view from above and front left, on a pure black background, the whole ship visible, filling about 85 percent of the frame, one bold silhouette with clear negative space. Design: an original mail packet named after a seabird: a long slender central hull of dark gunmetal and charcoal panels, two swept gull-like wings angled down that carry a pair of separate outrigger engine nacelles held away from the hull on thin pylons, a small raised cockpit with a smoked-glass canopy near the pointed prow, a narrow dorsal fin, a slim cylindrical mail pod slung under the hull. Hull mostly dark and mid grey with fine panel seams and small greebles, one rose-red stripe along each wing, warm amber glow in the nacelle exhausts, a few tiny cyan running lights. One hard key light from the upper left, deep shadows, crisp specular highlights. No text, no logos, no boxy shapes, no blue paint, no chevrons."
   },
   "shearwater-overhead.webp": {
    "model": "google/gemini-3-pro-image",
    "response_model": "google/gemini-3-pro-image",
    "provider": "Google",
-   "date": "2026-12-01T02:21:54.415541+00:00",
-   "aspect_ratio": "21:9",
-   "image_size": "2K",
+   "date": "2026-12-01T12:33:22.301247+00:00",
+   "aspect_ratio": "16:9",
    "style_references": [
-    "kestrel2b.png"
+    "yard-b.png"
    ],
-   "prompt": "The attached image is our own render of a starship. Render this exact same ship, identical design, hull plates, rose-red flank stripe, mail mast with dish and amber engine glow, seen exactly from directly above as a top-down orthographic view, nose pointing right, stern and engines at left. Light it evenly from directly overhead with soft ambient fill so no side of the hull is in shadow and highlights sit on the centerline. Late-1990s raytraced 3D render, crisp. The whole ship visible, centered, filling 90 percent of the frame width. Pure black background, no shadow, no floor, no text."
+   "prompt": "The attached image is our own render of a small starship. Show this exact same ship from DIRECTLY ABOVE, a plan view looking straight down on its back, as a sprite for a top-down space game: we see the top of the hull and both wings spread symmetrically to the left and right of the centreline, the two outrigger nacelles on the wings, the dorsal fin as a thin line along the centreline, the cockpit canopy near the nose. Nose pointing to the right edge of the image, engines to the left. NOT a side view, NOT a three-quarter view: the ship must look symmetric about a horizontal centreline. Even overhead lighting, no shadows. Late-1990s raytraced CG. Pure black background, the ship centred, filling 85 percent of the frame width. No text."
   },
   "housing.webp": {
    "model": "google/gemini-3-pro-image",
@@ -273,14 +269,13 @@
    "model": "google/gemini-3-pro-image",
    "response_model": "google/gemini-3-pro-image",
    "provider": "Google",
-   "date": "2026-12-01T02:29:16.085248+00:00",
+   "date": "2026-12-01T12:32:51.010266+00:00",
    "aspect_ratio": "3:2",
    "image_size": "2K",
    "style_references": [
-    "kestrel2b.png",
-    "approach.png"
+    "yard-b.png"
    ],
-   "prompt": "The first attached image is our own render of a small starship; the second is our own render of the planet it serves. Make a dramatic cinematic late-1990s raytraced 3D scene: this exact ship (identical hull plates, rose-red flank stripe, mail mast with dish, amber engine glow) flying large in the foreground, three-quarter view from front left and slightly above, its engines blazing with hot amber plumes, cut off slightly by the left edge. Behind it, the attached salt planet hangs large, partly in shadow, with its two pale moons, against black space with sparse sharp stars and one faint thin grey haze band. Hard light from the right, crisp specular highlights, no lens flare, no bloom, no text, no border."
+   "prompt": "The attached image is our own render of a small starship. Make a cinematic late-1990s raytraced CG scene of this exact ship (identical design and colours) flying past in the foreground, three-quarter view from front left and slightly below, large in frame and cut off a little by the left edge, its amber exhausts glowing. Behind it, deep black space with sparse small sharp stars and the limb of a dark salt world with rose seas at the lower right, mostly in shadow. Dark, moody key: the ship's hull mostly in shadow with hard rim light and a few crisp highlights, only small areas bright. No lens flare, no bloom, no text, no border."
   },
   "station-low-bell.webp": {
    "model": "google/gemini-3-pro-image",
