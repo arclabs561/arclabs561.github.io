@@ -118,7 +118,8 @@ function surface(w, h) {
 
 // Size a canvas's backing store to its CSS box times devicePixelRatio. Returns CSS size and ratio.
 function fit(canvas) {
-  const ratio = window.devicePixelRatio || 1;
+  // The desktop stage is zoomed (index.html); render at the zoomed size so text and sprites stay sharp.
+  const ratio = (window.devicePixelRatio || 1) * (window.stageZoom || 1);
   const w = canvas.clientWidth;
   const h = canvas.clientHeight;
   const bw = Math.max(1, Math.round(w * ratio));

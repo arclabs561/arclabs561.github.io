@@ -542,3 +542,17 @@ select,input{height:19px;padding:0 3px}
   #item-cradle{width:104px;height:104px}
   #large-icon{--box-w:96px;--box-h:96px}
 }
+
+/* ---------- Desktop stage: the 1024x768 screen, zoomed to fit the window (see index.html) ---------- */
+@media (min-width:820px){
+  :root.staged{--px:calc(var(--sx) + 203px);--py:calc(var(--sy) + 125px)}
+  :root.staged body{min-height:0;overflow:hidden}
+  :root.staged main{min-height:var(--H)}
+  :root.staged #ship-rail{top:var(--sy);bottom:auto;right:var(--sx);height:768px}
+  :root.staged #orbit{left:var(--sx);top:var(--sy);right:calc(var(--sx) + var(--rail));min-height:768px}
+  :root.staged #orbit[data-underway=true]{--field-h:768px;height:768px;min-height:0}
+  :root.staged #helm-help{left:calc(var(--sx) + 251px);top:calc(var(--sy) + 274px)}
+  :root.staged #course-chart{left:calc(var(--sx) + 116px);top:calc(var(--sy) + 150px)}
+  :root.staged #outfitter{left:calc(var(--px) - 74px)}
+  :root.staged #bench{left:calc(var(--px) + 226px)}
+}
