@@ -148,6 +148,10 @@ const state = {
   route: Object.hasOwn(routes,saved?.route) ? saved.route : null,
   flight: flightPositions.includes(saved?.position) ? saved.flight : null,
   // Added after the first saves: read defensively, and an older save starts with the purse.
+  // Underway with the course cleared from the chart: the rail reads No Course until it is plotted again.
+  navOff: saved?.navOff===true && flightPositions.includes(saved?.position),
+  // The yard that built the hull; it sets the rail's skin. 'saltglass' or 'glinnery'.
+  hull_maker: saved?.hull_maker==='glinnery'?'glinnery':'saltglass',
   credits: Number.isFinite(saved?.credits) && saved.credits>=0 ? Math.floor(saved.credits) : STARTING_CREDITS,
   paid: {notice:saved?.paid?.notice===true, mail:saved?.paid?.mail===true},
   licenses: {warrant:saved?.licenses?.warrant===true, survey:saved?.licenses?.survey===true},
@@ -565,8 +569,12 @@ function draw(rerun=false) {
   contact.hidden=underway;
   $('#target-contact').hidden=!underway;
   contact.setAttribute('aria-label',docked?'No Target, open the west berth ledger':'No Target');
-  // One line: the reader, then the register when it is aboard.
-  $('#ship-reader').textContent=catalog[state.reader][0]+(state.vessels?' · Register':'');
+  // One line, read like an item and a count: the reader, then the register when it is aboard. While
+  // the Survey Receiver is the lab's reader it takes the line, with the spare lenses it carries.
+  const surveying=experiment==='neural' && owned('neural')>0;
+  const lenses=owned('spares');
+  $('#ship-reader').textContent=surveying?'Survey Receiver'+(lenses?' · '+lenses+(lenses===1?' Lens':' Lenses'):'')
+    :catalog[state.reader][0]+(state.vessels?' · Register':'');
   const circuits=[['#reader-line',ready,'Reader online','Reader offline'],['#register-line',state.vessels,'Register fitted','Register out']];
   for(const [id,active,on,off] of circuits){
     const line=$(id);line.dataset.active=String(active);line.textContent=active?on:off;line.title=line.textContent;
@@ -575,13 +583,16 @@ function draw(rerun=false) {
     saltglass:'West berth',approach:'Saltglass approach',choose:'Bound for Low Bell',
     crossing:routes[state.route]?.name,'low-bell':'Low Bell Quay',returning:'Bound for Saltglass'
   }[state.position];
-  $('#ship-cargo').textContent=state.mission==='loaded'?'Low Bell mail':'Empty';
+  // The mail bags are a dispatch, carried as Special cargo; the hold itself stays empty.
+  $('#ship-cargo').textContent='Empty';
+  $('#ship-special').textContent=state.mission==='loaded'?'Low Bell mail':'None';
   $('#ship-free').textContent=tons(freeSpace());
   $('#ship-credits').textContent=credits(state.credits).replace(/ cr$/,'');
   const held=Object.keys(licenseNames).filter(id=>state.licenses[id]);
   $('#license-line').hidden=!held.length;
   // Terse like the rest of the rail: the full name alone, the short names together.
   $('#ship-licenses').textContent=held.length===1?licenseNames[held[0]]:held.map(id=>({warrant:'Warrant',survey:'Survey'})[id]).join(', ');
+  $('#ship-rail').dataset.skin=railSkin();
   $('#ship-rail').dataset.docked=String(docked || atLowBell);
   $('#ship-rail').dataset.outbound=String(underway);
   // The third bar is the speed gauge. Docked, it reads empty instead of disappearing.
@@ -767,6 +778,15 @@ function draw(rerun=false) {
   }
   if(screen==='board') drawBoard(content);
 }
+
+// The rail wears the skin of the yard that built the hull. A #skin=glinnery hash previews the
+// other skin without touching the save.
+const RAIL_SKINS=['saltglass','glinnery'];
+function railSkin(){
+  const preview=new URLSearchParams(location.hash.slice(1)).get('skin');
+  return RAIL_SKINS.includes(preview)?preview:state.hull_maker;
+}
+addEventListener('hashchange',()=>{$('#ship-rail').dataset.skin=railSkin();});
 
 function sailTo(position,route=state.route){
   crossing?.stop();

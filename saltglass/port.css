@@ -121,6 +121,26 @@ button:focus-visible{outline:1px dotted #FFF;outline-offset:-7px}
 .port-prose:last-child,.quay-copy{margin:0}
 
 /* ---------- Ship rail ---------- */
+/* Rail skins. The yard that built the hull dresses its instruments: every colour the rail draws
+   with is a custom property here. The default is the Saltglass works' skin (grey cast metal, red
+   glyph domes, red shield bar); data-skin=glinnery is the Glinnery's chrome and gunmetal, with
+   violet domes and shield bar and crimson accents. */
+#ship-rail{
+  --skin-tint:#0000;--skin-sheen:#0000;--skin-label:var(--ink-dim);
+  --skin-shield:var(--bar-shield);--skin-armor:var(--bar-armor);--skin-fuel:var(--bar-fuel);
+  --skin-dome:#5A0A0A;--skin-dome-deep:#260000;--skin-dome-edge:#0A0000;--skin-dome-rim:#6C6C68;--skin-dome-lip:#9A9A94;
+  --skin-glyph-reader:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 19'%3E%3Cpath d='M7.5 5.5l6 4-6 4z' fill='none' stroke='%23E01818' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --skin-glyph-register:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 19'%3E%3Cpath d='M7 5l7 4.5L7 14z' fill='%23E01818'/%3E%3C/svg%3E");
+  --skin-glyph-velocity:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 19'%3E%3Cpath d='M5 6.5l4.5 2.5-1-3.5 5.5 5-4-1.5 1.5 4.5z' fill='%23E01818' stroke='%23E01818' stroke-width='.6' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --skin-bevel:#A2A29C;--skin-foot:#0000;--skin-foot-blend:normal;--skin-accent:#FFF}
+#ship-rail[data-skin=glinnery]{
+  --skin-tint:#1C2236A8;--skin-sheen:#D8E0F040;--skin-label:#A49CC0;
+  --skin-shield:#7A2CD8;--skin-armor:#C8CED8;--skin-fuel:#B0142C;
+  --skin-dome:#4A1488;--skin-dome-deep:#1E0640;--skin-dome-edge:#08020F;--skin-dome-rim:#9AA2B4;--skin-dome-lip:#D0D6E2;
+  --skin-glyph-reader:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 19'%3E%3Cpath d='M7.5 5.5l6 4-6 4z' fill='none' stroke='%23C49BFF' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --skin-glyph-register:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 19'%3E%3Cpath d='M7 5l7 4.5L7 14z' fill='%23C49BFF'/%3E%3C/svg%3E");
+  --skin-glyph-velocity:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 19'%3E%3Cpath d='M5 6.5l4.5 2.5-1-3.5 5.5 5-4-1.5 1.5 4.5z' fill='%23E0283E' stroke='%23E0283E' stroke-width='.6' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --skin-bevel:#C4CAD6;--skin-foot:#3C2E708C;--skin-foot-blend:color;--skin-accent:#F0485E}
 /* Status plate: cast metal, mottled with grime, 7 px of metal between black wells. */
 #ship-rail{display:flex;flex-direction:column;gap:7px;padding:6px 6px 0 7px;overflow:hidden;font:12px/17px var(--sans);text-align:center;letter-spacing:.25px;
   background:
@@ -129,6 +149,8 @@ button:focus-visible{outline:1px dotted #FFF;outline-offset:-7px}
     radial-gradient(55% 6% at 62% 12%,#00000024,#0000),
     radial-gradient(35% 5% at 18% 80%,#2e1a0c26,#0000),
     repeating-radial-gradient(circle at 37% 53%,#0000 0 2px,#00000012 3px,#0000 5px),
+    linear-gradient(100deg,#0000 20%,var(--skin-sheen) 38%,#0000 52%,#0000 70%,var(--skin-sheen) 82%,#0000 94%),
+    linear-gradient(var(--skin-tint),var(--skin-tint)),
     linear-gradient(#0000004d,#0000 32px),
     radial-gradient(120% 90% at 50% 40%,#0000 60%,#00000040),
     url(chrome/metal.webp) 0 0/256px 256px,
@@ -141,26 +163,27 @@ button:focus-visible{outline:1px dotted #FFF;outline-offset:-7px}
 .rail-lines{display:grid;gap:3px;padding:0;margin:-1px 0;background:none;border:0;box-shadow:none}
 .rail-lines span{--fill:0%;--ink-bar:var(--bar-trough);position:relative;display:block;height:19px;text-indent:-9999px;overflow:hidden;white-space:nowrap}
 .rail-lines span::before{content:"";position:absolute;left:0;top:0;width:19px;height:19px;border-radius:50%;
-  background:var(--glyph) center/19px 19px no-repeat,radial-gradient(circle at 45% 38%,#5A0A0A,#260000 55%,#0A0000 70%,#000 72%,#6C6C68 78%,#2A2A2A 92%,#0000 96%);
-  box-shadow:inset 0 1px #9A9A94}
-.rail-lines span::after{content:"";position:absolute;left:23px;right:1px;top:3px;height:13px;border:2px solid;border-color:#1A1A1A #8A8A84 #9A9A94 #222;border-radius:3px;
+  background:var(--glyph) center/19px 19px no-repeat,radial-gradient(circle at 45% 38%,var(--skin-dome),var(--skin-dome-deep) 55%,var(--skin-dome-edge) 70%,#000 72%,var(--skin-dome-rim) 78%,#2A2A2A 92%,#0000 96%);
+  box-shadow:inset 0 1px var(--skin-dome-lip)}
+.rail-lines span::after{content:"";position:absolute;left:23px;right:1px;top:3px;height:13px;border:2px solid;border-color:#1A1A1A var(--skin-bevel) var(--skin-bevel) #222;border-radius:3px;
   background:linear-gradient(#FFFFFF38 0 1px,#0000 1px),linear-gradient(90deg,var(--ink-bar) 0 var(--fill),#000 var(--fill))}
-#reader-line{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 19'%3E%3Cpath d='M7.5 5.5l6 4-6 4z' fill='none' stroke='%23E01818' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E")}
-#register-line{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 19'%3E%3Cpath d='M7 5l7 4.5L7 14z' fill='%23E01818'/%3E%3C/svg%3E")}
-#velocity-line{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 19'%3E%3Cpath d='M5 6.5l4.5 2.5-1-3.5 5.5 5-4-1.5 1.5 4.5z' fill='%23E01818' stroke='%23E01818' stroke-width='.6' stroke-linejoin='round'/%3E%3C/svg%3E");
-  --ink-bar:var(--bar-fuel);--fill:var(--velocity,0%)}
-#reader-line[data-active=true]{--ink-bar:var(--bar-shield);--fill:100%}
-#register-line[data-active=true]{--ink-bar:var(--bar-armor);--fill:100%}
+#reader-line{--glyph:var(--skin-glyph-reader)}
+#register-line{--glyph:var(--skin-glyph-register)}
+#velocity-line{--glyph:var(--skin-glyph-velocity);
+  --ink-bar:var(--skin-fuel);--fill:var(--velocity,0%)}
+#reader-line[data-active=true]{--ink-bar:var(--skin-shield);--fill:100%}
+#register-line[data-active=true]{--ink-bar:var(--skin-armor);--fill:100%}
 #ship-rail dl{margin:0;display:flex;flex-direction:column;gap:7px}
 /* Rail wells: pure black, 3 px corners, dark top-left and light bottom-right outer bevel. */
 #ship-rail dl>div{background:#000;padding:2px 2px 4px;border:1px solid #000;border-radius:3px;
-  box-shadow:-1px -1px 0 1px #2A2A2A,1px 1px 0 1px #A2A29C}
-#ship-rail dt{color:var(--ink-dim);padding-top:1px}
+  box-shadow:-1px -1px 0 1px #2A2A2A,1px 1px 0 1px var(--skin-bevel)}
+#ship-rail dt{color:var(--skin-label);padding-top:1px}
 #ship-rail dd{margin:0;color:#FFF}
 #ship-rail .one-line{padding:1px 4px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #ship-rail .one-line dd{overflow:hidden;text-overflow:ellipsis}
 /* "Free:" line: a grey label and a white value on one line under the cargo. */
-#ship-rail .rail-key{color:var(--ink-dim)}
+#ship-rail .rail-key{color:var(--skin-label)}
+#ship-rail #ship-special{color:var(--skin-accent)}
 /* Target well. Docked: a grey "No Target" (the well still opens the west berth ledger).
    Underway: name, class, a red scan-line hologram, range at bottom left, owner at bottom right. */
 #berth-contact{display:grid;place-items:center;width:100%;height:110px;min-width:0;padding:0;color:var(--ink-dim);font:inherit;background:none;box-shadow:none;border-radius:0;text-shadow:none}
@@ -180,7 +203,9 @@ button:focus-visible{outline:1px dotted #FFF;outline-offset:-7px}
 .housing{position:relative;flex:1 1 0;min-height:0;margin:0 -6px 0 -7px}
 .housing::before{content:"";position:absolute;inset:0;background:url(assets/housing.webp?v=art2) center top/cover no-repeat,#000;
   filter:contrast(1.35) brightness(1.08)}
-.maker-plate{position:absolute;left:50%;bottom:14px;translate:-50% 0;display:block;width:86px;padding:3px 0 2px;border:1px solid;border-color:#B4B4AE #3A3A3A #2A2A2A #9A9A94;border-radius:2px;
+/* The foot panel takes the skin's tint as a colour wash over the machinery. */
+.housing::after{content:"";position:absolute;inset:0;background:var(--skin-foot);mix-blend-mode:var(--skin-foot-blend);pointer-events:none}
+.maker-plate{position:absolute;z-index:1;left:50%;bottom:14px;translate:-50% 0;display:block;width:86px;padding:3px 0 2px;border:1px solid;border-color:#B4B4AE #3A3A3A #2A2A2A #9A9A94;border-radius:2px;
   background:radial-gradient(circle at 4px 4px,#2A2A2A 0 1px,#0000 2px),radial-gradient(circle at calc(100% - 4px) 4px,#2A2A2A 0 1px,#0000 2px),
     radial-gradient(circle at 4px calc(100% - 4px),#2A2A2A 0 1px,#0000 2px),radial-gradient(circle at calc(100% - 4px) calc(100% - 4px),#2A2A2A 0 1px,#0000 2px),
     linear-gradient(#8E8E88,#6A6A66),var(--metal);
