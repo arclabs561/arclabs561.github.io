@@ -98,7 +98,7 @@ function loadArt() {
   art.ready = true;
   for (const [key, file] of [
     ['shearwater', 'shearwater-overhead.webp?v=art3'], ['tender', 'tender.webp?v=fl1'], ['rocks', 'asteroids.webp?v=fl1'],
-    ['quay', 'station-low-bell.webp?v=fl1'], ['berth', 'station-berth.webp?v=fl1'], ['planet', 'approach.webp?v=art4']
+    ['quay', 'station-low-bell.webp?v=fl2'], ['berth', 'station-berth.webp?v=fl2'], ['planet', 'planet.webp?v=fl2']
   ]) {
     const image = new Image();
     image.decoding = 'async';
@@ -117,11 +117,14 @@ function surface(w, h) {
 }
 
 // Size a canvas's backing store to its CSS box times devicePixelRatio. Returns CSS size and ratio.
-function fit(canvas) {
+// The ratio stops at 2 device pixels per CSS pixel, and a canvas given a pixel budget (the flight
+// field) drops below that until its backing store fits; past that point extra pixels only cost frames.
+function fit(canvas, budget = Infinity) {
   // The desktop stage is zoomed (index.html); render at the zoomed size so text and sprites stay sharp.
-  const ratio = (window.devicePixelRatio || 1) * (window.stageZoom || 1);
   const w = canvas.clientWidth;
   const h = canvas.clientHeight;
+  let ratio = Math.min(2, (window.devicePixelRatio || 1) * (window.stageZoom || 1));
+  if (w * h * ratio * ratio > budget) ratio = Math.max(1, Math.sqrt(budget / (w * h)));
   const bw = Math.max(1, Math.round(w * ratio));
   const bh = Math.max(1, Math.round(h * ratio));
   if (canvas.width !== bw) canvas.width = bw;
@@ -129,74 +132,67 @@ function fit(canvas) {
   return {w, h, ratio};
 }
 
-// Three tiled star layers: 1 px stars, mostly white, some faintly pink, blue or amber, a few 2 px crosses.
-function starTiles(ratio) {
+// Three star layers on a 512 px repeating tile: 1 px stars, mostly white, some faintly pink, blue
+// or amber, a few 2 px crosses. Drawn as small rects each frame, which costs far less than filling
+// the whole canvas with a pattern per layer.
+function starLayers() {
   const tile = 512;
   let seed = 1977;
   const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   const tints = ['#ffffff', '#ffffff', '#ffffff', '#f3c9d2', '#c3d4ff', '#f2dcb0'];
   return [[16, 0.18, 0.55], [9, 0.4, 0.8], [5, 0.75, 1]].map(([count, depth, brightness], layer) => {
-    const canvas = surface(tile * ratio, tile * ratio);
-    const context = canvas.getContext('2d');
-    context.scale(ratio, ratio);
+    const stars = [];
     for (let index = 0; index < count; index++) {
       const x = Math.floor(random() * tile);
       const y = Math.floor(random() * tile);
-      context.globalAlpha = brightness * (0.45 + random() * 0.55);
-      context.fillStyle = tints[Math.floor(random() * tints.length)];
-      if (layer === 2 && index % 3 === 0) {
-        context.fillRect(x - 1, y, 3, 1);
-        context.fillRect(x, y - 1, 1, 3);
-      } else {
-        context.fillRect(x, y, 1, 1);
-      }
+      const alpha = brightness * (0.45 + random() * 0.55);
+      const tint = tints[Math.floor(random() * tints.length)];
+      stars.push({x, y, alpha, tint, cross: layer === 2 && index % 3 === 0});
     }
-    return {canvas, depth, tile, pattern: null};
+    return {stars, depth, tile};
   });
 }
+const starField = starLayers();
 
-// The Reach as a lit globe: a disc of the approach painting's surface with terminator, limb and rim.
+function drawStars(context, w, h, ox, oy) {
+  for (const {stars, depth, tile} of starField) {
+    const sx = -(((ox * depth) % tile) + tile) % tile;
+    const sy = -(((oy * depth) % tile) + tile) % tile;
+    for (const star of stars) {
+      context.globalAlpha = star.alpha;
+      context.fillStyle = star.tint;
+      for (let x = sx + star.x; x < w + 1; x += tile) {
+        for (let y = sy + star.y; y < h + 1; y += tile) {
+          if (star.cross) {
+            context.fillRect(x - 1, y, 3, 1);
+            context.fillRect(x, y - 1, 1, 3);
+          } else context.fillRect(x, y, 1, 1);
+        }
+      }
+    }
+  }
+  context.globalAlpha = 1;
+}
+
+// The Reach as a lit disc: planet.webp carries its own terminator; add only a thin rim on the lit limb.
+const planetSize = 110;
 function renderPlanet(image, size, ratio) {
-  const pad = 6;
+  const pad = 4;
   const canvas = surface((size + pad * 2) * ratio, (size + pad * 2) * ratio);
   const context = canvas.getContext('2d');
   context.scale(ratio, ratio);
   const r = size / 2;
   const c = r + pad;
-  const k = image.naturalWidth / 1224;
-  context.save();
-  context.beginPath();
-  context.arc(c, c, r, 0, TAU);
-  context.clip();
-  context.drawImage(image, 420 * k, 70 * k, 460 * k, 460 * k, c - r, c - r, size, size);
-  const night = context.createRadialGradient(c - r * 0.5, c - r * 0.45, r * 0.15, c - r * 0.25, c - r * 0.2, r * 1.45);
-  night.addColorStop(0, '#0000');
-  night.addColorStop(0.5, '#00000010');
-  night.addColorStop(0.78, '#000000b0');
-  night.addColorStop(1, '#000000f6');
-  context.fillStyle = night;
-  context.fillRect(0, 0, c * 2, c * 2);
-  const limb = context.createRadialGradient(c, c, r * 0.72, c, c, r);
-  limb.addColorStop(0, '#0000');
-  limb.addColorStop(1, '#00000066');
-  context.fillStyle = limb;
-  context.fillRect(0, 0, c * 2, c * 2);
-  context.restore();
-  // Thin atmosphere on the lit limb.
+  context.drawImage(image, pad, pad, size, size);
   context.globalCompositeOperation = 'lighter';
   const rim = context.createLinearGradient(c - r, c - r, c + r * 0.3, c + r * 0.3);
-  rim.addColorStop(0, '#b8cfffb0');
-  rim.addColorStop(0.55, '#7f9ad640');
+  rim.addColorStop(0, '#b8cfff90');
+  rim.addColorStop(0.55, '#7f9ad630');
   rim.addColorStop(1, '#0000');
   context.strokeStyle = rim;
-  context.lineWidth = 2;
+  context.lineWidth = 1.5;
   context.beginPath();
-  context.arc(c, c, r - 1, 0, TAU);
-  context.stroke();
-  context.lineWidth = 5;
-  context.globalAlpha = 0.25;
-  context.beginPath();
-  context.arc(c, c, r + 1.5, 0, TAU);
+  context.arc(c, c, r - 0.5, 0, TAU);
   context.stroke();
   return {canvas, size: size + pad * 2};
 }
@@ -224,8 +220,6 @@ const nozzles = [[14, 18], [14, 45], [14, 82], [14, 108]];
 function flightPainter(canvas) {
   const context = canvas.getContext('2d');
   const images = loadArt();
-  let stars = null;
-  let starRatio = 0;
   let globe = null;
   let globeRatio = 0;
   let stones = null;
@@ -345,7 +339,7 @@ function flightPainter(canvas) {
   }
 
   return (state, seconds) => {
-    const {w, h, ratio} = fit(canvas);
+    const {w, h, ratio} = fit(canvas, 3e6);
     if (!w || !h) return;
     const {ship: shearwater, route, thrust, tender, hit} = state;
     const scale = Math.min(w, h) < 560 ? 1.5 : 2;
@@ -359,21 +353,11 @@ function flightPainter(canvas) {
     context.globalCompositeOperation = 'source-over';
     context.fillStyle = '#000';
     context.fillRect(0, 0, canvas.width, canvas.height);
-
-    if (starRatio !== ratio) { stars = starTiles(ratio); starRatio = ratio; }
-    for (const layer of stars) {
-      layer.pattern ??= context.createPattern(layer.canvas, 'repeat');
-      const span = layer.tile * ratio;
-      const ox = -((shearwater.x * scale * layer.depth * ratio) % span);
-      const oy = -((shearwater.y * scale * layer.depth * ratio) % span);
-      layer.pattern.setTransform(new DOMMatrix([1, 0, 0, 1, Math.round(ox), Math.round(oy)]));
-      context.fillStyle = layer.pattern;
-      context.fillRect(0, 0, canvas.width, canvas.height);
-    }
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    drawStars(context, w, h, Math.round(shearwater.x * scale), Math.round(shearwater.y * scale));
 
     if (loaded(images.planet)) {
-      if (globeRatio !== ratio) { globe = renderPlanet(images.planet, planet.size, ratio); globeRatio = ratio; }
+      if (globeRatio !== ratio) { globe = renderPlanet(images.planet, planetSize, ratio); globeRatio = ratio; }
       context.drawImage(globe.canvas, toX(planet.x) - globe.size / 2, toY(planet.y) - globe.size / 2, globe.size, globe.size);
     }
     if (loaded(images.rocks)) {
@@ -490,11 +474,9 @@ export function paintHologram(canvas, kind) {
   if (kind === 'buoy') {
     buoySilhouette(outline, w, h);
   } else {
-    // A three-quarter view: the overhead sprite tipped back and foreshortened.
-    const size = Math.min(w * 0.8, h * 1.55);
-    outline.translate(w / 2, h / 2 + 1);
-    outline.transform(1, 0, -0.5, 0.55, 0, 0);
-    outline.rotate(kind === 'berth' ? 0.55 : 0.3);
+    // The station art is already drawn in three-quarter view; fit it upright in the well.
+    const size = Math.min(w * 0.9, h * 1.05);
+    outline.translate(w / 2, h / 2);
     outline.filter = 'grayscale(1) contrast(1.4) brightness(1.3)';
     outline.drawImage(image, -size / 2, -size / 2, size, size);
     outline.filter = 'none';
