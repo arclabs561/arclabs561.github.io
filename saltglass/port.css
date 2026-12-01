@@ -315,7 +315,7 @@ select,input{height:19px;padding:0 3px}
 #large-icon{--box-w:200px;--box-h:200px}
 #outfit-status{font:var(--fs-store)/var(--lh-store) var(--sans)}
 /* Like Nova's price block, the plate clears the Done button: it starts at x 604. */
-#outfitter .plate{flex:1;min-height:0;margin-left:50px;padding:6px 6px 3px 7px;overflow:auto;scrollbar-width:thin;scrollbar-color:#5A5A5A #000;letter-spacing:.25px}
+#outfitter .plate{flex:1;min-height:0;margin-left:50px;padding:4px 6px 2px 7px;overflow:auto;scrollbar-width:thin;scrollbar-color:#5A5A5A #000;letter-spacing:.25px}
 /* Colon labels, values left-aligned in a column 70 px from the label's start. */
 .spec-plate{display:grid;grid-template-columns:70px minmax(0,1fr);column-gap:0;margin:0}
 .spec-plate dt{color:#FFF}
@@ -348,7 +348,7 @@ select,input{height:19px;padding:0 3px}
 
 /* Mail and quay replies: 442 wide, text well, one centered capsule on a metal bar. */
 #mail-reply,#quay-reply{width:442px;padding:6px 6px 0}
-.reply-copy{padding:6px 7px}
+.reply-copy{min-height:150px;padding:6px 7px}
 .reply-copy p{margin:0 0 13px}
 .reply-copy p:last-child{margin:0}
 #mail-reply .actions,#quay-reply .actions{height:36px;justify-content:center}
