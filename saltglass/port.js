@@ -227,6 +227,32 @@ function el(tag,text,cls) {
   if (cls) node.className = cls;
   return node;
 }
+// Hail portraits. Each picture is decoded before any slot shows it; until then, or if the file
+// never arrives, its slots stay hidden and the text simply runs the full width.
+const PORTRAITS={vale:'assets/portrait-vale.webp',clerk:'assets/portrait-clerk.webp',quay:'assets/portrait-quay.webp',glinnery:'assets/portrait-glinnery.webp'};
+const PORTRAIT_NAMES={vale:'Captain Iona Vale',clerk:'The Soundings Office clerk',quay:'The Low Bell quay master',glinnery:'A Glinnery proving officer'};
+const portraitReady={};
+function showPortraitSlots(){
+  for(const slot of document.querySelectorAll('img.portrait[data-portrait]')){
+    const src=portraitReady[slot.dataset.portrait];
+    // A window already open keeps its layout until it is next opened.
+    if(!src || !slot.hidden || slot.closest('dialog')?.open)continue;
+    slot.src=src;slot.hidden=false;
+  }
+}
+for(const [id,path] of Object.entries(PORTRAITS)){
+  const image=new Image();
+  image.src=new URL('./'+path+'?v=hail1',import.meta.url).href;
+  image.decode().then(()=>{portraitReady[id]=image.src;showPortraitSlots();},()=>{});
+}
+document.addEventListener('close',showPortraitSlots,true);
+// A small portrait for text that one person speaks, or nothing while the picture is not ready.
+function portrait(id,size='small'){
+  if(!portraitReady[id])return null;
+  const image=el('img',undefined,'portrait '+size);
+  image.src=portraitReady[id];image.alt=PORTRAIT_NAMES[id];image.width=image.height=size==='small'?48:96;
+  return image;
+}
 function action(name,fn) { const node=el('button',name); node.onclick=fn; return node; }
 function read(text,reader=state.reader,vessels=state.vessels) {
   // The Context Drum reads with the trained CRF table; until it is aboard the drum is blank.
@@ -718,6 +744,8 @@ function draw(rerun=false) {
         return;
       }
       const weights=record.files.weights, mb=n=>Math.round(n/1e6)+' MB';
+      const officer=portrait('glinnery');
+      if(officer)result.append(officer);
       result.append(
         el('p','The first survey brings the cartridge aboard: '+mb(weights.bytes)+' from Hugging Face ('+weights.repository+(weights.converted_from?', a half-precision copy of '+weights.converted_from.repository:'')+', and the '+record.files.label_tokenizer.repository+' label tokenizer, '+record.license+'), plus '+mb(record.files.tokenizer.bytes+record.files.config.bytes+record.files.label_tokenizer.bytes)+' of tokenizers. Every file is checked against its SHA-256 before use.'),
         el('p',(weights.dtype==='F16'?'The weights arrive at half precision and stay in this browser’s cache.':'The worker converts the weights to '+mb(record.converted.bytes)+' at half precision and keeps that copy in this browser’s cache.')+' Loading takes about 1 GB of memory'+(memory?' (this browser reports '+memory+' GB)':'')+'. Your passage stays here.','small'));
@@ -1191,10 +1219,12 @@ function drawBoard(content){
     },'Mark the witness: select the pronoun, then the name');
   }
   const feedback=el('p',pencilNote,'status');feedback.setAttribute('role','status');
+  // The clerk's answers to a filing come with the clerk's face beside them.
+  const clerk=line=>{feedback.replaceChildren(...[portrait('clerk')].filter(Boolean),line);};
   const send=command('File Notice '+notice.number,()=>{
-    if(state.notice==='posted'){feedback.textContent='The clerk taps the date. “They printed this yesterday. Who actually went down to the water?”';return;}
-    if(!state.amendment){feedback.textContent='The clerk needs a named witness. Check the signature and the following pronoun.';return;}
-    if(!spans.some(e=>category(e.label)==='vessel')){feedback.textContent=state.vessels?'Ship unverified. Fit Harbor Pilot or Port Gazetteer to read the Vessel Register.':'Ship unverified. Fit the Vessel Register in the Outfitter to read the ship on the notice.';return;}
+    if(state.notice==='posted'){clerk('The clerk taps the date. “They printed this yesterday. Who actually went down to the water?”');return;}
+    if(!state.amendment){clerk('The clerk needs a named witness. Check the signature and the following pronoun.');return;}
+    if(!spans.some(e=>category(e.label)==='vessel')){clerk(state.vessels?'Ship unverified. Fit Harbor Pilot or Port Gazetteer to read the Vessel Register.':'Ship unverified. Fit the Vessel Register in the Outfitter to read the ship on the notice.');return;}
     state.filing={notice:notice.number,text:notice.text,reader:state.reader,vessel_register:state.vessels,entities:spans,amendment:clerkRecord(),evidence_status:'filed'};
     state.mission='loaded';save();
     screen='log';draw();$('#mail-reply').showModal();

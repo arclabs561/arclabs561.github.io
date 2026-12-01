@@ -290,6 +290,7 @@ textarea,input,select{font:inherit;color:#FFF;background:#000;border:1px solid #
 textarea{display:block;width:100%;padding:4px;resize:vertical;margin:2px 0 6px}
 select,input{height:19px;padding:0 3px}
 #survey-labels{width:100%;margin:2px 0 6px}
+.lab-result{display:flow-root}
 .lab-result:not(:empty){margin-top:6px;padding-top:6px;border-top:1px solid var(--rule);overflow-wrap:anywhere}
 .lab-result>p{margin:0 0 6px}
 .manifest,.bench-copy{white-space:pre-wrap;overflow-wrap:anywhere;font:11px/14px var(--mono);margin:0}
@@ -318,6 +319,7 @@ select,input{height:19px;padding:0 3px}
 .bbs-title{flex:none;margin:0;padding:1px 6px 2px;font:400 18px/24px var(--serif);color:#FFF}
 .bbs-desc{flex:1;min-height:150px;max-height:300px;padding:5px 6px;overflow:auto;scrollbar-width:thin;scrollbar-color:#5A5A5A #000;-webkit-font-smoothing:antialiased;letter-spacing:.25px}
 .bbs-desc .status:empty{display:none}
+.bbs-desc .status{display:flow-root;margin-top:6px}
 .pencil .label{display:inline}
 
 /* ---------- Outfitter: 766×322 interior rectangles ---------- */
