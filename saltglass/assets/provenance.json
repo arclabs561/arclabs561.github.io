@@ -4,7 +4,7 @@
   "google_gemini_api_additional_terms": "https://ai.google.dev/gemini-api/terms",
   "note": "Generated through OpenRouter with Google Gemini 3 Pro Image. Google states it does not claim ownership of generated content; images carry an invisible SynthID watermark. No third-party image was used as an input, reference or style guide."
  },
- "processing": "Python/Pillow: center crop to 612:285 and Lanczos resize to 1224x570 for landscapes; outfit renders cropped to the object bounds with 6% padding and resized into 384 px atlas cells (order: register, receiver, tide, pilot, drum, gazetteer, sorter, shutter); the register cell's dark backdrop was mapped to black (black point 42); ship sprites keyed from black to alpha; housing resized to 384 px. WebP via Pillow. Close-up previews (previews.webp, 400 px cells, same order as catalog.webp) were generated from each outfit's own render passed back as a reference image; the Kestrel overhead was generated from the Kestrel render the same way. style_references name only this project's own generated images.",
+ "processing": "Python/Pillow: center crop to 612:285 and Lanczos resize to 1224x570 for landscapes; outfit renders cropped to the object bounds with 6% padding and resized into 384 px atlas cells (order: register, receiver, tide, pilot, drum, gazetteer, sorter, shutter); the register cell's dark backdrop was mapped to black (black point 42); ship sprites keyed from black to alpha; housing resized to 384 px. WebP via Pillow. Outfitter previews (previews.webp: each instrument shown installed aboard the Kestrel, lit over a dim monochrome interior, 400 px cells, same order as catalog.webp) were generated from each outfit's own render passed back as a reference image; the Kestrel overhead was generated from the Kestrel render the same way. style_references name only this project's own generated images.",
  "assets": {
   "catalog.webp": {
    "register": {
@@ -141,110 +141,119 @@
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T02:21:01.937231+00:00",
+    "date": "2026-12-01T02:27:57.513395+00:00",
     "aspect_ratio": "1:1",
     "image_size": "2K",
     "style_references": [
-     "register.png"
+     "register.png",
+     "kestrel2b.png"
     ],
-    "prompt": "The attached image is our own render of an instrument. Re-render this exact same object, with identical design, materials and accent light, as a dramatic tight close-up product shot: camera closer and slightly lower, three-quarter view, the object large in frame and cut off by the right and bottom edges of the image so that only about 70 percent of it is visible, the most distinctive feature (its salt-glass working element and its single colored accent) in the upper-left two-thirds of the frame. Late-1990s raytraced 3D render, crisp specular highlights, hard shadows, key light from upper left, cool rim light from behind right. Pure black background, no floor, no reflections, no text."
+    "prompt": "The first attached image is our own render of an instrument; the second is our own render of the small starship it is fitted to. Show this exact instrument (identical design, salt-glass element and colored accent light) installed in its place aboard that ship: seated in a recessed reader bay in the ship's bridge console, its axle locked into steel clamps. Close, dramatic three-quarter view from slightly below, the instrument large in frame and cut off by the right or bottom edge. Everything except the instrument (the surrounding hull plates, bay walls, brackets, cables and panels) is rendered dim, dark and almost monochrome in desaturated gunmetal grey, catching only faint cool rim light. The instrument itself is the only fully lit, full-color, crisp element, as if a spotlight falls on it alone. Late-1990s raytraced 3D render, crisp specular highlights, hard shadows. No people, no text, no labels, no interface, no border."
    },
    "receiver": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T02:21:04.030093+00:00",
+    "date": "2026-12-01T02:27:54.053678+00:00",
     "aspect_ratio": "1:1",
     "image_size": "2K",
     "style_references": [
-     "receiver.png"
+     "receiver.png",
+     "kestrel2b.png"
     ],
-    "prompt": "The attached image is our own render of an instrument. Re-render this exact same object, with identical design, materials and accent light, as a dramatic tight close-up product shot: camera closer and slightly lower, three-quarter view, the object large in frame and cut off by the right and bottom edges of the image so that only about 70 percent of it is visible, the most distinctive feature (its salt-glass working element and its single colored accent) in the upper-left two-thirds of the frame. Late-1990s raytraced 3D render, crisp specular highlights, hard shadows, key light from upper left, cool rim light from behind right. Pure black background, no floor, no reflections, no text."
+    "prompt": "The first attached image is our own render of an instrument; the second is our own render of the small starship it is fitted to. Show this exact instrument (identical design, salt-glass element and colored accent light) installed in its place aboard that ship: mounted on a short pylon on the ship's dorsal mail mast, the hull plating spreading away below it. Close, dramatic three-quarter view from slightly below, the instrument large in frame and cut off by the right or bottom edge. Everything except the instrument (the surrounding hull plates, bay walls, brackets, cables and panels) is rendered dim, dark and almost monochrome in desaturated gunmetal grey, catching only faint cool rim light. The instrument itself is the only fully lit, full-color, crisp element, as if a spotlight falls on it alone. Late-1990s raytraced 3D render, crisp specular highlights, hard shadows. No people, no text, no labels, no interface, no border."
    },
    "tide": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T02:21:52.656957+00:00",
+    "date": "2026-12-01T02:27:55.275296+00:00",
     "aspect_ratio": "1:1",
     "image_size": "2K",
     "style_references": [
-     "tide.png"
+     "tide.png",
+     "kestrel2b.png"
     ],
-    "prompt": "The attached image is our own render of an instrument. Re-render this exact same object, with identical design, materials and accent light, as a dramatic tight close-up product shot: camera closer and slightly lower, three-quarter view, the object large in frame and very large in frame and clearly cut off by the right and bottom edges of the image so that only about 60 percent of it is visible, seen from close and low, the most distinctive feature (its salt-glass working element and its single colored accent) in the upper-left two-thirds of the frame. Late-1990s raytraced 3D render, crisp specular highlights, hard shadows, key light from upper left, cool rim light from behind right. Pure black background, no floor, no reflections, no text."
+    "prompt": "The first attached image is our own render of an instrument; the second is our own render of the small starship it is fitted to. Show this exact instrument (identical design, salt-glass element and colored accent light) installed in its place aboard that ship: set into a recessed deck bay in the ship's radio room, cables running into the bulkhead. Close, dramatic three-quarter view from slightly below, the instrument large in frame and cut off by the right or bottom edge. Everything except the instrument (the surrounding hull plates, bay walls, brackets, cables and panels) is rendered dim, dark and almost monochrome in desaturated gunmetal grey, catching only faint cool rim light. The instrument itself is the only fully lit, full-color, crisp element, as if a spotlight falls on it alone. Late-1990s raytraced 3D render, crisp specular highlights, hard shadows. No people, no text, no labels, no interface, no border."
    },
    "pilot": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T02:21:07.684828+00:00",
+    "date": "2026-12-01T02:27:54.367830+00:00",
     "aspect_ratio": "1:1",
     "image_size": "2K",
     "style_references": [
-     "pilot.png"
+     "pilot.png",
+     "kestrel2b.png"
     ],
-    "prompt": "The attached image is our own render of an instrument. Re-render this exact same object, with identical design, materials and accent light, as a dramatic tight close-up product shot: camera closer and slightly lower, three-quarter view, the object large in frame and cut off by the right and bottom edges of the image so that only about 70 percent of it is visible, the most distinctive feature (its salt-glass working element and its single colored accent) in the upper-left two-thirds of the frame. Late-1990s raytraced 3D render, crisp specular highlights, hard shadows, key light from upper left, cool rim light from behind right. Pure black background, no floor, no reflections, no text."
+    "prompt": "The first attached image is our own render of an instrument; the second is our own render of the small starship it is fitted to. Show this exact instrument (identical design, salt-glass element and colored accent light) installed in its place aboard that ship: bolted to the ship's bridge console beside the helm controls. Close, dramatic three-quarter view from slightly below, the instrument large in frame and cut off by the right or bottom edge. Everything except the instrument (the surrounding hull plates, bay walls, brackets, cables and panels) is rendered dim, dark and almost monochrome in desaturated gunmetal grey, catching only faint cool rim light. The instrument itself is the only fully lit, full-color, crisp element, as if a spotlight falls on it alone. Late-1990s raytraced 3D render, crisp specular highlights, hard shadows. No people, no text, no labels, no interface, no border."
    },
    "drum": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T02:21:04.325454+00:00",
+    "date": "2026-12-01T02:27:53.805248+00:00",
     "aspect_ratio": "1:1",
     "image_size": "2K",
     "style_references": [
-     "drum.png"
+     "drum.png",
+     "kestrel2b.png"
     ],
-    "prompt": "The attached image is our own render of an instrument. Re-render this exact same object, with identical design, materials and accent light, as a dramatic tight close-up product shot: camera closer and slightly lower, three-quarter view, the object large in frame and cut off by the right and bottom edges of the image so that only about 70 percent of it is visible, the most distinctive feature (its salt-glass working element and its single colored accent) in the upper-left two-thirds of the frame. Late-1990s raytraced 3D render, crisp specular highlights, hard shadows, key light from upper left, cool rim light from behind right. Pure black background, no floor, no reflections, no text."
+    "prompt": "The first attached image is our own render of an instrument; the second is our own render of the small starship it is fitted to. Show this exact instrument (identical design, salt-glass element and colored accent light) installed in its place aboard that ship: standing in a vertical reader rack in the ship's equipment bay among empty sockets. Close, dramatic three-quarter view from slightly below, the instrument large in frame and cut off by the right or bottom edge. Everything except the instrument (the surrounding hull plates, bay walls, brackets, cables and panels) is rendered dim, dark and almost monochrome in desaturated gunmetal grey, catching only faint cool rim light. The instrument itself is the only fully lit, full-color, crisp element, as if a spotlight falls on it alone. Late-1990s raytraced 3D render, crisp specular highlights, hard shadows. No people, no text, no labels, no interface, no border."
    },
    "gazetteer": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T02:21:03.402170+00:00",
+    "date": "2026-12-01T02:27:54.170424+00:00",
     "aspect_ratio": "1:1",
     "image_size": "2K",
     "style_references": [
-     "gazetteer.png"
+     "gazetteer.png",
+     "kestrel2b.png"
     ],
-    "prompt": "The attached image is our own render of an instrument. Re-render this exact same object, with identical design, materials and accent light, as a dramatic tight close-up product shot: camera closer and slightly lower, three-quarter view, the object large in frame and cut off by the right and bottom edges of the image so that only about 70 percent of it is visible, the most distinctive feature (its salt-glass working element and its single colored accent) in the upper-left two-thirds of the frame. Late-1990s raytraced 3D render, crisp specular highlights, hard shadows, key light from upper left, cool rim light from behind right. Pure black background, no floor, no reflections, no text."
+    "prompt": "The first attached image is our own render of an instrument; the second is our own render of the small starship it is fitted to. Show this exact instrument (identical design, salt-glass element and colored accent light) installed in its place aboard that ship: fitted into a niche in the chart-room bulkhead, the plates fanned open. Close, dramatic three-quarter view from slightly below, the instrument large in frame and cut off by the right or bottom edge. Everything except the instrument (the surrounding hull plates, bay walls, brackets, cables and panels) is rendered dim, dark and almost monochrome in desaturated gunmetal grey, catching only faint cool rim light. The instrument itself is the only fully lit, full-color, crisp element, as if a spotlight falls on it alone. Late-1990s raytraced 3D render, crisp specular highlights, hard shadows. No people, no text, no labels, no interface, no border."
    },
    "sorter": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T02:21:02.792494+00:00",
+    "date": "2026-12-01T02:27:56.112800+00:00",
     "aspect_ratio": "1:1",
     "image_size": "2K",
     "style_references": [
-     "sorter.png"
+     "sorter.png",
+     "kestrel2b.png"
     ],
-    "prompt": "The attached image is our own render of an instrument. Re-render this exact same object, with identical design, materials and accent light, as a dramatic tight close-up product shot: camera closer and slightly lower, three-quarter view, the object large in frame and cut off by the right and bottom edges of the image so that only about 70 percent of it is visible, the most distinctive feature (its salt-glass working element and its single colored accent) in the upper-left two-thirds of the frame. Late-1990s raytraced 3D render, crisp specular highlights, hard shadows, key light from upper left, cool rim light from behind right. Pure black background, no floor, no reflections, no text."
+    "prompt": "The first attached image is our own render of an instrument; the second is our own render of the small starship it is fitted to. Show this exact instrument (identical design, salt-glass element and colored accent light) installed in its place aboard that ship: plugged into the ship's wire-room patch bay, cables running from its terminals into the panel. Close, dramatic three-quarter view from slightly below, the instrument large in frame and cut off by the right or bottom edge. Everything except the instrument (the surrounding hull plates, bay walls, brackets, cables and panels) is rendered dim, dark and almost monochrome in desaturated gunmetal grey, catching only faint cool rim light. The instrument itself is the only fully lit, full-color, crisp element, as if a spotlight falls on it alone. Late-1990s raytraced 3D render, crisp specular highlights, hard shadows. No people, no text, no labels, no interface, no border."
    },
    "shutter": {
     "model": "google/gemini-3-pro-image",
     "response_model": "google/gemini-3-pro-image",
     "provider": "Google",
-    "date": "2026-12-01T02:21:03.155550+00:00",
+    "date": "2026-12-01T02:27:56.762852+00:00",
     "aspect_ratio": "1:1",
     "image_size": "2K",
     "style_references": [
-     "shutter.png"
+     "shutter.png",
+     "kestrel2b.png"
     ],
-    "prompt": "The attached image is our own render of an instrument. Re-render this exact same object, with identical design, materials and accent light, as a dramatic tight close-up product shot: camera closer and slightly lower, three-quarter view, the object large in frame and cut off by the right and bottom edges of the image so that only about 70 percent of it is visible, the most distinctive feature (its salt-glass working element and its single colored accent) in the upper-left two-thirds of the frame. Late-1990s raytraced 3D render, crisp specular highlights, hard shadows, key light from upper left, cool rim light from behind right. Pure black background, no floor, no reflections, no text."
+    "prompt": "The first attached image is our own render of an instrument; the second is our own render of the small starship it is fitted to. Show this exact instrument (identical design, salt-glass element and colored accent light) installed in its place aboard that ship: built into the ship's outer hull as the mail hatch, flush with the hull plates around it. Close, dramatic three-quarter view from slightly below, the instrument large in frame and cut off by the right or bottom edge. Everything except the instrument (the surrounding hull plates, bay walls, brackets, cables and panels) is rendered dim, dark and almost monochrome in desaturated gunmetal grey, catching only faint cool rim light. The instrument itself is the only fully lit, full-color, crisp element, as if a spotlight falls on it alone. Late-1990s raytraced 3D render, crisp specular highlights, hard shadows. No people, no text, no labels, no interface, no border."
    }
   },
   "watch-officer-preview.webp": {
    "model": "google/gemini-3-pro-image",
    "response_model": "google/gemini-3-pro-image",
    "provider": "Google",
-   "date": "2026-12-01T02:21:06.550084+00:00",
+   "date": "2026-12-01T02:27:54.692123+00:00",
    "aspect_ratio": "1:1",
    "image_size": "2K",
    "style_references": [
-    "officer.png"
+    "officer.png",
+    "kestrel2b.png"
    ],
-   "prompt": "The attached image is our own render of an instrument. Re-render this exact same object, with identical design, materials and accent light, as a dramatic tight close-up product shot: camera closer and slightly lower, three-quarter view, the object large in frame and cut off by the right and bottom edges of the image so that only about 70 percent of it is visible, the most distinctive feature (its salt-glass working element and its single colored accent) in the upper-left two-thirds of the frame. Late-1990s raytraced 3D render, crisp specular highlights, hard shadows, key light from upper left, cool rim light from behind right. Pure black background, no floor, no reflections, no text."
+   "prompt": "The first attached image is our own render of an instrument; the second is our own render of the small starship it is fitted to. Show this exact instrument (identical design, salt-glass element and colored accent light) installed in its place aboard that ship: clamped to the edge of the ship's watch desk over a dark chart surface. Close, dramatic three-quarter view from slightly below, the instrument large in frame and cut off by the right or bottom edge. Everything except the instrument (the surrounding hull plates, bay walls, brackets, cables and panels) is rendered dim, dark and almost monochrome in desaturated gunmetal grey, catching only faint cool rim light. The instrument itself is the only fully lit, full-color, crisp element, as if a spotlight falls on it alone. Late-1990s raytraced 3D render, crisp specular highlights, hard shadows. No people, no text, no labels, no interface, no border."
   }
  }
 }
