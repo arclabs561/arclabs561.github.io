@@ -199,10 +199,10 @@ button:focus-visible{outline:1px dotted #FFF;outline-offset:-7px}
 .target-key,#target-owner{color:var(--ink-dim)}
 #target-range{color:#FFF}
 /* Bottom housing: machinery that runs to the rail's edges, with no well around it. The maker's
-   plate riveted to it is the way out to the Anno library. */
+   plate riveted to it is the way out to the Anno library. The picture is finished at 204x204 for this
+   box (contrast already baked in), so it is drawn at its own size. */
 .housing{position:relative;flex:1 1 0;min-height:0;margin:0 -6px 0 -7px}
-.housing::before{content:"";position:absolute;inset:0;background:url(assets/housing.webp?v=art2) center top/cover no-repeat,#000;
-  filter:contrast(1.35) brightness(1.08)}
+.housing::before{content:"";position:absolute;inset:0;background:url(assets/housing.webp?v=art12) center top/204px 204px no-repeat,#000}
 /* The foot panel takes the skin's tint as a colour wash over the machinery. */
 .housing::after{content:"";position:absolute;inset:0;background:var(--skin-foot);mix-blend-mode:var(--skin-foot-blend);pointer-events:none}
 .maker-plate{position:absolute;z-index:1;left:50%;bottom:14px;translate:-50% 0;display:block;width:86px;padding:3px 0 2px;border:1px solid;border-color:#B4B4AE #3A3A3A #2A2A2A #9A9A94;border-radius:2px;

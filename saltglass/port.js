@@ -1,6 +1,6 @@
 import init, {extract, inspect, set_register, has_table} from './engine/pkg/saltglass_reader.js?v=anno3';
 import {fitTable} from './classical-tables.js?v=anno3';
-import {paintCourseChart,chartRouteAt,chartZooms,runCrossing} from './piloting.js?v=fix4';
+import {paintCourseChart,chartRouteAt,chartZooms,runCrossing} from './piloting.js?v=fix5';
 
 const $ = selector => document.querySelector(selector);
 const log = "From the landing field at Saltglass Reach you can usually see two moons. For the third, stand on the mail shed step and look through the gap in the cliffs. Iona Vale chalked the spot for visitors. She renews the mark whenever it rains.\n\nVale captains the Shearwater for the Brackwater Packet Company. This morning she brought the company’s new tide tables over from Low Bell, along with one passenger. The tables say the mail road stays dry until noon. The passenger walked in at eleven with his boots full of water.";

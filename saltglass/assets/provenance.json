@@ -4,7 +4,7 @@
   "google_gemini_api_additional_terms": "https://ai.google.dev/gemini-api/terms",
   "note": "Generated through OpenRouter with Google Gemini 3 Pro Image. Google states it does not claim ownership of generated content; images carry an invisible SynthID watermark. No third-party image was used as an input, reference or style guide."
  },
- "processing": "Period finish (sixth pass, after a measured style-gap study): every outfit picture, grid icon, landing picture, the orbit view and the hail portraits are built at their final display size (outfits 200x200, icons 40x32, landings 612x285, portraits 96x96), sharpened by the 2x / unsharp mask / halve step and dithered to 15-bit colour (5 bits per channel, Floyd-Steinberg), then saved as lossless WebP so the grain survives. Outfits are recomposed from their masters with the camera pushed in: the object fills most of the frame, about half are cut by a frame edge, and most sit on a dim, code-drawn hull plate or bay wall; each maker gets its own metal cast and about a third of the items are achromatic. previews.webp holds the 200 px pictures in a 4x6 grid in this order: register, receiver, tide, pilot, drum, gazetteer, sorter, shutter, officer, etcher, namesake, plotter, tideclock, foglamp, sounding, mast, mailhold, ballast, spares, plating, warrant, survey. Generated pictures are text-only prompts (no reference images); the license cards are generated blank and carry real pixel-font text set afterwards. Ship and flight sprites, stations, the housing texture and the ship information picture are unchanged from the fifth pass.",
+ "processing": "Period finish (sixth pass, after a measured style-gap study): every outfit picture, grid icon, landing picture, the orbit view and the hail portraits are built at their final display size (outfits 200x200, icons 40x32, landings 612x285, portraits 96x96), sharpened by the 2x / unsharp mask / halve step and dithered to 15-bit colour (5 bits per channel, Floyd-Steinberg), then saved as lossless WebP so the grain survives. Outfits are recomposed from their masters with the camera pushed in: the object fills most of the frame, about half are cut by a frame edge, and most sit on a dim, code-drawn hull plate or bay wall; each maker gets its own metal cast and about a third of the items are achromatic. previews.webp holds the 200 px pictures in a 4x6 grid in this order: register, receiver, tide, pilot, drum, gazetteer, sorter, shutter, officer, etcher, namesake, plotter, tideclock, foglamp, sounding, mast, mailhold, ballast, spares, plating, warrant, survey. Generated pictures are text-only prompts (no reference images); the license cards are generated blank and carry real pixel-font text set afterwards. Seventh pass (provisional; the art style is not settled): the Shearwater and the harbour tender fly as pre-rendered 36-frame sheets from local Blender renders of our own recipes (frame 0 nose up, 10 degrees clockwise a frame, key light fixed at the screen upper left, 1-bit masks, RGB555), each with a full-thrust glow sheet added at run time; nothing is rotated in code. Stations (150 px), the planet (110 px) and the harbour rocks (each at its drawn size) are finished at display size; the rail housing at 204x204 and the ship information picture at 600x400. No image generation or other paid call was made in this pass. shearwater.webp is unchanged and not shown on the page.",
  "assets": {
   "catalog.webp": "Grid icons, 40x32 each (the slot size), 4x6 in the previews.webp order. Each is cut from the finished, dithered 200 px picture: a tight 5:4 box around the object (4 px pad, clamped to the frame), box-scaled to 40x32, then rgb555_fs again. WebP lossless.",
   "saltglass.webp": {
@@ -94,24 +94,33 @@
    "style_references": [],
    "prompt": "A single small starship rendered as late-1990s raytraced CG for a space trading computer game, three-quarter view from above and front left, on a pure black background, the whole ship visible, filling about 85 percent of the frame, one bold silhouette with clear negative space. Design: an original mail packet named after a seabird: a long slender central hull of dark gunmetal and charcoal panels, two swept gull-like wings angled down that carry a pair of separate outrigger engine nacelles held away from the hull on thin pylons, a small raised cockpit with a smoked-glass canopy near the pointed prow, a narrow dorsal fin, a slim cylindrical mail pod slung under the hull. Hull mostly dark and mid grey with fine panel seams and small greebles, one rose-red stripe along each wing, warm amber glow in the nacelle exhausts, a few tiny cyan running lights. One hard key light from the upper left, deep shadows, crisp specular highlights. No text, no logos, no boxy shapes, no blue paint, no chevrons."
   },
-  "shearwater-overhead.webp": {
-   "model": "google/gemini-3-pro-image",
-   "response_model": "google/gemini-3-pro-image",
-   "provider": "Google",
-   "date": "2026-12-01T12:33:22.301247+00:00",
-   "aspect_ratio": "16:9",
-   "style_references": [
-    "yard-b.png"
-   ],
-   "prompt": "The attached image is our own render of a small starship. Show this exact same ship from DIRECTLY ABOVE, a plan view looking straight down on its back, as a sprite for a top-down space game: we see the top of the hull and both wings spread symmetrically to the left and right of the centreline, the two outrigger nacelles on the wings, the dorsal fin as a thin line along the centreline, the cockpit canopy near the nose. Nose pointing to the right edge of the image, engines to the left. NOT a side view, NOT a three-quarter view: the ship must look symmetric about a horizontal centreline. Even overhead lighting, no shadows. Late-1990s raytraced CG. Pure black background, the ship centred, filling 85 percent of the frame width. No text."
-  },
   "housing.webp": {
-   "model": "google/gemini-3-pro-image",
-   "response_model": "google/gemini-3-pro-image",
-   "provider": "Google",
-   "date": "2026-12-01T02:17:29.723846+00:00",
-   "aspect_ratio": "1:1",
-   "prompt": "A square close-up texture of original late-1990s raytraced 3D machinery: a flat dark gunmetal console panel, finely brushed horizontally, with a few large simple recessed plates and seams, and a single vertical sight-glass tube of milky salt glass on the left side containing a faint amber level line. A thin crust of white salt crystals along the lower seams. Soft overhead light, hard edges, neutral grey palette, mostly dark. Fills the whole frame edge to edge, no perspective, front-on. No rivets, no bolts, no ribbed pipes, no cables, no text, no logo, no border."
+   "generated": {
+    "model": "google/gemini-3-pro-image",
+    "response_model": "google/gemini-3-pro-image",
+    "provider": "Google",
+    "date": "2026-12-01T02:17:29.723846+00:00",
+    "aspect_ratio": "1:1",
+    "prompt": "A square close-up texture of original late-1990s raytraced 3D machinery: a flat dark gunmetal console panel, finely brushed horizontally, with a few large simple recessed plates and seams, and a single vertical sight-glass tube of milky salt glass on the left side containing a faint amber level line. A thin crust of white salt crystals along the lower seams. Soft overhead light, hard edges, neutral grey palette, mostly dark. Fills the whole frame edge to edge, no perspective, front-on. No rivets, no bolts, no ribbed pipes, no cables, no text, no logo, no border."
+   },
+   "period_finish": {
+    "status": "provisional: the art style is not settled; local renders and finishing only, no paid generation in this pass",
+    "date": "2026-12-01",
+    "source": "housing.webp (art11 site file, 384x384)",
+    "source_sha256": "ab348162ac41a305da692078fe1c3164aad9cd41886de6e36e4c618c5054f93e",
+    "post": [
+     "the CSS contrast(1.35) brightness(1.08) baked into the pixels (the filter is removed)",
+     "lasik: box to 408, unsharp mask 150% r1 t0, halve to 204x204 (the rail foot box at 1024x768 is 192x203, centre top)",
+     "rgb555_fs",
+     "WebP lossless; drawn at its own size"
+    ]
+   },
+   "size": [
+    204,
+    204
+   ],
+   "five_bit_share": 1.0,
+   "sha256": "ae1c99ee5cc5aee07813b5bab739a4f311baf2db3c8dfee0a7d671a8b716d6e8"
   },
   "previews.webp": {
    "register": {
@@ -730,65 +739,128 @@
    }
   },
   "shearwater-info.webp": {
-   "model": "google/gemini-3-pro-image",
-   "response_model": "google/gemini-3-pro-image",
-   "provider": "Google",
-   "date": "2026-12-01T12:32:51.010266+00:00",
-   "aspect_ratio": "3:2",
-   "image_size": "2K",
-   "style_references": [
-    "yard-b.png"
+   "generated": {
+    "model": "google/gemini-3-pro-image",
+    "response_model": "google/gemini-3-pro-image",
+    "provider": "Google",
+    "date": "2026-12-01T12:32:51.010266+00:00",
+    "aspect_ratio": "3:2",
+    "image_size": "2K",
+    "style_references": [
+     "yard-b.png"
+    ],
+    "prompt": "The attached image is our own render of a small starship. Make a cinematic late-1990s raytraced CG scene of this exact ship (identical design and colours) flying past in the foreground, three-quarter view from front left and slightly below, large in frame and cut off a little by the left edge, its amber exhausts glowing. Behind it, deep black space with sparse small sharp stars and the limb of a dark salt world with rose seas at the lower right, mostly in shadow. Dark, moody key: the ship's hull mostly in shadow with hard rim light and a few crisp highlights, only small areas bright. No lens flare, no bloom, no text, no border."
+   },
+   "period_finish": {
+    "status": "provisional: the art style is not settled; local renders and finishing only, no paid generation in this pass",
+    "date": "2026-12-01",
+    "source": "shearwater-info.webp (art11 site file, 1200x800)",
+    "source_sha256": "e7f7a2e1dd7ade9353df9d56c1d57c4c6839a6fd343881890478844f8bacf74a",
+    "post": [
+     "lasik: box 2x, unsharp mask 150% r1 t0, halve to 600x400 (the ship information size)",
+     "rgb555_fs",
+     "WebP lossless"
+    ]
+   },
+   "size": [
+    600,
+    400
    ],
-   "prompt": "The attached image is our own render of a small starship. Make a cinematic late-1990s raytraced CG scene of this exact ship (identical design and colours) flying past in the foreground, three-quarter view from front left and slightly below, large in frame and cut off a little by the left edge, its amber exhausts glowing. Behind it, deep black space with sparse small sharp stars and the limb of a dark salt world with rose seas at the lower right, mostly in shadow. Dark, moody key: the ship's hull mostly in shadow with hard rim light and a few crisp highlights, only small areas bright. No lens flare, no bloom, no text, no border."
+   "five_bit_share": 1.0,
+   "sha256": "8db741fdb9146dbe288d8024489b54ea789b2729efcaa5ba81797f21152135fd"
   },
   "station-low-bell.webp": {
-   "model": "google/gemini-3-pro-image",
-   "response_model": "google/gemini-3-pro-image",
-   "provider": "Google",
-   "date": "2026-12-01T12:30:36.239284+00:00",
-   "aspect_ratio": "1:1",
-   "style_references": [],
-   "prompt": "A single space station seen in a three-quarter oblique view from above, rendered as late-1990s raytraced CG for a space trading computer game: dark gunmetal and charcoal hull panelling with fine greebles and recessed seams, smooth glossy shading, one hard key light from the upper left with deep shadow on the lower right, a few small saturated window lights, pure black background, the whole station visible and centred, filling 85 percent of the frame. No text, no logos, no planet, no nebula, no stars. Station: an orbital fishing-port relay station: a dark ring of modules around a squat central hub crowned by a smooth truncated-cone tower with an amber glowing dome, two thin relay antenna booms tipped with small amber lights, a few teal window lights."
+   "generated": {
+    "model": "google/gemini-3-pro-image",
+    "response_model": "google/gemini-3-pro-image",
+    "provider": "Google",
+    "date": "2026-12-01T12:30:36.239284+00:00",
+    "aspect_ratio": "1:1",
+    "style_references": [],
+    "prompt": "A single space station seen in a three-quarter oblique view from above, rendered as late-1990s raytraced CG for a space trading computer game: dark gunmetal and charcoal hull panelling with fine greebles and recessed seams, smooth glossy shading, one hard key light from the upper left with deep shadow on the lower right, a few small saturated window lights, pure black background, the whole station visible and centred, filling 85 percent of the frame. No text, no logos, no planet, no nebula, no stars. Station: an orbital fishing-port relay station: a dark ring of modules around a squat central hub crowned by a smooth truncated-cone tower with an amber glowing dome, two thin relay antenna booms tipped with small amber lights, a few teal window lights."
+   },
+   "period_finish": {
+    "status": "provisional: the art style is not settled; local renders and finishing only, no paid generation in this pass",
+    "date": "2026-12-01",
+    "source": "station-low-bell.webp (art11 site file, 256x256)",
+    "source_sha256": "035ad324f37ab514d888c910db4b078d187c46b8ae83296d85e9a8c62ca4eb3e",
+    "light": "upper left (as generated), consistent with the flight sprites",
+    "post": [
+     "composite over black",
+     "lasik: box to 300, unsharp mask 300% r1 t0, halve to 150x150 (the drawn size)",
+     "1-bit mask: every non-black pixel OR source alpha above 8/255",
+     "rgb555_fs",
+     "WebP lossless; drawn at 1 CSS px per pixel on whole pixels"
+    ]
+   },
+   "size": [
+    150,
+    150
+   ],
+   "five_bit_share": 1.0,
+   "sha256": "93a04f83a36bf3c3e2f5c40871a6da90b34107a056c80e63d7caee11164a249e"
   },
   "station-berth.webp": {
-   "model": "google/gemini-3-pro-image",
-   "response_model": "google/gemini-3-pro-image",
-   "provider": "Google",
-   "date": "2026-12-01T12:30:36.304020+00:00",
-   "aspect_ratio": "1:1",
-   "style_references": [],
-   "prompt": "A single space station seen in a three-quarter oblique view from above, rendered as late-1990s raytraced CG for a space trading computer game: dark gunmetal and charcoal hull panelling with fine greebles and recessed seams, smooth glossy shading, one hard key light from the upper left with deep shadow on the lower right, a few small saturated window lights, pure black background, the whole station visible and centred, filling 85 percent of the frame. No text, no logos, no planet, no nebula, no stars. Station: an orbital mail berth: a long dark spar with three docking cradles along one side, a slender smooth cylindrical lighthouse tower at its tip topped by a glowing white sphere, small rose-pink window lights along the spar, salt-white ceramic used only as thin accent bands."
-  },
-  "tender.webp": {
-   "model": "google/gemini-3-pro-image",
-   "response_model": "google/gemini-3-pro-image",
-   "provider": "Google",
-   "date": "2026-12-01T02:39:45.031118+00:00",
-   "aspect_ratio": "1:1",
-   "style_references": [
-    "kestrel2-top.png"
+   "generated": {
+    "model": "google/gemini-3-pro-image",
+    "response_model": "google/gemini-3-pro-image",
+    "provider": "Google",
+    "date": "2026-12-01T12:30:36.304020+00:00",
+    "aspect_ratio": "1:1",
+    "style_references": [],
+    "prompt": "A single space station seen in a three-quarter oblique view from above, rendered as late-1990s raytraced CG for a space trading computer game: dark gunmetal and charcoal hull panelling with fine greebles and recessed seams, smooth glossy shading, one hard key light from the upper left with deep shadow on the lower right, a few small saturated window lights, pure black background, the whole station visible and centred, filling 85 percent of the frame. No text, no logos, no planet, no nebula, no stars. Station: an orbital mail berth: a long dark spar with three docking cradles along one side, a slender smooth cylindrical lighthouse tower at its tip topped by a glowing white sphere, small rose-pink window lights along the spar, salt-white ceramic used only as thin accent bands."
+   },
+   "period_finish": {
+    "status": "provisional: the art style is not settled; local renders and finishing only, no paid generation in this pass",
+    "date": "2026-12-01",
+    "source": "station-berth.webp (art11 site file, 256x256)",
+    "source_sha256": "f33c4efe0068794f7fac36c717af2a8214c15f55679eb711c1430727b6e5768b",
+    "light": "upper left (as generated), consistent with the flight sprites",
+    "post": [
+     "composite over black",
+     "lasik: box to 300, unsharp mask 300% r1 t0, halve to 150x150 (the drawn size)",
+     "1-bit mask: every non-black pixel OR source alpha above 8/255",
+     "rgb555_fs",
+     "WebP lossless; drawn at 1 CSS px per pixel on whole pixels"
+    ]
+   },
+   "size": [
+    150,
+    150
    ],
-   "prompt": "Use the attached image only as the reference for render style, materials and lighting (our own late-1990s raytraced top-down sprite). Render, seen exactly from directly above as a top-down orthographic view, lit evenly from overhead with soft fill, on a pure black background, whole object visible and centered, filling 85 percent of the frame, crisp, no shadow, no text, no logo: an original small harbor tender starship, much smaller and simpler than the reference ship: a short stubby gunmetal hull with a salt-white cabin block, one small engine at the stern with a faint amber glow, nose pointing right."
-  },
-  "asteroids.webp": {
-   "model": "google/gemini-3-pro-image",
-   "response_model": "google/gemini-3-pro-image",
-   "provider": "Google",
-   "date": "2026-12-01T02:39:45.777338+00:00",
-   "aspect_ratio": "1:1",
-   "style_references": [
-    "kestrel2-top.png"
-   ],
-   "prompt": "Use the attached image only as the reference for render style, materials and lighting (our own late-1990s raytraced top-down sprite). Render, seen exactly from directly above as a top-down orthographic view, lit evenly from overhead with soft fill, on a pure black background, whole object visible and centered, filling 85 percent of the frame, crisp, no shadow, no text, no logo: a cluster of four irregular rocky asteroids of different sizes, grey-brown fractal rock with crisp craters and facets, salt-white mineral crust on their edges, each well separated from the others on the black background."
+   "five_bit_share": 1.0,
+   "sha256": "14ad7ad7b2040adccb51453da62ab4e89d9f54aab4d4568ed3833d246a7a0a1f"
   },
   "planet.webp": {
-   "model": "google/gemini-3-pro-image",
-   "response_model": "google/gemini-3-pro-image",
-   "provider": "Google",
-   "date": "2026-12-01T12:31:04.430390+00:00",
-   "aspect_ratio": "1:1",
-   "style_references": [],
-   "prompt": "A view from space rendered as late-1990s raytraced CG for a space trading computer game: one planet as a hard-edged disc against pure black space with sparse sharp small stars, lit from the upper left with the terminator on the lower right falling to true black. A fictional salt world (not Earth: invented irregular fractal coastlines, no recognisable continents) in bold saturated colour, smooth raytraced sphere shading, not low-poly, not pixel art: bright bone-white salt continents, vivid rose-red and deep wine seas, thin bright pale-blue atmospheric rim, a few crisp cloud streaks. The planet is centred and fills about 80 percent of the frame height. No moons, no nebula, no glow, no lens flare, no text."
+   "generated": {
+    "model": "google/gemini-3-pro-image",
+    "response_model": "google/gemini-3-pro-image",
+    "provider": "Google",
+    "date": "2026-12-01T12:31:04.430390+00:00",
+    "aspect_ratio": "1:1",
+    "style_references": [],
+    "prompt": "A view from space rendered as late-1990s raytraced CG for a space trading computer game: one planet as a hard-edged disc against pure black space with sparse sharp small stars, lit from the upper left with the terminator on the lower right falling to true black. A fictional salt world (not Earth: invented irregular fractal coastlines, no recognisable continents) in bold saturated colour, smooth raytraced sphere shading, not low-poly, not pixel art: bright bone-white salt continents, vivid rose-red and deep wine seas, thin bright pale-blue atmospheric rim, a few crisp cloud streaks. The planet is centred and fills about 80 percent of the frame height. No moons, no nebula, no glow, no lens flare, no text."
+   },
+   "period_finish": {
+    "status": "provisional: the art style is not settled; local renders and finishing only, no paid generation in this pass",
+    "date": "2026-12-01",
+    "source": "planet.webp (art11 site file, 256x256)",
+    "source_sha256": "1f2e5d3e3f2628cdd486a4e02c5c108e7d45de2d3df9b5d009b51324ffc1ac11",
+    "light": "upper left (as generated), consistent with the flight sprites",
+    "post": [
+     "composite over black",
+     "lasik: box to 220, unsharp mask 200% r1 t0, halve to 110x110 (the drawn size)",
+     "1-bit mask: every non-black pixel OR source alpha above 8/255",
+     "rgb555_fs",
+     "WebP lossless; drawn at 1 CSS px per pixel on whole pixels"
+    ]
+   },
+   "size": [
+    110,
+    110
+   ],
+   "five_bit_share": 1.0,
+   "sha256": "223798c5562bd629c6e9782e7f03d766b6b45a7c3a5f1d884d2c24ace8278ccf"
   },
   "portrait-vale.webp": {
    "model": "google/gemini-3-pro-image",
@@ -861,6 +933,220 @@
      "WebP lossless"
     ]
    }
+  },
+  "shearwater-sheet.webp": {
+   "status": "provisional: the art style is not settled; local renders and finishing only, no paid generation in this pass",
+   "date": "2026-12-01",
+   "source": "3D render of recipe site-shearwater (shearwater-site.toml), derived from the hailglass fleet recipe gannet.toml, the closest existing hull to the site Shearwater (gull wings, two nacelles, slender hull, canopy): its materials and part kinds re-laid as the site ship (swept gull wings, two outrigger nacelles, dorsal fin, mail pod, rose wing stripes, amber exhausts). No mesh; grammar 2 primitives only.",
+   "recipe": {
+    "file": "hf://datasets/arclabs561/hailglass-assets/saltglass/site-fix2/shearwater-site.toml",
+    "file_sha256": "34160c108388fa6477f4870d32261777823b530202a9e348caac0853f3b4a6a1",
+    "recipe_hash": "dfc433111dbe02bd",
+    "derived_from": "artpipe/content/hailglass/fleet/recipes/gannet.toml",
+    "derived_from_sha256": "c169516d4e008b4e387631d339a5a6f867b78ccfee9386a9d8f8f199c35072a9"
+   },
+   "render": {
+    "renderer": "Blender 5.3.0 Cycles (CPU) via artpipe sprites --recipe (render3d-3, hailglass 964b577)",
+    "camera": "orthographic, 45 degrees above, footprint fit shared by all 36 frames",
+    "frames": 36,
+    "order": "frame 0 nose up, 10 degrees clockwise per frame, 6x6 sheet",
+    "banks": [
+     0
+    ],
+    "key": "white sun, angle 0, from left 1 / forward 1 / up 1 of the frame-0 heading (screen upper left)",
+    "fill": "shadowless sun 0.22 from right 1 / up 0.5",
+    "ambient": 0,
+    "diffuse_bounces": 0,
+    "glossy_bounces": 1,
+    "view_transform": "Standard",
+    "samples": 16,
+    "pixel_filter": 0.75,
+    "frame_px": 64
+   },
+   "raw": {
+    "file": "hf://datasets/arclabs561/hailglass-assets/saltglass/site-fix2/r1/shearwater.png",
+    "sha256": "5d3ff138f6e43dcae97b59201936c40df068b60a20be43fcea4ba8251c9f99d6"
+   },
+   "post": [
+    "rendered at 2x the frame",
+    "composite over black",
+    "lasik: box to 2x, unsharp mask 300% r1 t0, halve",
+    "1-bit mask: every non-black pixel OR render alpha above 8/255",
+    "rgb555_fs (5 bits per channel, Floyd-Steinberg, bit-replicated)",
+    "WebP lossless"
+   ],
+   "replaces": "shearwater-overhead.webp (one generated overhead picture rotated in code)",
+   "size": [
+    384,
+    384
+   ],
+   "five_bit_share": 1.0,
+   "sha256": "c37899bf03b1172da3ebcfac15104b48677a7810b052d33e93e8a7e14aaf901a"
+  },
+  "shearwater-glow.webp": {
+   "status": "provisional: the art style is not settled; local renders and finishing only, no paid generation in this pass",
+   "date": "2026-12-01",
+   "source": "glow pass of the same render as shearwater-sheet.webp",
+   "recipe_hash": "dfc433111dbe02bd",
+   "render": {
+    "renderer": "Blender 5.3.0 Cycles (CPU) via artpipe sprites --recipe (render3d-3, hailglass 964b577)",
+    "camera": "orthographic, 45 degrees above, footprint fit shared by all 36 frames",
+    "frames": 36,
+    "order": "frame 0 nose up, 10 degrees clockwise per frame, 6x6 sheet",
+    "banks": [
+     0
+    ],
+    "key": "white sun, angle 0, from left 1 / forward 1 / up 1 of the frame-0 heading (screen upper left)",
+    "fill": "shadowless sun 0.22 from right 1 / up 0.5",
+    "ambient": 0,
+    "diffuse_bounces": 0,
+    "glossy_bounces": 1,
+    "view_transform": "Standard",
+    "samples": 16,
+    "pixel_filter": 0.75,
+    "frame_px": 64
+   },
+   "raw": {
+    "file": "hf://datasets/arclabs561/hailglass-assets/saltglass/site-fix2/r1/shearwater-glow.png",
+    "sha256": "e60cdaa6982b6e2029c3644754eb5bcd95f6846050667f725cf7bf4ba5599749"
+   },
+   "post": [
+    "glow pass: every non-emitting material swapped to black (hull still occludes), full thrust only",
+    "composite over black, box-halve (no sharpening)",
+    "rgb555_fs",
+    "WebP lossless; added at run time (lighter) at thrust level"
+   ],
+   "size": [
+    384,
+    384
+   ],
+   "five_bit_share": 1.0,
+   "sha256": "f719842146fbb445b59a42d1e6a71504ce73cba2e78d2435661f5703b36250b9"
+  },
+  "tender-sheet.webp": {
+   "status": "provisional: the art style is not settled; local renders and finishing only, no paid generation in this pass",
+   "date": "2026-12-01",
+   "source": "3D render of the hailglass fleet recipe netwright.toml, unchanged (closest existing hull to the site tender: a blunt brick with a rear engine bank); its base mesh is the stored fleet mesh 5c8b3f0e..., a geometry-only reconstruction of our own concept made in an earlier pass (no new spend)",
+   "recipe": {
+    "file": "artpipe/content/hailglass/fleet/recipes/netwright.toml",
+    "file_sha256": "ad3a8f3f173d8ab6f3a21af032dd03ff5abfd7c14bca868ece495bd85b448f0e",
+    "recipe_hash": "15ce332755e8af9a",
+    "mesh_sha256": "5c8b3f0e9e37039225afd944587f3584bb664dde1be23b0b4507578b20e1fd74",
+    "mesh_file": "hf://datasets/arclabs561/hailglass-assets/fleet/raw/meshes/5c8b3f0e9e37039225afd944587f3584bb664dde1be23b0b4507578b20e1fd74.glb"
+   },
+   "render": {
+    "renderer": "Blender 5.3.0 Cycles (CPU) via artpipe sprites --recipe (render3d-3, hailglass 964b577)",
+    "camera": "orthographic, 45 degrees above, footprint fit shared by all 36 frames",
+    "frames": 36,
+    "order": "frame 0 nose up, 10 degrees clockwise per frame, 6x6 sheet",
+    "banks": [
+     0
+    ],
+    "key": "white sun, angle 0, from left 1 / forward 1 / up 1 of the frame-0 heading (screen upper left)",
+    "fill": "shadowless sun 0.22 from right 1 / up 0.5",
+    "ambient": 0,
+    "diffuse_bounces": 0,
+    "glossy_bounces": 1,
+    "view_transform": "Standard",
+    "samples": 16,
+    "pixel_filter": 0.75,
+    "frame_px": 32
+   },
+   "raw": {
+    "file": "hf://datasets/arclabs561/hailglass-assets/saltglass/site-fix2/r1/tender.png",
+    "sha256": "823c9eb2ad8f06216ab65c0fbd7db7b26685a0faf7f5b50f5a3cdab58c6aa085"
+   },
+   "post": [
+    "rendered at 2x the frame",
+    "composite over black",
+    "lasik: box to 2x, unsharp mask 300% r1 t0, halve",
+    "1-bit mask: every non-black pixel OR render alpha above 8/255",
+    "rgb555_fs (5 bits per channel, Floyd-Steinberg, bit-replicated)",
+    "WebP lossless"
+   ],
+   "replaces": "tender.webp (one generated top-down picture drawn at a fixed turn)",
+   "size": [
+    192,
+    192
+   ],
+   "five_bit_share": 1.0,
+   "sha256": "fe5b016989455db44373c77c7a36c2fa2c61ddd1628c839c53e53d3f705ca1e2"
+  },
+  "tender-glow.webp": {
+   "status": "provisional: the art style is not settled; local renders and finishing only, no paid generation in this pass",
+   "date": "2026-12-01",
+   "source": "glow pass of the same render as tender-sheet.webp",
+   "recipe_hash": "15ce332755e8af9a",
+   "render": {
+    "renderer": "Blender 5.3.0 Cycles (CPU) via artpipe sprites --recipe (render3d-3, hailglass 964b577)",
+    "camera": "orthographic, 45 degrees above, footprint fit shared by all 36 frames",
+    "frames": 36,
+    "order": "frame 0 nose up, 10 degrees clockwise per frame, 6x6 sheet",
+    "banks": [
+     0
+    ],
+    "key": "white sun, angle 0, from left 1 / forward 1 / up 1 of the frame-0 heading (screen upper left)",
+    "fill": "shadowless sun 0.22 from right 1 / up 0.5",
+    "ambient": 0,
+    "diffuse_bounces": 0,
+    "glossy_bounces": 1,
+    "view_transform": "Standard",
+    "samples": 16,
+    "pixel_filter": 0.75,
+    "frame_px": 32
+   },
+   "raw": {
+    "file": "hf://datasets/arclabs561/hailglass-assets/saltglass/site-fix2/r1/tender-glow.png",
+    "sha256": "e511e706eb56dd7914bd2c9bcc7b5eacb6c8fb10f3a7cb214d194317bc153d7c"
+   },
+   "post": [
+    "glow pass: every non-emitting material swapped to black (hull still occludes), full thrust only",
+    "composite over black, box-halve (no sharpening)",
+    "rgb555_fs",
+    "WebP lossless; added at run time (lighter) at thrust level"
+   ],
+   "size": [
+    192,
+    192
+   ],
+   "five_bit_share": 1.0,
+   "sha256": "bf1a5270f24f1b61d2514704b98e1e0826e4ec8b6c9aa159252f4825b5c16a52"
+  },
+  "rocks.webp": {
+   "generated": {
+    "model": "google/gemini-3-pro-image",
+    "response_model": "google/gemini-3-pro-image",
+    "provider": "Google",
+    "date": "2026-12-01T02:39:45.777338+00:00",
+    "aspect_ratio": "1:1",
+    "style_references": [
+     "kestrel2-top.png"
+    ],
+    "prompt": "Use the attached image only as the reference for render style, materials and lighting (our own late-1990s raytraced top-down sprite). Render, seen exactly from directly above as a top-down orthographic view, lit evenly from overhead with soft fill, on a pure black background, whole object visible and centered, filling 85 percent of the frame, crisp, no shadow, no text, no logo: a cluster of four irregular rocky asteroids of different sizes, grey-brown fractal rock with crisp craters and facets, salt-white mineral crust on their edges, each well separated from the others on the black background."
+   },
+   "period_finish": {
+    "status": "provisional: the art style is not settled; local renders and finishing only, no paid generation in this pass",
+    "date": "2026-12-01",
+    "source": "asteroids.webp (art11 site file, four 128 px cells)",
+    "source_sha256": "896be3d59202d6070d221eab1b19169ff358da7a8860bb5a09b77bb7f1d599e6",
+    "layout": "one 32 px cell per harbour rock, in the order of `rocks` in piloting.js; [drawn size, source cell] = [[30, 0], [26, 1], [14, 2], [18, 3], [24, 2], [14, 0], [30, 1], [20, 3], [16, 2]]",
+    "post": [
+     "round clip at 0.47 of the cell baked into alpha",
+     "composite over black",
+     "lasik to the drawn size, unsharp mask 300% r1 t0",
+     "1-bit mask",
+     "rgb555_fs",
+     "WebP lossless"
+    ],
+    "note": "the rocks no longer spin in code, so their light stays at the upper left"
+   },
+   "size": [
+    288,
+    32
+   ],
+   "five_bit_share": 1.0,
+   "sha256": "3e1a34b5a543813786ea49a81a68222085cec57fefd0968db04250203b3e0948",
+   "replaces": "asteroids.webp"
   }
  },
  "makers": {
@@ -894,5 +1180,52 @@
    "spares",
    "survey"
   ]
+ },
+ "removed": {
+  "shearwater-overhead.webp": {
+   "removed": "2026-12-01",
+   "reason": "replaced by a finished sheet or strip",
+   "last": {
+    "model": "google/gemini-3-pro-image",
+    "response_model": "google/gemini-3-pro-image",
+    "provider": "Google",
+    "date": "2026-12-01T12:33:22.301247+00:00",
+    "aspect_ratio": "16:9",
+    "style_references": [
+     "yard-b.png"
+    ],
+    "prompt": "The attached image is our own render of a small starship. Show this exact same ship from DIRECTLY ABOVE, a plan view looking straight down on its back, as a sprite for a top-down space game: we see the top of the hull and both wings spread symmetrically to the left and right of the centreline, the two outrigger nacelles on the wings, the dorsal fin as a thin line along the centreline, the cockpit canopy near the nose. Nose pointing to the right edge of the image, engines to the left. NOT a side view, NOT a three-quarter view: the ship must look symmetric about a horizontal centreline. Even overhead lighting, no shadows. Late-1990s raytraced CG. Pure black background, the ship centred, filling 85 percent of the frame width. No text."
+   }
+  },
+  "tender.webp": {
+   "removed": "2026-12-01",
+   "reason": "replaced by a finished sheet or strip",
+   "last": {
+    "model": "google/gemini-3-pro-image",
+    "response_model": "google/gemini-3-pro-image",
+    "provider": "Google",
+    "date": "2026-12-01T02:39:45.031118+00:00",
+    "aspect_ratio": "1:1",
+    "style_references": [
+     "kestrel2-top.png"
+    ],
+    "prompt": "Use the attached image only as the reference for render style, materials and lighting (our own late-1990s raytraced top-down sprite). Render, seen exactly from directly above as a top-down orthographic view, lit evenly from overhead with soft fill, on a pure black background, whole object visible and centered, filling 85 percent of the frame, crisp, no shadow, no text, no logo: an original small harbor tender starship, much smaller and simpler than the reference ship: a short stubby gunmetal hull with a salt-white cabin block, one small engine at the stern with a faint amber glow, nose pointing right."
+   }
+  },
+  "asteroids.webp": {
+   "removed": "2026-12-01",
+   "reason": "replaced by a finished sheet or strip",
+   "last": {
+    "model": "google/gemini-3-pro-image",
+    "response_model": "google/gemini-3-pro-image",
+    "provider": "Google",
+    "date": "2026-12-01T02:39:45.777338+00:00",
+    "aspect_ratio": "1:1",
+    "style_references": [
+     "kestrel2-top.png"
+    ],
+    "prompt": "Use the attached image only as the reference for render style, materials and lighting (our own late-1990s raytraced top-down sprite). Render, seen exactly from directly above as a top-down orthographic view, lit evenly from overhead with soft fill, on a pure black background, whole object visible and centered, filling 85 percent of the frame, crisp, no shadow, no text, no logo: a cluster of four irregular rocky asteroids of different sizes, grey-brown fractal rock with crisp craters and facets, salt-white mineral crust on their edges, each well separated from the others on the black background."
+   }
+  }
  }
 }

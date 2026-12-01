@@ -97,8 +97,9 @@ function loadArt() {
   if (art.ready) return art;
   art.ready = true;
   for (const [key, file] of [
-    ['shearwater', 'shearwater-overhead.webp?v=art4'], ['tender', 'tender.webp?v=fl1'], ['rocks', 'asteroids.webp?v=fl1'],
-    ['quay', 'station-low-bell.webp?v=fl2'], ['berth', 'station-berth.webp?v=fl2'], ['planet', 'planet.webp?v=fl2']
+    ['shearwater', 'shearwater-sheet.webp?v=fl3'], ['shearwaterGlow', 'shearwater-glow.webp?v=fl3'],
+    ['tender', 'tender-sheet.webp?v=fl3'], ['tenderGlow', 'tender-glow.webp?v=fl3'], ['rocks', 'rocks.webp?v=fl3'],
+    ['quay', 'station-low-bell.webp?v=fl3'], ['berth', 'station-berth.webp?v=fl3'], ['planet', 'planet.webp?v=fl3']
   ]) {
     const image = new Image();
     image.decoding = 'async';
@@ -174,13 +175,15 @@ function drawStars(context, w, h, ox, oy) {
   context.globalAlpha = 1;
 }
 
-// The Reach as a lit disc: planet.webp carries its own terminator; add only a thin rim on the lit limb.
+// The Reach as a lit disc: planet.webp (finished at 110 px, lit from the upper left) carries its own terminator;
+// add only a thin rim on the lit limb.
 const planetSize = 110;
 function renderPlanet(image, size, ratio) {
   const pad = 4;
   const canvas = surface((size + pad * 2) * ratio, (size + pad * 2) * ratio);
   const context = canvas.getContext('2d');
   context.scale(ratio, ratio);
+  context.imageSmoothingEnabled = false;
   const r = size / 2;
   const c = r + pad;
   context.drawImage(image, pad, pad, size, size);
@@ -197,34 +200,22 @@ function renderPlanet(image, size, ratio) {
   return {canvas, size: size + pad * 2};
 }
 
-// The asteroid sheet's four 128 px cells, each clipped to its round body.
-function renderRocks(image) {
-  const cell = image.naturalHeight;
-  return [0, 1, 2, 3].map(index => {
-    const canvas = surface(cell, cell);
-    const context = canvas.getContext('2d');
-    context.beginPath();
-    context.arc(cell / 2, cell / 2, cell * 0.47, 0, TAU);
-    context.clip();
-    context.drawImage(image, index * cell, 0, cell, cell, 0, 0, cell, cell);
-    return canvas;
-  });
-}
-
 // ---------- Flight view ----------
 
-const shearwaterLength = 54;
-// Exhaust centers of the two outrigger nacelles on the 320x315 overhead sprite (nose right), in sprite pixels.
-const nozzles = [[44, 57], [44, 246]];
+// Ships fly as pre-rendered 36-frame sheets (6x6, frame 0 nose up, 10 degrees clockwise a frame, light fixed
+// at the screen's upper left) with a matching engine-glow sheet; nothing is rotated in code.
+const FRAMES = 36;
+const sheets = {shearwater: {cell: 64, glow: 'shearwaterGlow'}, tender: {cell: 32, glow: 'tenderGlow'}};
+// Heading in radians (0 = east, y down) to the frame whose nose points closest to it.
+const frameOf = angle => ((Math.round((angle + Math.PI / 2) / (TAU / FRAMES)) % FRAMES) + FRAMES) % FRAMES;
+// The rocks strip: one 32 px cell per entry of `rocks`, each baked at its drawn size.
+const rockCell = 32;
 
 function flightPainter(canvas) {
   const context = canvas.getContext('2d');
   const images = loadArt();
   let globe = null;
   let globeRatio = 0;
-  let stones = null;
-  const ship = surface(1, 1);
-  const shipContext = ship.getContext('2d');
   const glow = surface(1, 1);
   const glowContext = glow.getContext('2d');
 
@@ -251,15 +242,32 @@ function flightPainter(canvas) {
     context.restore();
   }
 
-  function sprite(image, x, y, size, angle = 0) {
+  // A still sprite at its own size (finished for display at 1 CSS px per pixel), on whole pixels.
+  function sprite(image, x, y) {
     if (!loaded(image)) return;
-    const w = size;
-    const h = size * image.naturalHeight / image.naturalWidth;
-    context.save();
-    context.translate(x, y);
-    if (angle) context.rotate(angle);
-    context.drawImage(image, -w / 2, -h / 2, w, h);
-    context.restore();
+    context.drawImage(image, Math.round(x - image.naturalWidth / 2), Math.round(y - image.naturalHeight / 2));
+  }
+
+  // One frame of a ship sheet at (x, y), and its glow layer added on top at `glowLevel` (0..1).
+  function shipFrame(name, x, y, angle, glowLevel) {
+    const image = images[name];
+    if (!loaded(image)) return;
+    const {cell, glow: glowName} = sheets[name];
+    const frame = frameOf(angle);
+    const sx = (frame % 6) * cell;
+    const sy = Math.floor(frame / 6) * cell;
+    const dx = Math.round(x - cell / 2);
+    const dy = Math.round(y - cell / 2);
+    context.drawImage(image, sx, sy, cell, cell, dx, dy, cell, cell);
+    const glowImage = images[glowName];
+    if (glowLevel > 0 && loaded(glowImage)) {
+      context.globalCompositeOperation = 'lighter';
+      context.globalAlpha = glowLevel;
+      context.drawImage(glowImage, sx, sy, cell, cell, dx, dy, cell, cell);
+      context.globalAlpha = 1;
+      context.globalCompositeOperation = 'source-over';
+    }
+    return {sx, sy, dx, dy, cell};
   }
 
   function buoyMark(point, x, y, seconds) {
@@ -282,62 +290,6 @@ function flightPainter(canvas) {
     context.restore();
   }
 
-  // Composes the Shearwater at her heading with the key light fixed to the screen (upper left),
-  // so the light does not turn with the hull.
-  function composeShip(heading, ratio) {
-    const box = 64;
-    const px = Math.round(box * ratio);
-    if (ship.width !== px) { ship.width = ship.height = px; glow.width = glow.height = px; }
-    const shearwater = images.shearwater;
-    shipContext.setTransform(1, 0, 0, 1, 0, 0);
-    shipContext.globalCompositeOperation = 'source-over';
-    shipContext.clearRect(0, 0, px, px);
-    shipContext.setTransform(ratio, 0, 0, ratio, 0, 0);
-    shipContext.translate(box / 2, box / 2);
-    shipContext.rotate(heading);
-    const length = shearwaterLength;
-    const beam = length * shearwater.naturalHeight / shearwater.naturalWidth;
-    shipContext.drawImage(shearwater, -length / 2, -beam / 2, length, beam);
-    shipContext.setTransform(1, 0, 0, 1, 0, 0);
-    shipContext.globalCompositeOperation = 'source-atop';
-    const light = shipContext.createLinearGradient(px * 0.2, px * 0.2, px * 0.8, px * 0.8);
-    light.addColorStop(0, '#ffffff2e');
-    light.addColorStop(0.5, '#0000');
-    light.addColorStop(1, '#00000059');
-    shipContext.fillStyle = light;
-    shipContext.fillRect(0, 0, px, px);
-    shipContext.globalCompositeOperation = 'source-over';
-    return box;
-  }
-
-  // Additive, tapered, flickering exhaust from each nozzle.
-  function plumes(heading, seconds) {
-    const shearwater = images.shearwater;
-    const k = shearwaterLength / shearwater.naturalWidth;
-    context.save();
-    context.rotate(heading);
-    context.globalCompositeOperation = 'lighter';
-    nozzles.forEach(([nx, ny], index) => {
-      const x = (nx - shearwater.naturalWidth / 2) * k;
-      const y = (ny - shearwater.naturalHeight / 2) * k;
-      const flicker = 0.82 + 0.18 * Math.sin(seconds * 47 + index * 1.9) * Math.sin(seconds * 31 + index);
-      const length = 15 * flicker;
-      const flame = context.createLinearGradient(x, 0, x - length, 0);
-      flame.addColorStop(0, '#fff6d8');
-      flame.addColorStop(0.25, '#ffc062d0');
-      flame.addColorStop(0.65, '#ff6a2060');
-      flame.addColorStop(1, '#ff300000');
-      context.fillStyle = flame;
-      context.beginPath();
-      context.moveTo(x + 1, y - 2);
-      context.quadraticCurveTo(x - length * 0.45, y - 2.2, x - length, y);
-      context.quadraticCurveTo(x - length * 0.45, y + 2.2, x + 1, y + 2);
-      context.closePath();
-      context.fill();
-    });
-    context.restore();
-  }
-
   return (state, seconds) => {
     const {w, h, ratio} = fit(canvas, 3e6);
     if (!w || !h) return;
@@ -354,52 +306,48 @@ function flightPainter(canvas) {
     context.fillStyle = '#000';
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    context.imageSmoothingEnabled = false;
     drawStars(context, w, h, Math.round(shearwater.x * scale), Math.round(shearwater.y * scale));
 
     if (loaded(images.planet)) {
       if (globeRatio !== ratio) { globe = renderPlanet(images.planet, planetSize, ratio); globeRatio = ratio; }
-      context.drawImage(globe.canvas, toX(planet.x) - globe.size / 2, toY(planet.y) - globe.size / 2, globe.size, globe.size);
+      context.drawImage(globe.canvas, Math.round(toX(planet.x) - globe.size / 2), Math.round(toY(planet.y) - globe.size / 2), globe.size, globe.size);
     }
     if (loaded(images.rocks)) {
-      stones ??= renderRocks(images.rocks);
-      for (const [x, y, size, cell] of rocks) {
-        context.save();
-        context.translate(toX(x), toY(y));
-        context.rotate(seconds * (0.05 + cell * 0.02) * (cell % 2 ? -1 : 1) + x);
-        context.drawImage(stones[cell], -size / 2, -size / 2, size, size);
-        context.restore();
-      }
+      rocks.forEach(([x, y], index) => {
+        context.drawImage(images.rocks, index * rockCell, 0, rockCell, rockCell,
+          Math.round(toX(x) - rockCell / 2), Math.round(toY(y) - rockCell / 2), rockCell, rockCell);
+      });
     }
 
-    sprite(images.berth, toX(westBerth.x), toY(westBerth.y), 150);
-    sprite(images.quay, toX(quay.x), toY(quay.y), 150);
+    sprite(images.berth, toX(westBerth.x), toY(westBerth.y));
+    sprite(images.quay, toX(quay.x), toY(quay.y));
     for (const buoy of [westBuoy, cutBuoy]) buoyMark(buoy, toX(buoy.x), toY(buoy.y), seconds);
 
     const target = targetOf(shearwater, route);
     chevrons(toX(target.x), toY(target.y), target.radius * scale);
 
-    sprite(images.tender, toX(tender.x), toY(tender.y), 30, Math.PI);
+    shipFrame('tender', toX(tender.x), toY(tender.y), tender.angle ?? Math.PI, 0.6);
 
-    if (loaded(images.shearwater)) {
+    // Engine glow: full-thrust layer, scaled by thrust at run time with a little flicker; a low idle glow.
+    const flicker = 0.85 + 0.15 * Math.sin(seconds * 47) * Math.sin(seconds * 31);
+    const drawn = shipFrame('shearwater', cx, cy, shearwater.angle, thrust ? flicker : 0.25);
+    if (drawn && hit > 0) {
+      // Shield flare: the hull's own silhouette in cyan, fading.
+      const {sx, sy, dx, dy, cell} = drawn;
+      if (glow.width !== cell) glow.width = glow.height = cell;
+      glowContext.globalCompositeOperation = 'source-over';
+      glowContext.clearRect(0, 0, cell, cell);
+      glowContext.drawImage(images.shearwater, sx, sy, cell, cell, 0, 0, cell, cell);
+      glowContext.globalCompositeOperation = 'source-in';
+      glowContext.fillStyle = '#6fd8ff';
+      glowContext.fillRect(0, 0, cell, cell);
       context.save();
-      context.translate(cx, cy);
-      if (thrust) plumes(shearwater.angle, seconds);
-      const box = composeShip(shearwater.angle, ratio);
-      context.drawImage(ship, -box / 2, -box / 2, box, box);
-      if (hit > 0) {
-        // Shield flare: the hull's own silhouette in cyan, fading.
-        glowContext.globalCompositeOperation = 'source-over';
-        glowContext.clearRect(0, 0, glow.width, glow.height);
-        glowContext.drawImage(ship, 0, 0);
-        glowContext.globalCompositeOperation = 'source-in';
-        glowContext.fillStyle = '#6fd8ff';
-        glowContext.fillRect(0, 0, glow.width, glow.height);
-        context.globalCompositeOperation = 'lighter';
-        context.globalAlpha = hit * 0.8;
-        context.shadowColor = '#3fb8ff';
-        context.shadowBlur = 8 * ratio;
-        context.drawImage(glow, -box / 2, -box / 2, box, box);
-      }
+      context.globalCompositeOperation = 'lighter';
+      context.globalAlpha = hit * 0.8;
+      context.shadowColor = '#3fb8ff';
+      context.shadowBlur = 8 * ratio;
+      context.drawImage(glow, dx, dy);
       context.restore();
     }
   };
@@ -711,7 +659,8 @@ export function runCrossing(canvas, route, saved, update, persist, panels = {}) 
     if (lost > 12) hitUntil = now + 450;
     last = now;
     const seconds = (now - started) / 1000;
-    const tender = {x: width - (175 + 38 * seconds) % width, y: 113 + 26 * Math.sin(seconds / 3)};
+    const tender = {x: width - (175 + 38 * seconds) % width, y: 113 + 26 * Math.sin(seconds / 3),
+      angle: Math.atan2(26 / 3 * Math.cos(seconds / 3), -38)};
     const thrust = input.has('thrust') && !input.has('brake');
     paint({ship, route, thrust, tender, hit: Math.max(0, (hitUntil - now) / 450)}, seconds);
     if (panels.radar) paintRadar(panels.radar, ship, tender);
