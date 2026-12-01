@@ -36,7 +36,7 @@ const flightPositions=['approach','crossing','returning'];
 function anno(name,doc){return {name,doc:'https://github.com/arclabs561/anno/'+(doc.endsWith('/')?'tree':'blob')+'/main/'+doc.replace(/\/$/,'')};}
 const catalog = {
   vessels: ['Vessel Register', 0, 'A stack of etched salt-glass discs on a steel axle, one disc for every hull licensed at Low Bell. Seat it in the reader and the clerk can enter the Kestrel as a vessel on an incoming slip. A visiting ship waits until someone etches a disc for her.', anno('LexiconNER','docs/BACKENDS.md')],
-  neural: ['Survey Receiver', 1, 'A salt-glass dish ground for survey crews working ports that never filed a register. The operator sets the kinds of names to listen for; nobody tells the dish which names to expect. The first sounding brings the GLiNER-small-v2 cartridge aboard. Crews call it expensive. They are right.', anno('GLiNER-small via GLiNER.js','docs/BACKENDS.md')],
+  neural: ['Survey Receiver', 1, 'A frosted crystal dish ground at the Glinnery for survey crews working ports that never filed a register. The operator sets the kinds of names to listen for; nobody tells the dish which names to expect. The first sounding brings the GLiNER-small-v2 cartridge aboard. Crews call it expensive. They are right.', anno('GLiNER-small via GLiNER.js','docs/BACKENDS.md')],
   tide: ['Tide Comparator', 2, 'Two reels run the same wire past one read head. Where the readings part company the deck splits the tape, leaving the clerk two entries to settle by hand. Both reels can agree on a bad reading.', anno('Reader agreement (EnsembleNER)','docs/BACKENDS.md')],
   pilot: ['Harbor Pilot', 3, 'A sighting arm over a salt-glass arc, standard on the Low Bell packets. The pilot checks the port index before taking a reading from the context drum. It settles a familiar signature even when the rest of the wire is garbled.', anno('StackedNER','docs/BACKENDS.md')],
   crf: ['Context Drum', 4, 'An early context lens of ribbed salt-glass rings, ground to a set of hand-cut rules. A word on either side of a signature can change the reading, which is why clerks keep the whole sentence on file.', anno('CrfNER','docs/BACKENDS.md')],
@@ -48,13 +48,15 @@ const catalog = {
   namesake: ['Namesake Desk', 10, 'A card index for people who share a name with a place, a ship or each other. The desk keeps Fox Cut the channel apart from Mara Fox the signer, which saves the mail office a great deal of apology.', anno('Coalescing and entity linking','crates/anno/src/coalesce/')],
   plotter: ['Chart Plotter', 11, 'A backlit glass plate etched with the coast. Besides the buoys, it draws a fine line between names that belong together: this captain, that packet, the port she sails for.', anno('Relation extraction','crates/anno/src/backends/inference/relation_extraction.rs')],
   tideclock: ['Tide Clock', 12, 'A marine chronometer with a curved tide hand. It reads every date and hour in a wire and sets them against the tide table. Packet captains set their excuses by it.', anno('RegexNER dates and times','docs/BACKENDS.md')],
-  foglamp: ['Fog Lamp', 13, 'A stepped lens of amber glass behind a bronze shutter. Low Bell builds them for the relay wires, which arrive in lower case and fog alike; the lamp finds a name whether or not anyone bothered with the capitals.', anno('Case-insensitive LexiconNER','docs/BACKENDS.md')],
-  sounding: ['Sounding Line', 14, 'Bronze winch, steel line, glass plummet. Drop it beside any reading and it tells you how deep the clerk’s own record goes, and how far your instruments fell short of it.', anno('Evaluation against a reference','crates/anno-eval/')],
+  foglamp: ['Fog Lamp', 13, 'A stepped lens of amber glass in a teal-enamelled housing. Low Bell builds them for the relay wires, which arrive in lower case and fog alike; the lamp finds a name whether or not anyone bothered with the capitals.', anno('Case-insensitive LexiconNER','docs/BACKENDS.md')],
+  sounding: ['Sounding Line', 14, 'Enamelled winch, steel line, glass plummet. Drop it beside any reading and it tells you how deep the clerk’s own record goes, and how far your instruments fell short of it.', anno('Evaluation against a reference','crates/anno-eval/')],
   mast: ['Signal Mast', 15, 'A lattice mast that hears the Low Bell operator from the west bar. It matches a name on one port’s wire to the same person on the other’s, so Captain Vale is not two captains. The operator still answers in lower case.', anno('Cross-document identity','crates/anno/src/coalesce/')],
   mailhold: ['Mail Hold', 16, 'Racks of sealed canisters, four tons each. More bags means more slips read on a single crossing. The packet office pays by the bag and has never asked about the socks.', anno('Batch reading','docs/BACKENDS.md')],
-  ballast: ['Brine Ballast', 17, 'A bronze tank of salt-pan brine behind a long sight glass. It steadies the readings: an instrument that is sure of everything learns to say how sure. The brine turns pink in the sun.', anno('Calibration and thresholds','crates/anno-eval/src/eval/threshold_analysis.rs')],
+  ballast: ['Brine Ballast', 17, 'A teal-enamelled tank of salt-pan brine behind a long sight glass. It steadies the readings: an instrument that is sure of everything learns to say how sure. The brine turns pink in the sun.', anno('Calibration and thresholds','crates/anno-eval/src/eval/threshold_analysis.rs')],
   spares: ['Spare Lenses', 18, 'Six lens blanks in a slate case, ground at the Glinnery. Keep one aboard and the survey receiver re-seats from your own stores instead of sending to Lantern Shoal for another.', anno('Cached model weights','docs/BACKENDS.md')],
-  plating: ['Press Plates', 19, 'Curved bronze plates from the Low Bell press, one for each edition of a notice. Lay two side by side and the names that came and went between printings stand out at once.', anno('Publication edition comparison','crates/anno/src/publication.rs')]
+  plating: ['Press Plates', 19, 'Curved chrome plates from the Low Bell press, one for each edition of a notice. Lay two side by side and the names that came and went between printings stand out at once.', anno('Publication edition comparison','crates/anno/src/publication.rs')],
+  warrant: ['Registry Warrant', 20, 'A laminated card from the Soundings Office under a red seal. It lets the bearer etch new hulls into a vessel register. The clerk issues one to any pilot whose filings hold up, and takes it back from any pilot whose do not.', anno('Lexicon insert (LexiconNER)','docs/BACKENDS.md')],
+  survey: ['Survey License', 21, 'A card of frosted crystal from the Glinnery, issued on the Low Bell quay. It admits the bearer to the lens works\u2019 catalog. The Glinnery does not sell lenses to strangers; it sells them to licensed strangers.', anno('GLiNER zero-shot readers','docs/BACKENDS.md')]
 };
 // Trade terms. Each maker sells its line at one port, as each Nova world's Outfitter carries only
 // its own; an outfit already aboard is listed everywhere so it can be sold. Prices in credits, mass
@@ -72,17 +74,19 @@ const outfits = {
   officer:term('yards',900,1), etcher:term('soundings',450,0,1,{license:'warrant',register:true}), namesake:term('soundings',1400,2),
   plotter:term('works',600,1), tideclock:term('works',250,0), foglamp:term('yards',300,1,2), sounding:term('yards',150,1),
   mast:term('yards',700,1), mailhold:term('works',800,3,3,{space:4}), ballast:term('yards',200,2,2),
-  spares:term('glinnery',120,0,5,{license:'survey'}), plating:term('yards',500,2,4)
+  spares:term('glinnery',120,0,5,{license:'survey'}), plating:term('yards',500,2,4),
+  // Licenses are issued, not sold: listed once held, never bought or sold at the counter.
+  warrant:term('soundings',0,0,1,{issued:'warrant'}), survey:term('glinnery',0,0,1,{issued:'survey'})
 };
 const SHIP_SPACE=12, STARTING_CREDITS=1850, PAYOUTS={notice:1200, mail:2500};
 const readers = ['pilot','crf','registry','heuristic','patterns'];
 // Outfit art atlases. Each is one uniform grid in row-major order; catalog[id][1] is the cell
-// index in both. ATLAS holds the grid icons and the rail's fitted-reader icon (4 columns by 5 rows
-// of 160x128, i.e. 4x the 40x32 slot); PREVIEWS holds the Outfitter's 200x200 pictures (4 by 5 of
-// 400x400). Cells 0-7 are the reader outfits; cells 8-19 hold further outfits, listed in
+// index in both. ATLAS holds the grid icons and the rail's fitted-reader icon (4 columns by 6 rows
+// of 160x128, i.e. 4x the 40x32 slot); PREVIEWS holds the Outfitter's 200x200 pictures (4 by 6 of
+// 400x400). Cells 0-7 are the reader outfits; cells 8-19 hold further outfits and 20-21 the two license cards, listed in
 // assets/provenance.json. The stylesheet fits each sprite to its slot at the cell's aspect ratio.
-const ATLAS = {src:'assets/catalog.webp?v=art6', columns:4, rows:5, cell:[160,128]};
-const PREVIEWS = {src:'assets/previews.webp?v=art6', columns:4, rows:5, cell:[400,400]};
+const ATLAS = {src:'assets/catalog.webp?v=art7', columns:4, rows:6, cell:[160,128]};
+const PREVIEWS = {src:'assets/previews.webp?v=art7', columns:4, rows:6, cell:[400,400]};
 for(const [prefix,atlas] of [['atlas',ATLAS],['preview',PREVIEWS]]){
   const style=document.documentElement.style;
   style.setProperty('--'+prefix,'url("'+atlas.src+'")');
@@ -985,8 +989,8 @@ function sprite(node,i,atlas=ATLAS){
 }
 // The store at the port the Kestrel is tied up at.
 function shopPort(){return state.position==='low-bell'?'low-bell':'saltglass';}
-function owned(id){return stocked(id)?state.gear[id] ?? 0:Number(isFitted(id));}
-function listed(id){return makers[outfits[id].maker].port===shopPort() || owned(id)>0;}
+function owned(id){if(outfits[id].issued)return Number(!!state.licenses[outfits[id].issued]);return stocked(id)?state.gear[id] ?? 0:Number(isFitted(id));}
+function listed(id){if(outfits[id].issued)return owned(id)>0;return makers[outfits[id].maker].port===shopPort() || owned(id)>0;}
 function shipSpace(){return SHIP_SPACE+Object.entries(state.gear).reduce((sum,[id,n])=>sum+(outfits[id].space ?? 0)*n,0);}
 function freeSpace(){return shipSpace()-Object.entries(state.gear).reduce((sum,[id,n])=>sum+outfits[id].mass*n,0);}
 function tons(n){return n+(n===1?' ton':' tons');}
@@ -998,6 +1002,7 @@ function opensLab(id){return id==='tide' || id==='neural' && owned('neural')>0 &
 // money, the hold. Null when the purchase can go through.
 function buyBlock(id){
   const o=outfits[id];
+  if(o.issued)return o.issued==='warrant'?'Issued by the clerk at Saltglass.':'Issued on the Low Bell quay.';
   if(owned(id)>=o.max)return 'Can\u2019t carry any more.';
   if(o.register && !state.vessels)return 'Needs the Vessel Register.';
   if(o.license && !state.licenses[o.license])return 'You need a '+licenseNames[o.license]+'.';
@@ -1007,10 +1012,18 @@ function buyBlock(id){
 }
 function sellBlock(id){
   const o=outfits[id];
+  if(o.issued)return 'A license can\u2019t be sold.';
   if(!owned(id))return null;
   if((o.space ?? 0)-o.mass>freeSpace())return 'Clear the hold first.';
   return null;
 }
+let shopPage=0;
+function turnPage(step){
+  const all=Object.keys(catalog).filter(listed);
+  const page=Math.min(Math.max(0,Math.floor(all.indexOf(selected)/20)+step),Math.ceil(all.length/20)-1);
+  selected=all[page*20];benchSide=Number(selected==='vessels' && state.vessels);shop();$('#tile-'+selected)?.focus();
+}
+$('#page-up').onclick=()=>turnPage(-1);$('#page-down').onclick=()=>turnPage(1);
 function shop(){
   if(!listed(selected))selected=Object.keys(catalog).find(listed);
   // The label stays "Done" so the store buttons never move; from the ledger it returns there.
@@ -1019,7 +1032,13 @@ function shop(){
   $('#bay-roll').textContent=state.vessels?'Vessel Register':'Empty';
   $('#bay-free').textContent=tons(freeSpace());
   const inv=$('#inventory');inv.replaceChildren();
-  const shown=Object.keys(catalog).filter(listed);
+  const all=Object.keys(catalog).filter(listed);
+  // Nova pages the grid twenty cells at a time; the domes turn red when there is another page.
+  const pages=Math.max(1,Math.ceil(all.length/20));
+  if(all.includes(selected))shopPage=Math.floor(all.indexOf(selected)/20);
+  shopPage=Math.min(Math.max(0,shopPage),pages-1);
+  const shown=all.slice(shopPage*20,shopPage*20+20);
+  $('#page-up').disabled=shopPage===0;$('#page-down').disabled=shopPage>=pages-1;
   for(const id of shown){
     const [name,index]=catalog[id];
     const tile=action('',()=>{selected=id;benchSide=Number(id==='vessels' && state.vessels);shop();$('#tile-'+id).focus();});tile.id='tile-'+id;tile.className='tile';
