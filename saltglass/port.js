@@ -32,6 +32,8 @@ const routes = {
   }
 };
 const flightPositions=['approach','crossing','returning'];
+// The day the whole game takes place on, as the window strips and the chart print it.
+const GAME_DATE='15 May 2026';
 // Every outfit stands for one Anno capability: [name, atlas cell, copy, {name, doc}]. The doc
 // path is in the Anno repository at the revision the engine is built from, and is linked from
 // the outfit's bench window.
@@ -829,7 +831,7 @@ function drawFlight(){
     const touch=matchMedia('(pointer: coarse)').matches;
     const departure=returning?'Low Bell Quay':'the west berth';
     const keys=touch?'':approach?' Press B to berth, C for the chart, H for the helm keys.':' Press C for the chart, H for the helm keys.';
-    const launchCall='Launching from '+departure+'.'+keys;
+    const launchCall='Leaving '+departure+' on '+GAME_DATE+'.'+keys;
     const launched=state.flight?0:performance.now();
     const target=$('#flight-target');
     const targetClass=$('#target-class');
