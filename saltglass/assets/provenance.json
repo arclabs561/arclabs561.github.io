@@ -4,7 +4,7 @@
   "google_gemini_api_additional_terms": "https://ai.google.dev/gemini-api/terms",
   "note": "Generated through OpenRouter with Google Gemini 3 Pro Image. Google states it does not claim ownership of generated content; images carry an invisible SynthID watermark. No third-party image was used as an input, reference or style guide."
  },
- "processing": "Python/Pillow: center crop to 612:285 and Lanczos resize to 1224x570 for landscapes; outfit renders cropped to the object bounds with 6% padding and resized into 384 px atlas cells (order: register, receiver, tide, pilot, drum, gazetteer, sorter, shutter); the register cell's dark backdrop was mapped to black (black point 42); ship sprites keyed from black to alpha; housing resized to 384 px. WebP via Pillow. Outfitter previews (previews.webp: each instrument shown installed aboard the Kestrel, lit over a dim monochrome interior, 400 px cells, same order as catalog.webp) were generated from each outfit's own render passed back as a reference image; the Kestrel overhead was generated from the Kestrel render the same way. style_references name only this project's own generated images. Grid tiles (catalog.webp: 4x2 cells of 160x128, i.e. 4x the 40x32 Nova icon) were generated from each outfit's in-situ preview as a reference, fitted to 5:4 and given a 0.82 gamma lift for legibility. Landscapes have black letterbox rows trimmed before cropping. Previews then take a 1.6 gamma curve so the surroundings fall mostly to black (54-72% of pixels below 20).",
+ "processing": "Python/Pillow: center crop to 612:285 and Lanczos resize to 1224x570 for landscapes; outfit renders cropped to the object bounds with 6% padding and resized into 384 px atlas cells (order: register, receiver, tide, pilot, drum, gazetteer, sorter, shutter); the register cell's dark backdrop was mapped to black (black point 42); ship sprites keyed from black to alpha; housing resized to 384 px. WebP via Pillow. Outfitter previews (previews.webp: each instrument shown installed aboard the Kestrel, lit over a dim monochrome interior, 400 px cells, same order as catalog.webp) were generated from each outfit's own render passed back as a reference image; the Kestrel overhead was generated from the Kestrel render the same way. style_references name only this project's own generated images. Grid tiles (catalog.webp: 4x2 cells of 160x128, i.e. 4x the 40x32 Nova icon) were generated from each outfit's in-situ preview as a reference, fitted to 5:4 and given a 0.82 gamma lift for legibility. Landscapes have black letterbox rows trimmed before cropping. Previews then take a 1.6 gamma curve so the surroundings fall mostly to black (54-72% of pixels below 20). Flight sprites (stations, tender, asteroids.webp: 4 cells of 128 px) are keyed from black to alpha; the asteroids were split from one render by connected regions.",
  "assets": {
   "catalog.webp": {
    "register": {
@@ -294,6 +294,50 @@
     "approach.png"
    ],
    "prompt": "The first attached image is our own render of a small starship; the second is our own render of the planet it serves. Make a dramatic cinematic late-1990s raytraced 3D scene: this exact ship (identical hull plates, rose-red flank stripe, mail mast with dish, amber engine glow) flying large in the foreground, three-quarter view from front left and slightly above, its engines blazing with hot amber plumes, cut off slightly by the left edge. Behind it, the attached salt planet hangs large, partly in shadow, with its two pale moons, against black space with sparse sharp stars and one faint thin grey haze band. Hard light from the right, crisp specular highlights, no lens flare, no bloom, no text, no border."
+  },
+  "station-low-bell.webp": {
+   "model": "google/gemini-3-pro-image",
+   "response_model": "google/gemini-3-pro-image",
+   "provider": "Google",
+   "date": "2026-12-01T02:39:47.010065+00:00",
+   "aspect_ratio": "1:1",
+   "style_references": [
+    "kestrel2-top.png"
+   ],
+   "prompt": "Use the attached image only as the reference for render style, materials and lighting (our own late-1990s raytraced top-down sprite). Render, seen exactly from directly above as a top-down orthographic view, lit evenly from overhead with soft fill, on a pure black background, whole object visible and centered, filling 85 percent of the frame, crisp, no shadow, no text, no logo: an original small orbital wireless-relay station for a fishing port called Low Bell: a ring of salt-white ceramic and gunmetal modules around a central hub carrying a squat bell-shaped relay dome, four thin antenna booms, one docking arm with a small amber beacon, a few teal window strips."
+  },
+  "station-berth.webp": {
+   "model": "google/gemini-3-pro-image",
+   "response_model": "google/gemini-3-pro-image",
+   "provider": "Google",
+   "date": "2026-12-01T02:39:46.077645+00:00",
+   "aspect_ratio": "1:1",
+   "style_references": [
+    "kestrel2-top.png"
+   ],
+   "prompt": "Use the attached image only as the reference for render style, materials and lighting (our own late-1990s raytraced top-down sprite). Render, seen exactly from directly above as a top-down orthographic view, lit evenly from overhead with soft fill, on a pure black background, whole object visible and centered, filling 85 percent of the frame, crisp, no shadow, no text, no logo: an original orbital mail berth for a salt-flat port: a long gunmetal pier-like spar with three docking cradles along one side, a slender lighthouse tower module at its tip with a single amber lamp, salt-white ceramic panels, rose-red marker stripes."
+  },
+  "tender.webp": {
+   "model": "google/gemini-3-pro-image",
+   "response_model": "google/gemini-3-pro-image",
+   "provider": "Google",
+   "date": "2026-12-01T02:39:45.031118+00:00",
+   "aspect_ratio": "1:1",
+   "style_references": [
+    "kestrel2-top.png"
+   ],
+   "prompt": "Use the attached image only as the reference for render style, materials and lighting (our own late-1990s raytraced top-down sprite). Render, seen exactly from directly above as a top-down orthographic view, lit evenly from overhead with soft fill, on a pure black background, whole object visible and centered, filling 85 percent of the frame, crisp, no shadow, no text, no logo: an original small harbor tender starship, much smaller and simpler than the reference ship: a short stubby gunmetal hull with a salt-white cabin block, one small engine at the stern with a faint amber glow, nose pointing right."
+  },
+  "asteroids.webp": {
+   "model": "google/gemini-3-pro-image",
+   "response_model": "google/gemini-3-pro-image",
+   "provider": "Google",
+   "date": "2026-12-01T02:39:45.777338+00:00",
+   "aspect_ratio": "1:1",
+   "style_references": [
+    "kestrel2-top.png"
+   ],
+   "prompt": "Use the attached image only as the reference for render style, materials and lighting (our own late-1990s raytraced top-down sprite). Render, seen exactly from directly above as a top-down orthographic view, lit evenly from overhead with soft fill, on a pure black background, whole object visible and centered, filling 85 percent of the frame, crisp, no shadow, no text, no logo: a cluster of four irregular rocky asteroids of different sizes, grey-brown fractal rock with crisp craters and facets, salt-white mineral crust on their edges, each well separated from the others on the black background."
   }
  }
 }
