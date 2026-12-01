@@ -78,8 +78,8 @@ const readers = ['pilot','crf','registry','heuristic','patterns'];
 // of 160x128, i.e. 4x the 40x32 slot); PREVIEWS holds the Outfitter's 200x200 pictures (4 by 5 of
 // 400x400). Cells 0-7 are the reader outfits; cells 8-19 hold further outfits, listed in
 // assets/provenance.json. The stylesheet fits each sprite to its slot at the cell's aspect ratio.
-const ATLAS = {src:'assets/catalog.webp?v=art5', columns:4, rows:5, cell:[160,128]};
-const PREVIEWS = {src:'assets/previews.webp?v=art5', columns:4, rows:5, cell:[400,400]};
+const ATLAS = {src:'assets/catalog.webp?v=art6', columns:4, rows:5, cell:[160,128]};
+const PREVIEWS = {src:'assets/previews.webp?v=art6', columns:4, rows:5, cell:[400,400]};
 for(const [prefix,atlas] of [['atlas',ATLAS],['preview',PREVIEWS]]){
   const style=document.documentElement.style;
   style.setProperty('--'+prefix,'url("'+atlas.src+'")');
