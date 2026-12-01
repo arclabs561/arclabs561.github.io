@@ -43,13 +43,12 @@ const catalog = {
 };
 const readers = ['pilot','crf','registry','heuristic','patterns'];
 // Outfit art atlases. Each is one uniform grid in row-major order; catalog[id][1] is the cell
-// index in both. ATLAS holds the grid icons and the rail's fitted-reader icon; PREVIEWS holds the
-// close-up renders for the Outfitter's 200x200 preview. The shipped icon sheet is 4 columns by
-// 2 rows of 384x384 cells; a Nova-sized sheet of 40x32 icons (160x64 for these eight) needs only
-// its record changed: {src:'assets/catalog.webp?v=…', columns:4, rows:2, cell:[40,32]}. The
-// stylesheet fits each sprite to its slot at the cell's aspect ratio (40x32 in a grid cell).
-const ATLAS = {src:'assets/catalog.webp?v=art4', columns:4, rows:2, cell:[160,128]};
-const PREVIEWS = {src:'assets/previews.webp?v=art3', columns:4, rows:2, cell:[400,400]};
+// index in both. ATLAS holds the grid icons and the rail's fitted-reader icon (4 columns by 5 rows
+// of 160x128, i.e. 4x the 40x32 slot); PREVIEWS holds the Outfitter's 200x200 pictures (4 by 5 of
+// 400x400). Cells 0-7 are the reader outfits; cells 8-19 hold further outfits, listed in
+// assets/provenance.json. The stylesheet fits each sprite to its slot at the cell's aspect ratio.
+const ATLAS = {src:'assets/catalog.webp?v=art5', columns:4, rows:5, cell:[160,128]};
+const PREVIEWS = {src:'assets/previews.webp?v=art5', columns:4, rows:5, cell:[400,400]};
 for(const [prefix,atlas] of [['atlas',ATLAS],['preview',PREVIEWS]]){
   const style=document.documentElement.style;
   style.setProperty('--'+prefix,'url("'+atlas.src+'")');
