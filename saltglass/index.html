@@ -51,15 +51,15 @@
 </section>
 <aside id="ship-rail" aria-label="Ship instruments" class="metal">
 <div class="scope" aria-hidden="true"><i></i><b></b><em></em></div>
-<div class="rail-lines" aria-label="Ship circuits"><span id="reader-line">Reader</span><span id="register-line">Hull roll</span><span id="velocity-line" hidden>Speed</span></div>
+<div class="rail-lines" aria-label="Ship circuits"><span id="reader-line">Reader</span><span id="register-line">Hull roll</span><span id="velocity-line">Speed</span></div>
 <dl>
-  <div><dt>Harbor navigation</dt><dd id="port-fix">West berth</dd></div>
+  <div><dt>Harbor Navigation</dt><dd id="port-fix">West berth</dd></div>
   <div><dt id="contact-label">Berth contact</dt><dd>
     <button id="berth-contact" aria-label="Kestrel, open west berth ledger"><span class="berth-name">Kestrel</span><span class="berth-glass" aria-hidden="true"><img src="assets/kestrel.webp?v=art3" alt=""></span></button>
     <div id="target-contact" hidden><span id="target-name"></span><span class="target-glass" aria-hidden="true"></span><span id="target-range"></span></div>
   </dd></div>
-  <div><dt>Fitted reader</dt><dd><span id="ship-reader"></span><div class="reader-glass" aria-hidden="true"><span class="sprite" id="fitted-icon"></span></div></dd></div>
-  <div><dt>Ship cargo</dt><dd id="ship-cargo">Empty</dd></div>
+  <div class="one-line"><dt class="visually-hidden">Fitted reader</dt><dd id="ship-reader"></dd></div>
+  <div class="cargo"><dt>Cargo:</dt><dd id="ship-cargo">Empty</dd></div>
 </dl>
 </aside>
 <footer><span id="signal" role="status">Starting Anno reader…</span><a href="https://github.com/arclabs561/anno">anno ↗</a></footer>

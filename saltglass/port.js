@@ -393,8 +393,8 @@ function draw(rerun=false) {
   $('#contact-label').textContent=underway?'Target':'Berth contact';
   $('#target-contact').hidden=!underway;
   contact.setAttribute('aria-label',docked?'Kestrel, open west berth ledger':'Kestrel');
-  $('#ship-reader').textContent=catalog[state.reader][0];
-  sprite($('#fitted-icon'),catalog[state.reader][1]);
+  // One line, like Nova's secondary weapon well: the reader, then the register when it is aboard.
+  $('#ship-reader').textContent=catalog[state.reader][0]+(state.vessels?' - Register':'');
   const circuits=[['#reader-line',ready,'Reader online','Reader offline'],['#register-line',state.vessels,'Hull roll fitted','Hull roll out']];
   for(const [id,active,on,off] of circuits){
     const line=$(id);line.dataset.active=String(active);line.textContent=active?on:off;line.title=line.textContent;
@@ -406,7 +406,11 @@ function draw(rerun=false) {
   $('#ship-cargo').textContent=state.mission==='loaded'?'Low Bell mail':'Empty';
   $('#ship-rail').dataset.docked=String(docked || atLowBell);
   $('#ship-rail').dataset.outbound=String(underway);
-  $('#velocity-line').hidden=!underway;
+  // The third bar is the speed gauge. Docked, it reads empty instead of disappearing.
+  if(!underway){
+    const gauge=$('#velocity-line');
+    gauge.textContent='Speed: docked';gauge.style.setProperty('--velocity','0%');
+  }
   if(!docked)showService(false);
   if(atLowBell){
     const vista=$('#lowbell-vista');
