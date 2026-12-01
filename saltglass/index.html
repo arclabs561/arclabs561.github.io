@@ -31,16 +31,14 @@
 <canvas id="flight-field" aria-hidden="true" hidden></canvas>
 <div class="flight-radio">
   <h1 id="orbit-title" tabindex="-1">Saltglass Reach approach</h1>
-  <div class="harbor-strip"><span>Harbor radio</span><span>Landing frequency</span></div>
   <p id="orbit-message" role="status"></p>
-  <div id="flight-actions"></div>
 </div>
 <div id="helm" hidden>
   <div id="flight-readout" class="visually-hidden"><span id="flight-target"></span> <span id="flight-speed"></span> <span id="flight-course"></span></div>
   <div class="helm-controls helm-pad" aria-label="Hold to pilot the Shearwater">
     <button data-helm="left">Turn Port</button><button data-helm="thrust">Thrust</button><button data-helm="brake">Brake</button><button data-helm="right">Turn Starboard</button>
   </div>
-  <div class="helm-controls helm-orders"><button id="land-ship" disabled>Land</button><button id="show-chart">Chart</button><button id="abort-crossing">Abort</button></div>
+  <div class="helm-controls helm-orders" role="group" aria-label="Helm orders"><button id="land-ship" disabled>Land</button><button id="show-chart">Chart</button><button id="abort-crossing">Abort</button></div>
 </div>
 </section>
 <aside id="ship-rail" aria-label="Ship instruments" class="metal">
@@ -82,6 +80,7 @@
   <form method="dialog" class="actions">
     <button id="chart-plot" type="button">Plot Course</button>
     <button id="chart-abort" type="button">Abort Crossing</button>
+    <button id="chart-redock" type="button">Redock</button>
     <button id="chart-done">Done</button>
   </form>
 </dialog>

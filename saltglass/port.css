@@ -51,7 +51,7 @@ a{color:#C6C6C6}
 
 /* Recessed black well: dark rim top and left, bright lip bottom and right. */
 .well,.console article,.port-title,.window-title,#inventory-well,.stock-cabinet,#outfitter .details,#item-cradle,#outfitter .plate,
-.reply-copy,.scope,.chart-map,.chart-notes,.chart-strip,.flight-radio{
+.reply-copy,.scope,.chart-map,.chart-notes,.chart-strip{
   background:var(--well);
   border-style:solid;border-width:4px 1px 1px 4px;border-color:var(--rim) var(--lip) var(--lip) var(--rim);
   box-shadow:0 0 0 1px #2A2A2A;
@@ -388,22 +388,27 @@ select,input{height:19px;padding:0 3px}
 /* ---------- Flight ---------- */
 #orbit{isolation:isolate;position:relative;display:grid;align-items:end;min-height:min(78svh,700px);padding:12px;background:#000;overflow:hidden;text-align:center}
 #approach-vista{position:absolute;z-index:-1;top:7%;left:0;width:100%;height:auto;mask-image:linear-gradient(0deg,transparent,#000 14%,#000 88%,transparent)}
-.flight-radio{width:min(100%,330px);margin:0 auto;padding:0 0 6px}
-.flight-radio h1{font:400 18px/24px var(--serif);padding:3px}
-.harbor-strip{display:flex;justify-content:space-between;gap:8px;padding:0 6px 2px;border-bottom:1px solid var(--rule);color:var(--ink-header)}
+/* Off the berth the only text in the play area is the message line; the place name stays in the
+   page for assistive technology, and the actions live in the chart and the helm orders. */
+.flight-radio{width:100%;margin:0;padding:0 0 6px;text-align:left}
+#orbit-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;border:0}
 #orbit-message{margin:6px 0;padding:0 8px;text-align:left;font:12px/15px var(--sans)}
-#flight-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:0 5px}
 /* Underway the play area is all space: the camera rides with the Shearwater, the only text is the
    message line at the bottom left, and status lives in the rail. */
 #orbit[data-underway=true]{--field-h:min(68svh,600px);display:block;min-height:0;padding:0;background:#000}
 #flight-field{display:block;width:100%;height:var(--field-h)}
 #orbit[data-underway=true] .flight-radio{position:absolute;left:24px;top:var(--field-h);translate:0 calc(-100% - 30px);width:calc(100% - 48px);max-width:680px;
   margin:0;padding:0;background:none;border:0;box-shadow:none;text-align:left;pointer-events:none}
-#orbit[data-underway=true] .harbor-strip{display:none}
-#orbit[data-underway=true] #orbit-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;border:0}
 #orbit[data-underway=true] #orbit-message{margin:0;padding:0;color:#FFF;font:12px/15px var(--sans)}
-/* On-screen helm for touch screens only; keyboards use the arrows, L, M and H. */
-#helm .helm-controls{display:none}
+/* On-screen helm. The orders (Land, Chart, Abort) show for every pointer as a slim bar at the play
+   field's lower right; the steering pad is for touch screens. Keyboards also have arrows, B, C and H. */
+#helm .helm-pad{display:none}
+#helm .helm-orders{display:flex;justify-content:flex-end;gap:4px;margin:0}
+#helm .helm-orders button{min-width:72px;padding:0 10px}
+@media (pointer:fine){
+  #helm{position:absolute;right:12px;bottom:12px;z-index:1}
+  #orbit .flight-radio{max-width:calc(100% - 300px)}
+}
 @media (pointer:coarse){
   #helm .helm-controls{display:flex;flex-wrap:wrap;gap:4px;margin:0}
   #helm{display:grid;gap:4px;padding:4px}

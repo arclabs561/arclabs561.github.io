@@ -709,22 +709,22 @@ function drawFlight(){
   const returning=position==='returning';
   const underway=flightPositions.includes(position);
   $('#orbit').dataset.underway=String(underway);
-  $('#helm').hidden=!underway;
+  // The helm orders show underway, and while plotting a course (Chart only); the pad only underway.
+  $('#helm').hidden=!underway && position!=='choose';
+  $('#helm .helm-pad').hidden=!underway;
+  $('#land-ship').hidden=$('#abort-crossing').hidden=!underway;
   const field=$('#flight-field');
   field.hidden=!underway;
   if(underway && crossing)return;
   const title=$('#orbit-title');
   const message=$('#orbit-message');
-  const controls=$('#flight-actions');
-  controls.replaceChildren();
   const vista=$('#approach-vista');
   vista.hidden=position!=='choose';
   if(position==='choose'){
     if(!vista.hasAttribute('src'))vista.src='assets/approach.webp?v=art4';
     title.textContent='Set course for Low Bell';
-    message.textContent='The mail is aboard. Plot a course before clearing the berth.';
-    controls.append(action('Open course chart',openChart));
-    controls.append(action('Redock at Saltglass',()=>sailTo('saltglass')));
+    const touch=matchMedia('(pointer: coarse)').matches;
+    message.textContent='The mail is aboard. Plot a course on the chart before clearing the berth.'+(touch?'':' Press C for the chart.');
   }else{
     title.textContent=returning?'Low Bell to Saltglass':approach?'Saltglass Reach approach':routes[route].name;
     const land=$('#land-ship');
@@ -823,6 +823,7 @@ function renderChart(){
   for(const choice of chart.querySelectorAll('.chart-choice'))choice.setAttribute('aria-pressed',String(choice.dataset.course===chartDraft));
   $('#chart-plot').hidden=!plotting;
   $('#chart-abort').hidden=state.position!=='crossing';
+  $('#chart-redock').hidden=state.position!=='choose';
   $('#chart-source').hidden=!entry;
   if(entry){
     const text=state.filing?.text ?? notices.amended.text;
@@ -856,6 +857,10 @@ $('#chart-plot').onclick=()=>{
   const route=chartDraft;
   chart.close();
   sailTo('crossing',route);
+};
+$('#chart-redock').onclick=()=>{
+  chart.close();
+  sailTo('saltglass');
 };
 $('#chart-abort').onclick=()=>{
   chart.close();
