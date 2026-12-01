@@ -446,7 +446,7 @@ function watchLedger(){
   };
   return ledger;
 }
-// Port ledger, Reader lab and Mission BBS open as a fixed window over the port, so the
+// Port ledger, Reader lab and Dispatch Board open as a fixed window over the port, so the
 // docked window itself never changes size.
 const service=$('#service');
 let serviceClosing=false, serviceOrigin=null;
@@ -521,7 +521,7 @@ function draw(rerun=false) {
     drawFlight();
     return;
   }
-  const titles={ledger:'Port Ledger',lab:'Reader Lab',board:'Mission BBS'};
+  const titles={ledger:'Port Ledger',lab:'Reader Lab',board:'Dispatch Board'};
   if(screen!=='log')$('#service-title').textContent=titles[screen];
   service.dataset.screen=screen;
   $('#service-commands').replaceChildren();
@@ -720,7 +720,7 @@ function drawFlight(){
     };
     const touch=matchMedia('(pointer: coarse)').matches;
     const departure=returning?'Low Bell quay':'the west berth';
-    const keys=touch?'':approach?' Press L to land, M for the chart, H for the helm keys.':' Press M for the chart, H for the helm keys.';
+    const keys=touch?'':approach?' Press B to berth, C for the chart, H for the helm keys.':' Press C for the chart, H for the helm keys.';
     const launchCall='Launching from '+departure+'.'+keys;
     const launched=state.flight?0:performance.now();
     const target=$('#flight-target');
@@ -735,10 +735,11 @@ function drawFlight(){
     crossing=runCrossing(field,activeCourse(),state.flight,(reading,x,y,tender)=>{
       let call='Hold thrust toward the marked buoy, then turn for Low Bell.';
       if(launched && performance.now()-launched<7000)call=launchCall;
-      else if(reading.canDock)call=(approach || returning?'Saltglass':'Low Bell')+' to Shearwater: berth clear.'+(touch?' Land when ready.':' Press L to land.');
-      else if(reading.approaching)call='Shearwater, brake between the markers.';
+      // Radio calls: "X to Shearwater:" and no quotes. Low Bell's relay sends only lower case.
+      else if(reading.canDock)call=(approach || returning?'Saltglass to Shearwater: berth clear.':'low bell to shearwater: quay clear.')+(touch?' Land when ready.':' Press B to berth.');
+      else if(reading.approaching)call=approach || returning?'Saltglass to Shearwater: brake between the markers.':'low bell to shearwater: brake between the markers.';
       else if(returning)call=reading.target==='West berth'?'The west berth lamps are ahead. Saltglass is listening.':'Clear the west buoy on the return to Saltglass.';
-      else if(approach)call='“Saltglass here. Return to the west berth when you’re ready to land.”';
+      else if(approach)call='Saltglass to Shearwater: return to the west berth when you’re ready to land.';
       else if(reading.target==='Low Bell')call=routes[route].underway;
       if(message.textContent!==call)message.textContent=call;
       const range=reading.target+' · '+reading.range+' m';
@@ -848,7 +849,7 @@ function openHelmHelp(){
 const helmKeys={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'thrust',ArrowDown:'brake'};
 window.addEventListener('keydown',event=>{
   if(helmHelp.open)return;
-  if((crossing || state.position==='choose') && event.code==='KeyM' && !event.repeat &&
+  if((crossing || state.position==='choose') && event.code==='KeyC' && !event.repeat &&
      !event.altKey && !event.ctrlKey && !event.metaKey){
     if(chart.open)chart.close();
     else openChart();
@@ -858,7 +859,7 @@ window.addEventListener('keydown',event=>{
   if(!crossing || event.altKey || event.ctrlKey || event.metaKey)return;
   if((event.code==='KeyH' || event.key==='?') && !event.repeat){
     openHelmHelp();
-  }else if(event.code==='KeyL' && !event.repeat){
+  }else if(event.code==='KeyB' && !event.repeat){
     $('#land-ship').click();
   }else if(Object.hasOwn(helmKeys,event.key)){
     event.preventDefault();

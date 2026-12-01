@@ -206,7 +206,7 @@ dialog:not([open]){display:none!important}
 dialog .actions{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin:0;padding:0}
 dialog .actions button{font-weight:700}
 
-/* Service window: Port Ledger, Reader Lab, Mission BBS. No serif title: a small black header
+/* Service window: Port Ledger, Reader Lab, Dispatch Board. No serif title: a small black header
    strip with the date in dim grey at the right. The window sizes to
    its content up to 566×421. */
 #service{width:566px;max-height:421px;padding:6px;display:flex;flex-direction:column;gap:4px}
@@ -279,7 +279,7 @@ select,input{height:19px;padding:0 3px}
 .watch-ledger ol{margin:4px 0 0;padding-left:20px}
 @keyframes hull-stamp{from{background:#840000;color:#FFF}to{background:transparent}}
 @media (prefers-reduced-motion:no-preference){.stamp{animation:hull-stamp 1.6s ease-out}}
-/* Mission BBS: list well left, serif title well and text well right. */
+/* Dispatch Board: list well left, serif title well and text well right. */
 #service[data-screen=board] #content{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px;min-height:0;padding:0;overflow:visible;background:none;border:0;box-shadow:none}
 .bbs-list,.bbs-title,.bbs-desc{background:#000;border-style:solid;border-width:4px 1px 1px 4px;border-color:var(--rim) var(--lip) var(--lip) var(--rim);box-shadow:0 0 0 1px #2A2A2A}
 .bbs-list{min-height:200px;padding:2px;overflow:auto}
