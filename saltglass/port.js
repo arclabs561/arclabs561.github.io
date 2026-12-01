@@ -31,27 +31,30 @@ const routes = {
   }
 };
 const flightPositions=['approach','crossing','returning'];
+// Every outfit stands for one Anno capability: [name, atlas cell, copy, {name, doc}]. The doc
+// path is in the Anno repository and is linked from the outfit's bench window.
+function anno(name,doc){return {name,doc:'https://github.com/arclabs561/anno/'+(doc.endsWith('/')?'tree':'blob')+'/main/'+doc.replace(/\/$/,'')};}
 const catalog = {
-  vessels: ['Vessel register', 0, 'A stack of etched salt-glass discs on a steel axle, one disc for every hull licensed at Low Bell. Seat it in the reader and the clerk can enter the Kestrel as a vessel on an incoming slip. A visiting ship waits until someone etches a disc for her.'],
-  neural:['Survey receiver',1,'A salt-glass dish ground for survey crews working ports that never filed a register. The operator sets the kinds of names to listen for; nobody tells the dish which names to expect. The first sounding brings the GLiNER-small-v2 cartridge aboard. Crews call it expensive. They are right.'],
-  tide:['Tide comparator',2,'Two reels run the same wire past one read head. Where the readings part company the deck splits the tape, leaving the clerk two entries to settle by hand. Both reels can agree on a bad reading.'],
-  pilot: ['Harbor pilot', 3, 'A sighting arm over a salt-glass arc, standard on the Low Bell packets. The pilot checks the port index before taking a reading from the context drum. It settles a familiar signature even when the rest of the wire is garbled.'],
-  crf: ['Context drum', 4, 'An early context lens of ribbed salt-glass rings, ground to a set of hand-cut rules. A word on either side of a signature can change the reading, which is why clerks keep the whole sentence on file.'],
-  registry: ['Port gazetteer', 5, 'A fan of salt-glass plates, one for every name on the port list. Captain Vale was issued a second plate under her surname after the packet office tired of sending her mail back unsigned.'],
-  heuristic: ['Wire sorter', 6, 'Three glass terminals and a fistful of cable. This cheap mail-room set takes its bearings from capitals and nearby words, and gives a fair account of a typed wire. The relay at Low Bell sends everything in lower case.'],
-  patterns: ['Mail shutter', 7, 'An iris of smoked salt glass in an armored housing. The mail office uses it to pick dates and addresses out of incoming wires, and closes the blades over them when the clerk copies a wire for the public board.'],
-  officer: ['Watch Officer', 8, 'A glass stylus on a hinged arm that draws a pencil line from “she” back to the name it means, working from the page alone. It is right more often than a tired clerk and wrong more often than a careful one.'],
-  etcher: ['Etching Pen', 9, 'Cuts a new disc for the vessel register from a name you have seen with your own eyes. The register then reads that hull on every slip that follows. Etch carefully; the glass does not forgive.'],
-  namesake: ['Namesake Desk', 10, 'A card index for people who share a name with a place, a ship or each other. The desk keeps Fox Cut the channel apart from Mara Fox the signer, which saves the mail office a great deal of apology.'],
-  plotter: ['Chart Plotter', 11, 'A backlit glass plate etched with the coast between Saltglass and Low Bell. It marks the buoys and the filed sounding, and it will not argue with the tide table.'],
-  tideclock: ['Tide Clock', 12, 'A marine chronometer with a single curved hand for the tide. Packet captains set their watches by it and their excuses against it.'],
-  foglamp: ['Fog Lamp', 13, 'A stepped salt-glass lens behind a hull shutter. In a salt fog it shows the next buoy about a breath before you hit it.'],
-  sounding: ['Sounding Line', 14, 'Fine steel line on a hull winch, ending in a glass plummet. Lower it, count the fathoms, and you have something the notice board cannot print yesterday.'],
-  mast: ['Signal Mast', 15, 'A folding relay mast that reaches the Low Bell operator from the west bar. The operator answers in lower case. Nothing can be done about this.'],
-  mailhold: ['Mail Hold', 16, 'Racks of sealed canisters that add 4 tons of mail space each. The packet office pays by the bag and has never once asked about the passengers’ socks.'],
-  ballast: ['Brine Ballast', 17, 'A tank of salt-pan brine with a long sight glass. It steadies the hull on the crossing and turns a pleasant shade of pink in the sun.'],
-  spares: ['Spare Lenses', 18, 'Six blank salt-glass lenses in a padded case. A cracked reader can be re-seated at any berth with a bench.'],
-  plating: ['Hull Plating', 19, 'Curved gunmetal plates for the hull, salted at the seams by the time they are fitted. Each set adds a little armor and a little weight.']
+  vessels: ['Vessel register', 0, 'A stack of etched salt-glass discs on a steel axle, one disc for every hull licensed at Low Bell. Seat it in the reader and the clerk can enter the Kestrel as a vessel on an incoming slip. A visiting ship waits until someone etches a disc for her.', anno('LexiconNER','docs/BACKENDS.md')],
+  neural: ['Survey receiver', 1, 'A salt-glass dish ground for survey crews working ports that never filed a register. The operator sets the kinds of names to listen for; nobody tells the dish which names to expect. The first sounding brings the GLiNER-small-v2 cartridge aboard. Crews call it expensive. They are right.', anno('GLiNER-small via GLiNER.js','docs/BACKENDS.md')],
+  tide: ['Tide comparator', 2, 'Two reels run the same wire past one read head. Where the readings part company the deck splits the tape, leaving the clerk two entries to settle by hand. Both reels can agree on a bad reading.', anno('Reader agreement (EnsembleNER)','docs/BACKENDS.md')],
+  pilot: ['Harbor pilot', 3, 'A sighting arm over a salt-glass arc, standard on the Low Bell packets. The pilot checks the port index before taking a reading from the context drum. It settles a familiar signature even when the rest of the wire is garbled.', anno('StackedNER','docs/BACKENDS.md')],
+  crf: ['Context drum', 4, 'An early context lens of ribbed salt-glass rings, ground to a set of hand-cut rules. A word on either side of a signature can change the reading, which is why clerks keep the whole sentence on file.', anno('CrfNER','docs/BACKENDS.md')],
+  registry: ['Port gazetteer', 5, 'A fan of salt-glass plates, one for every name on the port list. Captain Vale was issued a second plate under her surname after the packet office tired of sending her mail back unsigned.', anno('LexiconNER registry','docs/BACKENDS.md')],
+  heuristic: ['Wire sorter', 6, 'Three glass terminals and a fistful of cable. This cheap mail-room set takes its bearings from capitals and nearby words, and gives a fair account of a typed wire. The relay at Low Bell sends everything in lower case.', anno('HeuristicNER','docs/BACKENDS.md')],
+  patterns: ['Mail shutter', 7, 'An iris of smoked salt glass in an armored housing. The mail office uses it to pick dates and addresses out of incoming wires, and closes the blades over them when the clerk copies a wire for the public board.', anno('RegexNER + PII redaction','crates/anno/src/pii.rs')],
+  officer: ['Watch Officer', 8, 'A glass stylus on a hinged arm that draws a pencil line from “she” back to the name it means, working from the page alone. It is right more often than a tired clerk and wrong more often than a careful one.', anno('MentionRankingCoref + uncertain reference','crates/anno/src/discourse/uncertain_reference.rs')],
+  etcher: ['Etching Pen', 9, 'Cuts a new disc for the vessel register from a name you have seen with your own eyes. The register then reads that hull on every slip that follows. Etch carefully; the glass does not forgive.', anno('Lexicon insert','docs/BACKENDS.md')],
+  namesake: ['Namesake Desk', 10, 'A card index for people who share a name with a place, a ship or each other. The desk keeps Fox Cut the channel apart from Mara Fox the signer, which saves the mail office a great deal of apology.', anno('Coalescing and entity linking','crates/anno/src/coalesce/')],
+  plotter: ['Chart Plotter', 11, 'A backlit glass plate etched with the coast. Besides the buoys, it draws a fine line between names that belong together: this captain, that packet, the port she sails for.', anno('Relation extraction','crates/anno/src/backends/inference/relation_extraction.rs')],
+  tideclock: ['Tide Clock', 12, 'A marine chronometer with a curved tide hand. It reads every date and hour in a wire and sets them against the tide table. Packet captains set their excuses by it.', anno('RegexNER dates and times','docs/BACKENDS.md')],
+  foglamp: ['Fog Lamp', 13, 'A stepped lens of amber glass behind a bronze shutter. Low Bell builds them for the relay wires, which arrive in lower case and fog alike; the lamp finds a name whether or not anyone bothered with the capitals.', anno('Case-insensitive LexiconNER','docs/BACKENDS.md')],
+  sounding: ['Sounding Line', 14, 'Bronze winch, steel line, glass plummet. Drop it beside any reading and it tells you how deep the clerk’s own record goes, and how far your instruments fell short of it.', anno('Evaluation against a reference','crates/anno-eval/')],
+  mast: ['Signal Mast', 15, 'A lattice mast that hears the Low Bell operator from the west bar. It matches a name on one port’s wire to the same person on the other’s, so Captain Vale is not two captains. The operator still answers in lower case.', anno('Cross-document identity','crates/anno/src/coalesce/')],
+  mailhold: ['Mail Hold', 16, 'Racks of sealed canisters, four tons each. More bags means more slips read on a single crossing. The packet office pays by the bag and has never asked about the socks.', anno('Batch reading','docs/BACKENDS.md')],
+  ballast: ['Brine Ballast', 17, 'A bronze tank of salt-pan brine behind a long sight glass. It steadies the readings: an instrument that is sure of everything learns to say how sure. The brine turns pink in the sun.', anno('Calibration and thresholds','crates/anno-eval/src/eval/threshold_analysis.rs')],
+  spares: ['Spare Lenses', 18, 'Six lens blanks in a slate case, ground at the Glinnery. Keep one aboard and the survey receiver re-seats from your own stores instead of sending to Lantern Shoal for another.', anno('Cached model weights','docs/BACKENDS.md')],
+  plating: ['Press Plates', 19, 'Curved bronze plates from the Low Bell press, one for each edition of a notice. Lay two side by side and the names that came and went between printings stand out at once.', anno('Publication edition comparison','crates/anno/src/publication.rs')]
 };
 // Trade terms. Each maker sells its line at one port, as each Nova world's Outfitter carries only
 // its own; an outfit already aboard is listed everywhere so it can be sold. Prices in credits, mass
@@ -97,6 +100,21 @@ const benchCards = {
   heuristic: ['Wire receiver','Typescript','Carbon copy','Dr. Alice Smith arrived in Paris.','dr. alice smith arrived in paris.'],
   patterns: ['Mail shutter','Incoming wire','Public copy','Send the May 12, 2026 sounding to iona@example.org.'],
   vessels: ['West berth slip','Register out','Register in',dispatch]
+};
+// What each outfit without a working bench yet will check, in one plain sentence.
+const benchChecks = {
+  officer:'Checks which name each “she” or “he” points back to, and marks the ones it cannot settle.',
+  etcher:'Adds a hull you name to the vessel register, so the next slip reads her as a vessel.',
+  namesake:'Checks whether two mentions of one name are the same person, place or ship.',
+  plotter:'Draws the relations between the names on a slip: who sails for whom, and to which port.',
+  tideclock:'Picks out every date and hour on a slip.',
+  foglamp:'Reads the names on a wire typed all in lower case.',
+  sounding:'Scores the fitted reader against the clerk’s own marked copy of the same slip.',
+  mast:'Matches a name on one port’s wire to the same person on the other’s.',
+  mailhold:'Reads a whole bag of slips in one pass.',
+  ballast:'Shows how sure the reader is of each name, and where to set the cutoff.',
+  spares:'Keeps the survey cartridge in your own stores, so it loads without another download.',
+  plating:'Lays two editions of a notice side by side and lists the names that came and went.'
 };
 let benchSide=0, useNotice=false;
 let readerFailed=false;
@@ -1032,7 +1050,6 @@ function shop(){
   const status=$('#outfit-status');
   const lab=opensLab(selected);
   $('#fit').textContent=lab?'Open Lab':'Buy';
-  $('#test').disabled=!Object.hasOwn(benchCards,selected) && !['neural','tide'].includes(selected);
   if(stocked(selected) && !lab){
     // Counted outfits trade for credits and need no reader.
     const block=buyBlock(selected), sell=sellBlock(selected);
@@ -1047,6 +1064,8 @@ function shop(){
   }
   status.hidden=!status.textContent;
   $('#bench-title').textContent='Bench: '+name;
+  const link=$('#bench-anno'), capability=catalog[selected][3];
+  link.textContent='Anno: '+capability.name;link.href=capability.doc;
   const specs=rows=>{
     const plate=el('dl',undefined,'label-lines');
     for(const [label,value] of rows)labelLine(plate,label+':',value);
@@ -1063,7 +1082,11 @@ function shop(){
     specs([['Cartridge','GLiNER-small-v2'],['Weights','183 MB, int8'],['Channels','1 to 8 labels'],['Processor','Local CPU']]);
     return;
   }
-  if(!Object.hasOwn(benchCards,selected)){preview.replaceChildren();$('#equipment').replaceChildren();return;}
+  if(!Object.hasOwn(benchCards,selected)){
+    preview.replaceChildren(el('p',benchChecks[selected]));
+    $('#equipment').replaceChildren();
+    return;
+  }
   const [test,first,second,front,back]=benchCards[selected];
   const atDesk=screen==='board' && state.mission==='accepted';
   preview.replaceChildren();

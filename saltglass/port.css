@@ -340,6 +340,10 @@ select,input{height:19px;padding:0 3px}
 #bench{width:330px;max-height:300px;padding:6px;display:flex;flex-direction:column;gap:4px;font:var(--fs-store)/var(--lh-store) var(--sans)}
 #bench-title{font:inherit;color:#D6D6D6}
 #bench-title:focus{outline:none}
+/* One small grey line under the title: the Anno capability this outfit stands for. */
+.bench-anno{margin:-2px 0 0;padding:0 6px;font-size:calc(var(--fs-store) - 1px);line-height:var(--lh-store);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bench-anno a{color:#C4C4C4;text-shadow:0 1px #000;text-decoration:none}
+.bench-anno a:is(:hover,:focus-visible){color:#FFF;text-decoration:underline}
 .bench-well{flex:0 1 auto;min-height:80px;overflow:auto;padding:6px 7px;background:#000;border-style:solid;border-width:4px 1px 1px 4px;border-color:var(--rim) var(--lip) var(--lip) var(--rim);
   box-shadow:0 0 0 1px #2A2A2A;letter-spacing:.25px;-webkit-font-smoothing:antialiased;scrollbar-width:thin;scrollbar-color:#5A5A5A #000}
 #preview p{margin:0 0 6px}
